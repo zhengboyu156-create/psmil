@@ -1,0 +1,517 @@
+{
+  "experiment": "Reviewer 5 matched-seed ablation reruns",
+  "status": "80/80 complete; 0 failed",
+  "scope": {
+    "datasets": [
+      "BRACS7",
+      "BRACS3"
+    ],
+    "splits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_seeds": [
+      2022,
+      2023
+    ],
+    "variants": [
+      "FULL",
+      "RANDOM_SEMANTIC",
+      "CLASS_SHUFFLED_SEMANTIC",
+      "NO_TEXT_GUIDANCE"
+    ]
+  },
+  "training_protocol": {
+    "max_epochs": 20,
+    "early_stopping": false,
+    "checkpoint_selection": "best validation AUC",
+    "no_preload": true,
+    "feature_cache_asset_count": 2140,
+    "feature_cache_total_bytes": 14360180290,
+    "feature_cache_manifest_sha256": "ca8f42f04b28a8897e374f872bb237413e2ad700dd1f17e02ae7690ea3d7f71b",
+    "training_code_manifest_sha256": "f428b8df5e0896bbf6b69c09a49ac43736e5454912e29ac45b1bfc8cb41342cc",
+    "training_sources_sha256": {
+      "core_utils.py": "1d2854ff857b8f2ec9de2310825a655ce5f033bd722dd345f09800e72971a88d",
+      "datasets/dataset_generic.py": "4f35928dca09609d00a417af39349a58148507bc308db67fce1bcf911675c7f5",
+      "main.py": "452c751871919560a71512d0025e63f2e9a501532da0e15301a4a2c15b2242eb",
+      "model_MultiRes.py": "91c64cda7aee25f6f5f3e77103efc906614b59c7d2ca19e42a5b59cf31a394d0"
+    },
+    "selection_auc_definition": "The training loop averages one-vs-rest AUC over class columns with both positive and negative validation examples; missing validation classes are excluded from that fold's macro mean. The separate fixed-label final validation summary can therefore be NaN on BRACS7 folds with absent classes; selected checkpoints were verified against finite per-epoch records."
+  },
+  "splits": {
+    "BRACS7": {
+      "master_slide_count": 547,
+      "five_split_union_count": 535,
+      "class_count": 7,
+      "folds": {
+        "0": {
+          "counts": {
+            "train": 375,
+            "val": 53,
+            "test": 107
+          },
+          "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8"
+        },
+        "1": {
+          "counts": {
+            "train": 375,
+            "val": 53,
+            "test": 107
+          },
+          "split_sha256": "9aa7ee6da5b14a1dcce8de1e258b23222d7fdcad57458f4e1f0799795dce1a8f"
+        },
+        "2": {
+          "counts": {
+            "train": 375,
+            "val": 53,
+            "test": 107
+          },
+          "split_sha256": "b5826b6aa56de244e30c20bb1d9107cc838d55a1d36dfc2d10a1f0f288364149"
+        },
+        "3": {
+          "counts": {
+            "train": 375,
+            "val": 53,
+            "test": 107
+          },
+          "split_sha256": "2d934c976aec9605f24b3ea7a07522ce4804e179f13324a3cf29570747ad6b51"
+        },
+        "4": {
+          "counts": {
+            "train": 375,
+            "val": 53,
+            "test": 107
+          },
+          "split_sha256": "b2c790cf5c9ff16e55b3d3529cf836cc25820c14bc591f553714c6e19dd7c0d7"
+        }
+      }
+    },
+    "BRACS3": {
+      "master_slide_count": 535,
+      "five_split_union_count": 535,
+      "class_count": 3,
+      "folds": {
+        "0": {
+          "counts": {
+            "train": 428,
+            "val": 53,
+            "test": 54
+          },
+          "split_sha256": "dcca2bc97a258d50963a15e804a728dc2dcf8bff4e330674c566fe8cadb97122"
+        },
+        "1": {
+          "counts": {
+            "train": 428,
+            "val": 53,
+            "test": 54
+          },
+          "split_sha256": "b8d895a95d059deec8446654fd973df24f7877c0c456689666bbdb4ce9f4268a"
+        },
+        "2": {
+          "counts": {
+            "train": 428,
+            "val": 53,
+            "test": 54
+          },
+          "split_sha256": "89559e1274af542ca6833387d5657579399ef06e358e380fd784e5e6e1de5c64"
+        },
+        "3": {
+          "counts": {
+            "train": 428,
+            "val": 53,
+            "test": 54
+          },
+          "split_sha256": "27ed900b1b7ba69dd8e0052e36149bc81505988eac3dce6731fa7f11c6d3ebb6"
+        },
+        "4": {
+          "counts": {
+            "train": 428,
+            "val": 53,
+            "test": 54
+          },
+          "split_sha256": "a2dc2c31e92c8447fd3150214b9e3eb96ead8149da63146dabc6efe557317e23"
+        }
+      }
+    }
+  },
+  "validation_class_counts": {
+    "BRACS7": {
+      "0": {
+        "counts": {
+          "Type_ADH": 6,
+          "Type_DCIS": 2,
+          "Type_FEA": 8,
+          "Type_IC": 16,
+          "Type_N": 4,
+          "Type_PB": 13,
+          "Type_UDH": 4
+        },
+        "classes_present": 7,
+        "classes_missing": 0
+      },
+      "1": {
+        "counts": {
+          "Type_ADH": 5,
+          "Type_DCIS": 6,
+          "Type_FEA": 4,
+          "Type_IC": 16,
+          "Type_PB": 16,
+          "Type_UDH": 6
+        },
+        "classes_present": 6,
+        "classes_missing": 1
+      },
+      "2": {
+        "counts": {
+          "Type_ADH": 7,
+          "Type_DCIS": 5,
+          "Type_FEA": 1,
+          "Type_IC": 8,
+          "Type_N": 6,
+          "Type_PB": 24,
+          "Type_UDH": 2
+        },
+        "classes_present": 7,
+        "classes_missing": 0
+      },
+      "3": {
+        "counts": {
+          "Type_ADH": 4,
+          "Type_DCIS": 8,
+          "Type_FEA": 8,
+          "Type_IC": 14,
+          "Type_PB": 10,
+          "Type_UDH": 9
+        },
+        "classes_present": 6,
+        "classes_missing": 1
+      },
+      "4": {
+        "counts": {
+          "Type_ADH": 3,
+          "Type_DCIS": 5,
+          "Type_IC": 15,
+          "Type_N": 4,
+          "Type_PB": 17,
+          "Type_UDH": 9
+        },
+        "classes_present": 6,
+        "classes_missing": 1
+      }
+    },
+    "BRACS3": {
+      "0": {
+        "counts": {
+          "0": 25,
+          "1": 9,
+          "2": 19
+        },
+        "classes_present": 3,
+        "classes_missing": 0
+      },
+      "1": {
+        "counts": {
+          "0": 25,
+          "1": 9,
+          "2": 19
+        },
+        "classes_present": 3,
+        "classes_missing": 0
+      },
+      "2": {
+        "counts": {
+          "0": 25,
+          "1": 9,
+          "2": 19
+        },
+        "classes_present": 3,
+        "classes_missing": 0
+      },
+      "3": {
+        "counts": {
+          "0": 25,
+          "1": 8,
+          "2": 20
+        },
+        "classes_present": 3,
+        "classes_missing": 0
+      },
+      "4": {
+        "counts": {
+          "0": 26,
+          "1": 8,
+          "2": 19
+        },
+        "classes_present": 3,
+        "classes_missing": 0
+      }
+    }
+  },
+  "semantic_controls": {
+    "BRACS7_seed_2022": {
+      "class_order": [
+        "Type_N",
+        "Type_PB",
+        "Type_UDH",
+        "Type_FEA",
+        "Type_ADH",
+        "Type_DCIS",
+        "Type_IC"
+      ],
+      "control_seeds": {
+        "random_semantic": 2026147000,
+        "class_shuffled_semantic": 2026147050
+      },
+      "class_shuffle_permutation": [
+        6,
+        3,
+        5,
+        0,
+        2,
+        1,
+        4
+      ],
+      "class_shuffle_mapping": {
+        "Type_N": "Type_IC",
+        "Type_PB": "Type_FEA",
+        "Type_UDH": "Type_DCIS",
+        "Type_FEA": "Type_N",
+        "Type_ADH": "Type_UDH",
+        "Type_DCIS": "Type_PB",
+        "Type_IC": "Type_ADH"
+      },
+      "random_generation": "torch.randn([n_classes,512], CPU generator seeded per dataset/model seed), row-wise L2 normalization; generator advanced sequentially over 5x,10x,20x",
+      "class_shuffle_generation": "one deterministic permutation shared by all three scales and all five splits; repeated permutations across the two matched model seeds are avoided when possible; output row i receives source prototype row permutation[i]",
+      "files": [
+        {
+          "scale": "5x",
+          "shape": [
+            7,
+            512
+          ],
+          "source_sha256": "a6a3f046b1f8c13c04a0c789dddf125e979ef6f7beb4b98af224241f50b0d0ce",
+          "random_sha256": "95294da11ff186c27039394912beaa27bd1e77b97d7f7c7c278813dcac36e094",
+          "class_shuffled_sha256": "90f6725f1b393332ffb430bef8244c52a8c5bb1ccee0afea4b4b4255d90b9fc5"
+        },
+        {
+          "scale": "10x",
+          "shape": [
+            7,
+            512
+          ],
+          "source_sha256": "74a906d10c989f8c2bdcfb68fdd66d4bc5752e8f817f4ccd927d9749eff5119e",
+          "random_sha256": "018e203a9c1fda9a3578fef435a6a9e9dd2aef64bfbe7a7204600a484cb4c33f",
+          "class_shuffled_sha256": "7a192176ce0d3c609aa6df6426b792e8622f9afbef52fb8f90d954ed6298f008"
+        },
+        {
+          "scale": "20x",
+          "shape": [
+            7,
+            512
+          ],
+          "source_sha256": "e9367c9763e2a63a3efd45a5ea13cfa6734db751eb349b9f167ace1e8f657ae1",
+          "random_sha256": "b8d04b0e629eda1351d13d799e774d5d5b5085d23f975081574c5568584ce808",
+          "class_shuffled_sha256": "efd79ba130e9ae442f8b3acfeeb84d73ee08156c10a2600e662f5ed12942cfd2"
+        }
+      ]
+    },
+    "BRACS7_seed_2023": {
+      "class_order": [
+        "Type_N",
+        "Type_PB",
+        "Type_UDH",
+        "Type_FEA",
+        "Type_ADH",
+        "Type_DCIS",
+        "Type_IC"
+      ],
+      "control_seeds": {
+        "random_semantic": 2026147100,
+        "class_shuffled_semantic": 2026147150
+      },
+      "class_shuffle_permutation": [
+        6,
+        3,
+        4,
+        5,
+        1,
+        0,
+        2
+      ],
+      "class_shuffle_mapping": {
+        "Type_N": "Type_IC",
+        "Type_PB": "Type_FEA",
+        "Type_UDH": "Type_ADH",
+        "Type_FEA": "Type_DCIS",
+        "Type_ADH": "Type_PB",
+        "Type_DCIS": "Type_N",
+        "Type_IC": "Type_UDH"
+      },
+      "random_generation": "torch.randn([n_classes,512], CPU generator seeded per dataset/model seed), row-wise L2 normalization; generator advanced sequentially over 5x,10x,20x",
+      "class_shuffle_generation": "one deterministic permutation shared by all three scales and all five splits; repeated permutations across the two matched model seeds are avoided when possible; output row i receives source prototype row permutation[i]",
+      "files": [
+        {
+          "scale": "5x",
+          "shape": [
+            7,
+            512
+          ],
+          "source_sha256": "a6a3f046b1f8c13c04a0c789dddf125e979ef6f7beb4b98af224241f50b0d0ce",
+          "random_sha256": "5b4f07f07c45a0f2cc94ae29e9b412ccd5bf2638cb5e3caf87ce457769120854",
+          "class_shuffled_sha256": "0e6218477bb304e7128c95bb96b670815407bcdb02493f559a43d59d8efda4ac"
+        },
+        {
+          "scale": "10x",
+          "shape": [
+            7,
+            512
+          ],
+          "source_sha256": "74a906d10c989f8c2bdcfb68fdd66d4bc5752e8f817f4ccd927d9749eff5119e",
+          "random_sha256": "5947b223b4fda5616ce1e8f4df7599080387ef1bdd269baeeb5f09139436f15f",
+          "class_shuffled_sha256": "33c82fac9b767d394e9edf095f3ba7ce7edb553bdc6317fe5cd5a75646d60b29"
+        },
+        {
+          "scale": "20x",
+          "shape": [
+            7,
+            512
+          ],
+          "source_sha256": "e9367c9763e2a63a3efd45a5ea13cfa6734db751eb349b9f167ace1e8f657ae1",
+          "random_sha256": "89d7f46f7f1078ab9a7a06c6df98d50c6d494510b38b34f8f0ea10826eda3a08",
+          "class_shuffled_sha256": "b6afdf23705c8c765899e9be10b7082bf3c3eb840ab184ae5467bce228f12619"
+        }
+      ]
+    },
+    "BRACS3_seed_2022": {
+      "class_order": [
+        "Type_N/PB/UDH",
+        "Type_ADH/FEA",
+        "Type_DCIS/IC"
+      ],
+      "control_seeds": {
+        "random_semantic": 2026143000,
+        "class_shuffled_semantic": 2026143050
+      },
+      "class_shuffle_permutation": [
+        1,
+        2,
+        0
+      ],
+      "class_shuffle_mapping": {
+        "Type_N/PB/UDH": "Type_ADH/FEA",
+        "Type_ADH/FEA": "Type_DCIS/IC",
+        "Type_DCIS/IC": "Type_N/PB/UDH"
+      },
+      "random_generation": "torch.randn([n_classes,512], CPU generator seeded per dataset/model seed), row-wise L2 normalization; generator advanced sequentially over 5x,10x,20x",
+      "class_shuffle_generation": "one deterministic permutation shared by all three scales and all five splits; repeated permutations across the two matched model seeds are avoided when possible; output row i receives source prototype row permutation[i]",
+      "files": [
+        {
+          "scale": "5x",
+          "shape": [
+            3,
+            512
+          ],
+          "source_sha256": "02e672886962bf8bd2517559d4aa13f85bdd68e0f34101d112128d6628608db0",
+          "random_sha256": "6424390956a62132e46bcfe013afd8f1280fc25d9847cbc4706529fed4157003",
+          "class_shuffled_sha256": "3ab161ea3c0f868b81b47e653b79a8fd493f2d4f552bf82db18534fdb18c404e"
+        },
+        {
+          "scale": "10x",
+          "shape": [
+            3,
+            512
+          ],
+          "source_sha256": "5708cb41fc523cb17def05a81202e3c0a3158f24720f45e94c056562e4bfcdcc",
+          "random_sha256": "baf9271cdb3162c5aa54c7ccee683cd7414daa03d66deac0747a3a047ee42a26",
+          "class_shuffled_sha256": "222f849f3bcfa852cec9f45307d67c50939a5ea5e12c827b171c32605e2f8ebe"
+        },
+        {
+          "scale": "20x",
+          "shape": [
+            3,
+            512
+          ],
+          "source_sha256": "c6e30643b008f6a9e7d4a9f7c787237768e781c35ea9ed93cd8bb3defd51a9ab",
+          "random_sha256": "c34bf49e3c7a4e09f5c1856f29008f50d1b7721361d1d164f0f7fc91772f2a40",
+          "class_shuffled_sha256": "715fed6185743328b6c392d414bcbed4279418a421ff58867e1830c95a925501"
+        }
+      ]
+    },
+    "BRACS3_seed_2023": {
+      "class_order": [
+        "Type_N/PB/UDH",
+        "Type_ADH/FEA",
+        "Type_DCIS/IC"
+      ],
+      "control_seeds": {
+        "random_semantic": 2026143100,
+        "class_shuffled_semantic": 2026143150
+      },
+      "class_shuffle_permutation": [
+        2,
+        0,
+        1
+      ],
+      "class_shuffle_mapping": {
+        "Type_N/PB/UDH": "Type_DCIS/IC",
+        "Type_ADH/FEA": "Type_N/PB/UDH",
+        "Type_DCIS/IC": "Type_ADH/FEA"
+      },
+      "random_generation": "torch.randn([n_classes,512], CPU generator seeded per dataset/model seed), row-wise L2 normalization; generator advanced sequentially over 5x,10x,20x",
+      "class_shuffle_generation": "one deterministic permutation shared by all three scales and all five splits; repeated permutations across the two matched model seeds are avoided when possible; output row i receives source prototype row permutation[i]",
+      "files": [
+        {
+          "scale": "5x",
+          "shape": [
+            3,
+            512
+          ],
+          "source_sha256": "02e672886962bf8bd2517559d4aa13f85bdd68e0f34101d112128d6628608db0",
+          "random_sha256": "68cd6e1681a7e44d69cd2935da257286d8e4496d8199ce12522003940a85512f",
+          "class_shuffled_sha256": "173a182b77c1305dd3bd9cef2c412c41348a0937bd38bac6236b75faf170d6a1"
+        },
+        {
+          "scale": "10x",
+          "shape": [
+            3,
+            512
+          ],
+          "source_sha256": "5708cb41fc523cb17def05a81202e3c0a3158f24720f45e94c056562e4bfcdcc",
+          "random_sha256": "7cdb88db0eb55491f3578a2ec0b0ed4210b86f2bba1318f9b26f0ac71f855bd4",
+          "class_shuffled_sha256": "b909cdea1025216c2158e38a225b8c99efb8df79d23513e4b435528c42b5c734"
+        },
+        {
+          "scale": "20x",
+          "shape": [
+            3,
+            512
+          ],
+          "source_sha256": "c6e30643b008f6a9e7d4a9f7c787237768e781c35ea9ed93cd8bb3defd51a9ab",
+          "random_sha256": "be17103f6efe6e0bebf675ed7cdd9b56d2b0ebf8950d619e157651b01124d09f",
+          "class_shuffled_sha256": "d8f36506f241f62ebc180e28f23cea2159a6a456defaa0093c28f2657dce388d"
+        }
+      ]
+    }
+  },
+  "software_environment": {
+    "python": "3.12.4",
+    "numpy": "2.4.6",
+    "torch": "2.7.1+cu128",
+    "cuda_available": true,
+    "h5py": "3.16.0",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "scipy": "1.17.1"
+  },
+  "limitations": [
+    "Seed differences are summarized within each original split; the two seeds are matched training replicates, not additional test cohorts.",
+    "Five-fold summaries are descriptive; BRACS3 test appearances overlap across the original splits.",
+    "The final fixed-label BRACS7 validation summary is NaN on folds missing a class, while the training checkpoint metric averages only evaluable class-wise OVR AUCs; all selected checkpoints were checked against finite per-epoch records."
+  ],
+  "local_checkpoint_hashes_recorded": true,
+  "weights_uploaded": false,
+  "slide_ids_patient_ids_and_predictions_in_this_record": false
+}

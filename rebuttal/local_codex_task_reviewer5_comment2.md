@@ -1,8 +1,14 @@
 # Local Codex task — Reviewer 5, Comment 2
 
-## Execution scope override — 2026-12-14
+## Execution scope update — 2026-12-14
 
-The user authorized a local-data audit and verifiable paired tests, and explicitly instructed not to start training. Accordingly, the original split-level audit and tests are complete and recorded in `rebuttal/reviewer5_comment2_results.md`; the additional matched-seed phase was not run and remains pending. Do not report new-seed results or mark the entire reviewer request complete.
+A later user instruction supersedes the earlier audit-only restriction: proceed with the matched-seed ablation training. Run BRACS7 and BRACS3 only (four variants × five original splits × model seeds 2022 and 2023 = 80 new runs); BRCA4 is out of scope for this phase.
+
+For the new runs, use the same source feature cache, split CSVs, model configuration within each dataset, optimizer settings, and preprocessing across all four variants. Use a fixed 20-epoch budget with early stopping disabled and select the checkpoint by validation AUC for every variant. Set `no_preload` consistently across all variants to control RAM use. Pair the same model seed across variants within each split. Keep the BRACS3 2021 No Text Guidance loss-selected outputs separate from these new AUC-selected results.
+
+Generate and retain deterministic random-semantic tensors, class-shuffled tensors, their control seeds, class order, exact permutations, hashes, and source prompt hashes. The new class permutation is shared across 5x/10x/20x for a dataset/model-seed pair and reused across the five splits. Use unique output directories and preserve per-run logs, effective arguments, GPU evidence, checkpoints, metrics, and failures.
+
+Preflight status before launch: all 80 CLI configurations round-trip through the training parser; all five split unions contain 535 IDs per dataset and the corresponding three-scale features and map-info files are present; control features are generated and hash-verified. The training queue must wait until at least 6 GiB GPU memory is free. Record the live queue state in the local results archive and update this file after launch and completion.
 
 Read and follow `rebuttal/reviewer5_comment2_paired_tests_and_ablations.md`. This task concerns the statistical-comparison and ablation-stability reviewer comment only.
 
@@ -28,3 +34,13 @@ Read and follow `rebuttal/reviewer5_comment2_paired_tests_and_ablations.md`. Thi
 ## Completion note
 
 When complete, report the exact input files, comparisons and tests run, added-seed count, failed runs, generated files, commit SHA, and any remaining limitations. If blocked, state the concrete missing inputs and leave the task status pending.
+
+## Execution record — 2026-12-14
+
+- Completed the requested priority phase: BRACS7 and BRACS3, four variants, five original splits, model seeds 2022 and 2023; 80/80 runs completed, zero failed.
+- Each run completed 20 epochs without early stopping. All variants used the same effective training arguments within each matched split/seed group except the declared prompt/control inputs, No Text Guidance flags, and isolated output names. Checkpoints were selected by validation AUC. The legacy BRACS3 No Text Guidance loss-selected result was excluded.
+- The selector's validation AUC averages one-vs-rest AUC over classes present in that validation fold. Three BRACS7 validation folds lack one class; the separate fixed-seven-class summary is NaN for those folds, but each selected checkpoint's finite training-loop AUC was verified against its selected-epoch record.
+- No new significance test treated the two seeds as independent test cohorts. Results and within-split seed variability are descriptive; BRACS3 test slides overlap across original splits.
+- Reproducible aggregate tables, validation/config/checkpoint audits, deterministic control seeds/permutations, and sanitized provenance are recorded in `matched_seed_analysis/`. Model weights, slide/patient identifiers, and per-slide predictions are excluded from the uploaded aggregate artifacts.
+- The reviewer-response draft now reports the mixed dataset- and metric-dependent findings and the class-shuffle mechanism limitation. The response should not claim a consistent semantic-prior benefit.
+- Remote commit and GitHub verification: pending until the result artifacts are committed and pushed.

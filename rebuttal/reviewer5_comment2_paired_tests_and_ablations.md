@@ -1,6 +1,6 @@
 # Reviewer 5, Comment 2 — paired tests and ablation stability
 
-> **Status (2026-12-14):** Original split-level paired tests and the local source audit have been generated; see `reviewer5_comment2_results.md` and `reviewer5_comment2_analysis/`. No additional matched-seed training was started under the user's instruction, so the repeated-training part remains pending. Do not use the response draft as evidence that seed-level stability was tested.
+> **Status (2026-12-14):** The original split-level paired tests and source audit are complete. The priority matched-seed phase is also complete: 80/80 runs across BRACS7 and BRACS3, with four variants, five original splits, and model seeds 2022 and 2023. See `reviewer5_comment2_results.md`, `reviewer5_comment2_response_draft.md`, and the matched-seed artifacts listed there. The new runs are descriptive stability evidence only; they do not turn the five overlapping/reused split partitions into additional independent test cohorts.
 
 ## Reviewer concern
 
@@ -87,8 +87,8 @@ Prepare and commit:
 
 - Supplementary Table S1 with Table 1 paired comparisons and raw split-level differences;
 - Supplementary Table S2 with paired ablation contrasts;
-- Supplementary Table S3 with per-split, per-seed ablation results and variability summaries;
+- Supplementary Table S4 with per-split, per-seed ablation results and variability summaries (S3 is already used for patient-cluster bootstrap intervals);
 - the analysis script, input-file schema, software versions, and commands needed to reproduce the tables;
 - an updated point-by-point response that reports the actual tests, confidence intervals, corrected p-values, seed counts, and limitations.
 
-Keep results marked **pending** until computed from verified source data. Do not invent missing fold scores, p-values, confidence intervals, random seeds, or training outcomes.
+The plan above records the pre-execution protocol. Report only outcomes present in the audited files; do not infer significance from the repeated seeds or invent missing fold scores, p-values, confidence intervals, or training outcomes.
