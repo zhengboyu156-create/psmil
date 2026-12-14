@@ -20,7 +20,7 @@ The abstract does not match Table 1. It states that PSM-MIL consistently improve
 
 ## Draft response to the reviewer
 
-Thank you for identifying the mismatch between the abstract and Table 1. We agree that the original wording overstated the consistency of the performance gains across methods and feature extractors. We have revised the final two sentences of the abstract to describe the results more precisely. The revised text reads:
+Thank you for pointing out the discrepancy between the abstract and Table 1. We agree that the original wording did not fully reflect the variation in results across tasks and feature extractors. We have revised the final two sentences to describe the performance as competitive and to highlight the settings where the gains are most apparent, while removing the broad claim of robust generalization. The revised text reads as follows:
 
 > Experimental results on four WSI classification tasks demonstrate that PSM-MIL achieves competitive performance relative to existing MIL methods. Furthermore, PSM-MIL shows its clearest gains in balanced accuracy and macro F1 on fine-grained tasks using CONCH features.
 
