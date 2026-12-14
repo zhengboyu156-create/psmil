@@ -1,0 +1,9 @@
+﻿dataset,backbone,n_test_occurrences,n_unique_test_slides,repeated_slide_appearances,patient_metadata_available,metadata_file,unmapped_test_slides,n_unique_test_patients,patients_in_multiple_test_folds,max_slides_for_patient_in_one_test_fold,patients_leaking_across_roles_total,max_role_leaks_in_one_fold,cluster_bootstrap_eligible,reason
+BRACS7,CONCH,535,535,0,False,C:\Users\Administrator\Desktop\new spilt\bracs7_master.csv,535,,,,0,0,False,patient metadata unavailable
+BRACS7,PLIP,535,535,0,False,C:\Users\Administrator\Desktop\new spilt\bracs7_master.csv,535,,,,0,0,False,patient metadata unavailable
+BRACS3,CONCH,270,218,52,True,D:\bracs7\TTTT\TPPR-MIL - plip\dataset_csv\bracs3_master.csv,0,218,48,1,0,0,False,patients repeat across test folds
+BRACS3,PLIP,270,218,52,True,D:\bracs7\TTTT\TPPR-MIL - plip\dataset_csv\bracs3_master.csv,0,218,48,1,0,0,False,patients repeat across test folds
+BRCA4,CONCH,517,517,0,True,C:\Users\Administrator\Desktop\实验结果汇总\brca4-conch\数据集划分\BRCA_Molecular_PAM50_4class.csv,0,502,0,2,0,0,True,eligible for cluster bootstrap
+BRCA4,PLIP,517,517,0,True,C:\Users\Administrator\Desktop\实验结果汇总\brca4-conch\数据集划分\BRCA_Molecular_PAM50_4class.csv,0,502,0,2,0,0,True,eligible for cluster bootstrap
+TCGA-Lung,CONCH,1016,1016,0,True,C:\Users\Administrator\Desktop\tcga-split\TCGA_Lung_available_1016_main.csv,0,921,0,10,0,0,True,eligible for cluster bootstrap
+TCGA-Lung,PLIP,1016,1016,0,True,C:\Users\Administrator\Desktop\tcga-split\TCGA_Lung_available_1016_main.csv,0,921,0,10,0,0,True,eligible for cluster bootstrap

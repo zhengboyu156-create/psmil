@@ -1,6 +1,6 @@
 # Reviewer 5, Comment 2 — paired tests and ablation stability
 
-> **Status:** Experimental plan only. No p-values or multi-seed results have been generated yet. Replace every planned item with verified results before using the response draft.
+> **Status (2026-12-14):** Original split-level paired tests and the local source audit have been generated; see `reviewer5_comment2_results.md` and `reviewer5_comment2_analysis/`. No additional matched-seed training was started under the user's instruction, so the repeated-training part remains pending. Do not use the response draft as evidence that seed-level stability was tested.
 
 ## Reviewer concern
 

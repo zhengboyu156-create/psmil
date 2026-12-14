@@ -1,0 +1,28 @@
+{
+  "bootstrap": "stratified patient-cluster percentile bootstrap",
+  "replicates": 2000,
+  "master_seed": 20261214,
+  "metadata": {
+    "BRACS7": {
+      "available": false,
+      "rows": "",
+      "has_case_id": false
+    },
+    "BRACS3": {
+      "available": true,
+      "rows": 535,
+      "has_case_id": true
+    },
+    "BRCA4": {
+      "available": true,
+      "rows": 517,
+      "has_case_id": true
+    },
+    "TCGA-Lung": {
+      "available": true,
+      "rows": 1016,
+      "has_case_id": true
+    }
+  },
+  "training_started": false
+}

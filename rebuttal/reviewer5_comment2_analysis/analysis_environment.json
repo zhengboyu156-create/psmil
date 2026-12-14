@@ -1,0 +1,16 @@
+{
+  "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "pandas": "3.0.3",
+  "scipy": "1.17.1",
+  "scikit_learn": "1.9.0",
+  "paired_test": "two-sided exact Wilcoxon signed-rank by enumeration",
+  "zero_differences": "discarded (Wilcox convention)",
+  "ties": "average absolute ranks; all 2^n sign assignments enumerated",
+  "confidence_interval": "two-sided 95% Student-t interval for mean paired difference, df=4",
+  "holm_families": {
+    "Table1": 24,
+    "Table2": 45
+  },
+  "training_started": false
+}

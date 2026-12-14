@@ -1,0 +1,37 @@
+﻿dataset,backbone,method,seed,model_type,es_metric,disable_text_gate,disable_text_classifier,text_modulation_stage,config_sha256,source_root_alias,run_path_rel,metric_file_selection,checkpoint_selection_metric,checkpoint_epoch_fold0,max_epochs
+BRACS7,CONCH,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,fb60a9fea328c826a542458bcbf1709265b8b0d788966012e21256912f289b78,results_root,bracs7-conch\对比实验\三倍率文本,,loss,3,
+BRACS7,CONCH,MAP-MIL,,,,,,,,results_root,bracs7-conch\对比实验\MAPMIL_20x,f1_macro,,19,
+BRACS7,CONCH,CLAM-SB,2021.0,CLAM_SB_Wrapper,,,,,b9f817b8f87cb72c434cf41b71340ab9a203008aa4ea9f322e160ee0a1c9e047,results_root,bracs7-conch\对比实验\CLAM_SB_20x,,f1,6,
+BRACS7,PLIP,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,0295fb78d347ae59201e4ff4c739e6fa36c9ddd0176119c121819549f069ec84,results_root,bracs7-plip\对比实验\三倍率文本,,auc,17,
+BRACS7,PLIP,MAP-MIL,,,,,,,,results_root,bracs7-plip\对比实验\MAPMIL_20x,f1_macro,,8,
+BRACS7,PLIP,AttriMIL,2021.0,AttriMIL,,,,,f342637953da19998bd5d335d1f82349673483c497f6311535f8ac1855309285,results_root,bracs7-plip\对比实验\AttriMIL_20x\BRACS7_PLIP_AttriMIL_20x_LAYERNORM_s2021,,acc,13,
+BRACS3,CONCH,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,e5c5a9e157bfa8353269708ceed94e86bfa082842f28a57eea47f9ebe32eb30f,results_root,bracs3-conch\消融实验\5x10x20x_text,,loss,3,
+BRACS3,CONCH,CoD-MIL,,,,,,,,results_root,bracs3-conch\对比实验\CoD-MIL_10x20x,,,,
+BRACS3,CONCH,ACMIL,2021.0,ACMIL,,,,,ec86b31673f16941f2c7a2340843a44102d55fc5e87c995f82b552c66f5c34d6,results_root,bracs3-conch\对比实验\ACMIL_20x,,loss,3,
+BRACS3,CONCH,Max-pooling,2021.0,MaxMIL,,,,,b4cbf24924d49f3fcaec66143a84d0d3d6011f142713b77bc7666a0ab506c182,results_root,bracs3-conch\对比实验\MaxMIL_20x,,loss,6,
+BRACS3,PLIP,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,f0cd0a5fce742f694cb6db1258eb8f69e63ac8ddf76aad6bb270828782ce5d92,candidate_root_1,bracs3_plip_threebranch_aux_w453520_v17\BRACS3_PLIP_ThreeBranch_TEXT_AUX045_AUXW453520_V17_3SCALE_s2021,,acc,15,
+BRACS3,PLIP,MAP-MIL,,,,,,,,candidate_root_1,bracs3_plip_mapmil20_seed3407\BRACS3_PLIP_MAPMIL_20x_FORMAL_s3407,f1_macro,,8,
+BRCA4,CONCH,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,da4f64ff6864677c76fc051311d27698925efc583a2cbea6de6bfb2cb6d1d462,results_root,brca4-conch\ablation_single_text\5x10x20x_text,,loss,2,
+BRCA4,CONCH,MAP-MIL,,,,,,,,results_root,brca4-conch\对比实验\BRCA4_CONCH_MAPMIL_20x_s2021,f1_macro,,14,
+BRCA4,CONCH,MHIM-MIL,2021.0,MHIM,,,,,486c68301bd4d20ba836e463bb2ab2b60287bd070aa7d6354bed5ed00beb21ae,results_root,brca4-conch\对比实验\BRCA4_CONCH_MHIM_20x_s2021,,loss,1,
+BRCA4,PLIP,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,c87b97490c4c2ea61ec2f2a358b1fd2dc3e14d2d5ba55a3708e3f3ce7ed513f5,results_root,brca4-plip\对比实验\BRCA4_PLIP_ThreeBranchABMIL_TEXT_stage6_AUX165_AUXW453520_s2021,,auc,6,
+BRCA4,PLIP,MAP-MIL,,,,,,,,results_root,brca4-plip\对比实验\BRCA4_PLIP_MAPMIL_20x_s2021,f1_macro,,14,
+BRCA4,PLIP,CLAM-SB,2021.0,CLAM_SB_Wrapper,,,,,1630be011160c1bfb174eec8ff81dbea9c509ba3a12c2664308952a8451e09c7,results_root,brca4-plip\对比实验\BRCA4_PLIP_CLAM_SB_20x_s2021,,f1,15,
+BRCA4,PLIP,RRT-MIL,2021.0,MAMMOTH_RRT,,,,,30cdc5099848af9e383910a295dd427e6a2072af4b51b9340cd27104782d45dc,results_root,brca4-plip\对比实验\BRCA4_PLIP_MAMMOTH_RRT_20x_s2021,,acc,10,
+TCGA-Lung,CONCH,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,1b03b0170d249cfd634dc137658d197720f8fc968519e70be3d40aa2db05df47,results_root,tcgalung-conch\对比实验\Lung_ThreeBranchABMIL_TEXT_ADAPTIVE_BETA120_1016_PROMPTV6_AUX150_A5_080_s2021,,auc,2,
+TCGA-Lung,CONCH,AttriMIL,2021.0,AttriMIL,,,,,d799a7bbb63bb56836e39109d49358d6224953d6e02d5d1650a3508824eaa4f8,results_root,tcgalung-conch\对比实验\Lung_AttriMIL_20x_1016_s2021,,auc,1,
+TCGA-Lung,CONCH,ACMIL,2021.0,ACMIL,,,,,aac275a520132391078e0ec768d80af5e769c91115d2169e3523a503bc86b0b2,results_root,tcgalung-conch\对比实验\Lung_ACMIL_20x_1016_s2021,,loss,3,
+TCGA-Lung,PLIP,PSM-MIL,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,5102e7fd79d4d508d857c326b12dd4e3c25076aa236e1104c64f3896389789c7,results_root,tcgalung-plip\对比实验\Lung_ThreeBranchABMIL_TEXT_PLIP_AUX150_A5_080_A10_200_A20_150_s2021,,auc,17,
+TCGA-Lung,PLIP,CoD-MIL,,,,,,,,results_root,tcgalung-plip\对比实验\Lung_CoD_MIL_10x20x_1016_s2021,,,,
+BRACS7,CONCH,Full model,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,fb60a9fea328c826a542458bcbf1709265b8b0d788966012e21256912f289b78,results_root,bracs7-conch\对比实验\三倍率文本,,,,20.0
+BRACS7,CONCH,Random Text,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,009fc1af7791262e0efd5f4bc3f32ab9080307d5ff470b7f292e824551caf695,results_root,bracs7-conch\消融实验\文本内容有效性消融\BRACS7_CONCH_TEXTCTRL_RANDOM_TEXT_s2021,,,,20.0
+BRACS7,CONCH,Class-shuffled Text,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,7ace79b58dee8df98f3b63e134dd18af262ac20e9a807355cff54f889480700c,results_root,bracs7-conch\消融实验\文本内容有效性消融\BRACS7_CONCH_TEXTCTRL_CLASS_SHUFFLED_TEXT_s2021,,,,20.0
+BRACS7,CONCH,No Text Guidance,2021.0,ThreeBranchABMIL_TEXT,auc,True,True,pre,a886733109c54afb92400b34f1cd3d0ce9c34450bb0d11eed3b261742ccd5228,results_root,bracs7-conch\消融实验\文本引导机制消融实验\同时去除文本门控和文本分类器,,,,20.0
+BRACS3,CONCH,Full model,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,e5c5a9e157bfa8353269708ceed94e86bfa082842f28a57eea47f9ebe32eb30f,results_root,bracs3-conch\消融实验\5x10x20x_text,,,,20.0
+BRACS3,CONCH,Random Text,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,26f1e5c4043f06d5247aeb68ccd01ccb453ed205ffbc19a1dfb79529a3e72547,results_root,bracs3-conch\消融实验\文本内容有效性消融\BRACS3_CONCH_TEXTCTRL_RANDOM_TEXT_s2021,,,,20.0
+BRACS3,CONCH,Class-shuffled Text,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,dda33f71347b96da5f4ed857c0e36b23b390992f9b82b409d1d5a18fdac5446a,results_root,bracs3-conch\消融实验\文本内容有效性消融\BRACS3_CONCH_TEXTCTRL_CLASS_SHUFFLED_TEXT_s2021,,,,20.0
+BRACS3,CONCH,No Text Guidance,2021.0,ThreeBranchABMIL_TEXT,loss,True,True,pre,8b628e0ef56fbe3230dd29f814363a9351dc172c55d6bafd11218c6107e979b1,results_root,bracs3-conch\消融实验\文本引导机制消融实验_PAPER_SPLIT_AUX045_VALLOSS\BRACS3_CONCH_TEXTABL_NO_TEXT_GUIDANCE_PAPERSPLIT_AUX045_VALLOSS_s2021,,,,20.0
+BRCA4,CONCH,Full model,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,da4f64ff6864677c76fc051311d27698925efc583a2cbea6de6bfb2cb6d1d462,results_root,brca4-conch\ablation_single_text\5x10x20x_text,,,,20.0
+BRCA4,CONCH,Random Text,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,b4d0d92dc0391e9ea4573c006c01b9a41d79a965ad12b5e08b813bc5cc27c340,results_root,brca4-conch\消融实验\文本内容有效性消融\BRCA4_CONCH_TEXTCTRL_RANDOM_TEXT_s2021,,,,20.0
+BRCA4,CONCH,Class-shuffled Text,2021.0,ThreeBranchABMIL_TEXT,auc,False,False,pre,2a026619e57b006a74e34202b1b3a044ee4970157ccd81e3da79a7e02ddc1042,results_root,brca4-conch\消融实验\文本内容有效性消融\BRCA4_CONCH_TEXTCTRL_CLASS_SHUFFLED_TEXT_s2021,,,,20.0
+BRCA4,CONCH,No Text Guidance,2021.0,ThreeBranchABMIL_TEXT,auc,True,True,pre,89dd8a7c512fd7fe66fa2a2f680c9bc3fb46a737885a4b59ac58316378302784,results_root,brca4-conch\消融实验\文本引导机制消融实验_CDRIVE\BRCA4_CONCH_TEXTABL_NO_TEXT_GUIDANCE_CDRIVE_s2021,,,,20.0

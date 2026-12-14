@@ -1,0 +1,13 @@
+﻿dataset,backbone,metric,fixed_baseline,n_patients,n_slides,slides_per_patient_max,oof_aggregate_difference_pp,paired_patient_cluster_bootstrap_ci95_low_pp,paired_patient_cluster_bootstrap_ci95_high_pp,bootstrap_resamples,bootstrap_seed,resampling
+BRCA4,CONCH,AUC,MAP-MIL,502,517,2,0.15842364651589946,-1.7439625322565881,2.1212343159609968,2000,20262242,stratified patient-cluster percentile bootstrap; shared patient resamples
+BRCA4,CONCH,BACC,MHIM-MIL,502,517,2,2.257001488729067,-1.940765153351285,6.781248938864975,2000,20262290,stratified patient-cluster percentile bootstrap; shared patient resamples
+BRCA4,CONCH,F1m,MHIM-MIL,502,517,2,1.3682337511693277,-3.0725577989271087,5.65510403188249,2000,20262253,stratified patient-cluster percentile bootstrap; shared patient resamples
+BRCA4,PLIP,AUC,MAP-MIL,502,517,2,-2.7783735177317084,-5.036458331384931,-0.5556420618020534,2000,20262188,stratified patient-cluster percentile bootstrap; shared patient resamples
+BRCA4,PLIP,BACC,CLAM-SB,502,517,2,0.8687717782402089,-3.8146611199750624,5.410136210686504,2000,20262236,stratified patient-cluster percentile bootstrap; shared patient resamples
+BRCA4,PLIP,F1m,RRT-MIL,502,517,2,0.0386957598685882,-4.732812364496338,5.077877306602787,2000,20262199,stratified patient-cluster percentile bootstrap; shared patient resamples
+TCGA-Lung,CONCH,AUC,AttriMIL,921,1016,10,-0.2803194789081829,-0.7524275573004147,0.21740879500616356,2000,20262648,stratified patient-cluster percentile bootstrap; shared patient resamples
+TCGA-Lung,CONCH,BACC,ACMIL,921,1016,10,0.2838089330024758,-0.5889825123262732,1.1570775908321909,2000,20262696,stratified patient-cluster percentile bootstrap; shared patient resamples
+TCGA-Lung,CONCH,F1m,ACMIL,921,1016,10,0.29410623313145834,-0.6017536962770944,1.186896549388914,2000,20262659,stratified patient-cluster percentile bootstrap; shared patient resamples
+TCGA-Lung,PLIP,AUC,CoD-MIL,921,1016,10,0.5265198511166318,0.00936242414782278,1.0715075429590044,2000,20262594,stratified patient-cluster percentile bootstrap; shared patient resamples
+TCGA-Lung,PLIP,BACC,CoD-MIL,921,1016,10,0.9801488833747101,-0.28111827036423415,2.2332354765292752,2000,20262642,stratified patient-cluster percentile bootstrap; shared patient resamples
+TCGA-Lung,PLIP,F1m,CoD-MIL,921,1016,10,0.9841137879830342,-0.2834414736747263,2.2714030882127716,2000,20262605,stratified patient-cluster percentile bootstrap; shared patient resamples

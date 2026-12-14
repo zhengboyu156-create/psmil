@@ -1,5 +1,9 @@
 # Local Codex task — Reviewer 5, Comment 2
 
+## Execution scope override — 2026-12-14
+
+The user authorized a local-data audit and verifiable paired tests, and explicitly instructed not to start training. Accordingly, the original split-level audit and tests are complete and recorded in `rebuttal/reviewer5_comment2_results.md`; the additional matched-seed phase was not run and remains pending. Do not report new-seed results or mark the entire reviewer request complete.
+
 Read and follow `rebuttal/reviewer5_comment2_paired_tests_and_ablations.md`. This task concerns the statistical-comparison and ablation-stability reviewer comment only.
 
 ## Required work
