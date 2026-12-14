@@ -43,4 +43,4 @@ When complete, report the exact input files, comparisons and tests run, added-se
 - No new significance test treated the two seeds as independent test cohorts. Results and within-split seed variability are descriptive; BRACS3 test slides overlap across original splits.
 - Reproducible aggregate tables, validation/config/checkpoint audits, deterministic control seeds/permutations, and sanitized provenance are recorded in `matched_seed_analysis/`. Model weights, slide/patient identifiers, and per-slide predictions are excluded from the uploaded aggregate artifacts.
 - The reviewer-response draft now reports the mixed dataset- and metric-dependent findings and the class-shuffle mechanism limitation. The response should not claim a consistent semantic-prior benefit.
-- Remote commit and GitHub verification: pending until the result artifacts are committed and pushed.
+- Result bundle pushed to GitHub `main` in commit `ea767397d7e6cfea17ba43a2975255e2e32c97be`; the remote branch and Supplementary Table S4 blob were fetched and verified. The commit is an ancestor of the current remote `main`.
