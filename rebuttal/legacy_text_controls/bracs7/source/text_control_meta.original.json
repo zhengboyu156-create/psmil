@@ -1,0 +1,61 @@
+{
+  "seed": 20260723,
+  "class_order": [
+    "N",
+    "PB",
+    "UDH",
+    "FEA",
+    "ADH",
+    "DCIS",
+    "IC"
+  ],
+  "class_shuffle_perm": [
+    3,
+    4,
+    5,
+    6,
+    0,
+    1,
+    2
+  ],
+  "shuffle_design": "distant severity-level mismatch; no class keeps its original or adjacent text prototype",
+  "source": "D:\\bracs7\\text feature",
+  "files": [
+    {
+      "scale": "5x",
+      "source_shape": [
+        7,
+        512
+      ],
+      "source_mean_norm": 1.0,
+      "random_path": "C:\\Users\\Administrator\\Desktop\\bracs7_conch_text_content_ablation\\text_controls\\random\\bracs7_conch_text_features_5x.pt",
+      "random_mean_norm": 1.0,
+      "class_shuffled_path": "C:\\Users\\Administrator\\Desktop\\bracs7_conch_text_content_ablation\\text_controls\\class_shuffled\\bracs7_conch_text_features_5x.pt",
+      "class_shuffled_mean_norm": 1.0
+    },
+    {
+      "scale": "10x",
+      "source_shape": [
+        7,
+        512
+      ],
+      "source_mean_norm": 1.0,
+      "random_path": "C:\\Users\\Administrator\\Desktop\\bracs7_conch_text_content_ablation\\text_controls\\random\\bracs7_conch_text_features_10x.pt",
+      "random_mean_norm": 1.0,
+      "class_shuffled_path": "C:\\Users\\Administrator\\Desktop\\bracs7_conch_text_content_ablation\\text_controls\\class_shuffled\\bracs7_conch_text_features_10x.pt",
+      "class_shuffled_mean_norm": 1.0
+    },
+    {
+      "scale": "20x",
+      "source_shape": [
+        7,
+        512
+      ],
+      "source_mean_norm": 1.0,
+      "random_path": "C:\\Users\\Administrator\\Desktop\\bracs7_conch_text_content_ablation\\text_controls\\random\\bracs7_conch_text_features_20x.pt",
+      "random_mean_norm": 1.0,
+      "class_shuffled_path": "C:\\Users\\Administrator\\Desktop\\bracs7_conch_text_content_ablation\\text_controls\\class_shuffled\\bracs7_conch_text_features_20x.pt",
+      "class_shuffled_mean_norm": 1.0
+    }
+  ]
+}

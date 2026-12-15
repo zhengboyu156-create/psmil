@@ -1,0 +1,23 @@
+{
+  "dataset": "BRACS3",
+  "scope": "legacy five-split Table 2 class-shuffled and random semantic controls",
+  "class_order": ["0_Benign", "1_Atypia", "2_Malignant"],
+  "class_shuffled": {
+    "permutation": [1, 2, 0],
+    "mapping": {
+      "0_Benign": "1_Atypia",
+      "1_Atypia": "2_Malignant",
+      "2_Malignant": "0_Benign"
+    },
+    "verification": "For each scale, each archived class-shuffled row is bitwise equal to the source prototype row at the corresponding permutation index.",
+    "scales": ["5x", "10x", "20x"]
+  },
+  "random_semantic": {
+    "tensor_files_included": true,
+    "generation_code_found": false,
+    "generation_seed": null,
+    "note": "The legacy run config points to these tensors, but the corresponding generator and seed metadata were not found locally."
+  },
+  "training_seed": 2021,
+  "training_seed_is_not_control_generation_seed": true
+}
