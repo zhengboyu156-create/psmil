@@ -1,0 +1,63 @@
+{
+  "attempts": 8,
+  "successful_runs": 8,
+  "failed_runs": 0,
+  "runs": [
+    {
+      "seed": 2029,
+      "variant": "Class-shuffled Semantic",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2029,
+      "variant": "No Semantic Modulation",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2030,
+      "variant": "Class-shuffled Semantic",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2030,
+      "variant": "No Semantic Modulation",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2031,
+      "variant": "Class-shuffled Semantic",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2031,
+      "variant": "No Semantic Modulation",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2032,
+      "variant": "Class-shuffled Semantic",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2032,
+      "variant": "No Semantic Modulation",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    }
+  ]
+}

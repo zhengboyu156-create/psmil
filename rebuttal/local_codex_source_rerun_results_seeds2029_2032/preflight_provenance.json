@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "feature_integrity": {
+    "manifest_entries": 4815,
+    "files_hashed": 4815,
+    "missing_files": 0,
+    "size_mismatches": 0,
+    "sha256_mismatches": 0,
+    "feature_bytes": 14429685068
+  },
+  "split": {
+    "master_rows": 547,
+    "unique_master_ids": 547,
+    "train": 375,
+    "validation": 53,
+    "test": 107,
+    "overlap": 0,
+    "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8"
+  },
+  "source_files": 122,
+  "source_hash_mismatches": 0,
+  "asset_files": 9,
+  "asset_hash_mismatches": 0,
+  "text_tensor_permutation_verified": true,
+  "class_permutation": [
+    3,
+    4,
+    5,
+    6,
+    0,
+    1,
+    2
+  ],
+  "runtime": {
+    "python": "3.10.22",
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "prohibited_weight_mount_accessed": false,
+  "note": "Feature-file hashes were verified in the recorded preflight; source and asset hashes were rechecked for these runs."
+}
