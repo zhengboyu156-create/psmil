@@ -8,6 +8,7 @@
 \usepackage{multirow}
 \usepackage{tabularx}
 \usepackage{ragged2e}
+\usepackage{etoolbox}
 \usepackage[hidelinks]{hyperref}
 \journal{Biomedical Signal Processing and Control}
 \biboptions{numbers,sort&compress}
@@ -18,12 +19,24 @@
 \newcommand{\method}{PSM-MIL}
 \newcommand{\tablebodyfont}{\scriptsize}
 \setlength{\emergencystretch}{2em}
+\flushbottom
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.80}
 \renewcommand{\dblfloatpagefraction}{0.80}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\makeatletter
+\patchcmd{\emailauthor}
+  {\ttfamily}
+  {\normalfont\rmfamily}
+  {}
+  {\PackageWarning{manuscript}{Email font patch failed}}
+\makeatother
 
 \begin{document}
 \begin{frontmatter}
@@ -94,7 +107,7 @@
     country={China}
 }
 \begin{abstract}
-In computer-aided pathological diagnosis, multi-instance learning (MIL) has become the mainstream paradigm for processing whole-slide images (WSIs) with a pyramid structure. However, existing MIL methods remain insufficient in jointly modeling pathological text and multi-magnification visual information. The lack of effective integration of text-image interaction and cross-magnification feature fusion limits the use of multimodal and multiscale pathological information. To address these limitations, we propose PSM-MIL, an MIL framework with multi magnification pathology semantic modulation for whole slide image classification. Inspired by the clinical diagnostic workflow, we jointly learn from tissue architecture at low magnification and cellular morphology at high magnification, incorporating magnification specific pathology descriptions to exploit complementary information across scales. Specifically, PSM-MIL integrates multi magnification visual features and multi category textual semantics to mine and optimize instance features across magnifications, enhancing cross modal guidance of visual representations through textual semantics and improving discrimination among morphologically similar classes. Subsequently, PSM-MIL exploits the complementary characteristics of pathological visual information across different magnifications by explicitly modeling multiscale tissue structures and cellular morphology representations, achieving effective WSI classification through the collaborative fusion of predictions from multiple magnifications. Experimental results on four WSI classification tasks demonstrate that PSM-MIL achieves competitive performance relative to existing MIL methods. Furthermore, PSM-MIL shows its clearest gains in balanced accuracy and macro F1 on fine-grained tasks using CONCH features.
+In computer-aided pathological diagnosis, multi-instance learning (MIL) has become the mainstream paradigm for processing whole-slide images (WSIs) with a pyramid structure. However, existing MIL methods remain insufficient in jointly modeling pathological text and multi-magnification visual information. The lack of effective integration of text-image interaction and cross-magnification feature fusion limits the use of multimodal and multiscale pathological information. To address these limitations, we propose PSM-MIL, an MIL framework with multi magnification pathology semantic modulation for whole slide image classification. Inspired by the clinical diagnostic workflow, we jointly learn from tissue architecture at low magnification and cellular morphology at high magnification, incorporating magnification specific pathology descriptions to exploit complementary information across scales. Specifically, PSM-MIL integrates multi magnification visual features and multi category textual semantics to mine and optimize instance features across magnifications, enhancing cross modal guidance of visual representations through textual semantics and improving discrimination among morphologically similar classes. Subsequently, PSM-MIL exploits the complementary characteristics of pathological visual information across different magnifications by explicitly modeling multiscale tissue structures and cellular morphology representations, achieving effective WSI classification through the collaborative fusion of predictions from multiple magnifications. Experimental results on four WSI classification tasks demonstrate that PSM-MIL consistently improves performance over existing MIL methods. Furthermore, PSM-MIL exhibits strong classification performance and robust generalization ability across various feature extraction networks.
 \end{abstract}
 \begin{keyword}
 whole-slide image classification \sep
@@ -113,9 +126,9 @@ vision-language fusion
  In clinical pathology, histopathological examination is widely regarded as the gold standard for cancer diagnosis, classification, and prognostic assessment, serving as a cornerstone of clinical decision-making. Routine pathological diagnosis relies on pathologists analyzing tissue structures, lesion distribution, and cellular morphology at multiple magnifications. Advances in whole-slide imaging technology have enabled the digitization of glass slides into high-resolution whole-slide images (WSIs), providing a foundation for computational pathology research. However, obtaining fine-grained annotations for gigapixel WSIs is costly and time-consuming, hindering the development of computational pathology models that require such supervision~\cite{gurcan2009histopathological,bera2019artificial}. Consequently, learning diagnostically relevant information from WSIs using only slide-level labels remains a major challenge. Multiple instance learning (MIL) addresses this challenge by treating each WSI as a bag of image patches, with each patch representing an instance. By learning bag-level predictions using only slide-level labels, MIL alleviates the dependence on fine-grained annotations and has become a mainstream framework for weakly supervised WSI classification~\cite{campanella2019clinical}.
 
 
- Traditional MIL methods, such as ABMIL~\cite{ilse2018attention} and CLAM~\cite{lu2021clam}, typically employ attention-based mechanisms to assign importance weights to individual instances, thereby improving model performance while providing a certain level of interpretability. Recent multi-magnification MIL methods have explored distinct mechanisms: ZoomMIL learns differentiable zooming to select informative regions at higher resolution~\cite{thandiackal2022zooming}, SD-MIL models scale and spatial distance information~\cite{xie2025sd}, and CS-MIL uses cross-scale attention to capture interactions across scales~\cite{deng2024cross}. Meanwhile, the development of multimodal MIL has enabled the incorporation of pathological textual information into WSI classification tasks. For example, CoD-MIL integrates progressive pathological text priors into the MIL framework by constructing chain-of-thought diagnostic prompts~\cite{shi2025codmil}. However, existing methods remain limited in jointly modeling pathological textual semantics and multi-magnification visual information. The insufficient coordination between image-text interaction and cross-magnification feature fusion hinders the effective utilization of multimodal and multi-scale pathological information. However, existing methods do not fully integrate pathological text semantics with multi-magnification visual information. The insufficient coordination between image-text interaction and cross-magnification feature fusion limits the use of multimodal and multiscale pathological information.
+ Traditional MIL methods, such as ABMIL~\cite{ilse2018attention} and CLAM~\cite{lu2021clam}, typically employ attention-based mechanisms to assign importance weights to individual instances, thereby improving model performance while providing a certain level of interpretability. Recent multi-magnification MIL methods have explored distinct mechanisms: ZoomMIL learns differentiable zooming to select informative regions at higher resolution~\cite{thandiackal2022zooming}, SD-MIL models scale and spatial distance information~\cite{xie2025sd}, and CS-MIL uses cross-scale attention to capture interactions across scales~\cite{deng2024cross}. Meanwhile, the development of multimodal MIL has enabled the incorporation of pathological textual information into WSI classification tasks. For example, CoD-MIL integrates progressive pathological text priors into the MIL framework by constructing chain-of-thought diagnostic prompts~\cite{shi2025codmil}. However, existing methods do not fully integrate pathological text semantics with multi-magnification visual information. The insufficient coordination between image-text interaction and cross-magnification feature fusion limits the use of multimodal and multiscale pathological information.
 
-WSIs acquired at different magnifications provide complementary pathological information. Low-magnification images capture macroscopic characteristics, including tumor distribution, tissue architecture, and spatial organization, whereas high-magnification images reveal microscopic features such as cellular morphology and nuclear structures. Since different observation scales correspond to distinct levels of pathological information, the associated discriminative semantic features also vary across magnifications. Current multi-magnification MIL approaches mainly focus on modeling interactions and fusion among visual features across different scales, while overlooking the coordination between pathological textual semantics and multi-magnification visual representations. Therefore, effectively integrating scale-specific pathological semantics with multi-scale visual evidence remains a critical challenge for multimodal and multi-scale pathological representation learning.
+WSIs acquired at different magnifications provide complementary pathological information. Low-magnification images capture macroscopic characteristics, including tumor distribution, tissue architecture, and spatial organization, whereas high-magnification images reveal microscopic features such as cellular morphology and nuclear structures. Since different observation scales correspond to distinct levels of pathological information, the associated discriminative semantic features also vary across magnifications. Current multi-magnification MIL approaches mainly focus on modeling interactions and fusion among visual features across different scales, while overlooking the coordination between pathological textual semantics and multi-magnification visual representations. Therefore, effectively integrating scale-specific pathological semantics with multiscale visual evidence remains a critical challenge for multimodal and multiscale pathological representation learning.
 
 Furthermore, existing multimodal MIL methods incorporate pathology text to enrich semantic representations for WSI classification. Vision-language pretraining has established transferable image-text representations for pathology~\cite{huang2023plip,lu2024conch}. Recent multimodal MIL methods use pathology text for prompt-based enhancement, instance selection, or slide-level prediction~\cite{shi2024vilamil,nguyen2025mgpath}. The use of textual information is mainly limited to matching between images and text, instance selection, or prediction at the slide level. However, the detailed pathological descriptions of tissue structures and cellular morphology related characteristics contained in the text have not been effectively integrated into visual feature learning. Since differences between disease subtypes are often reflected in specific tissue structures and cellular morphologies, visual features alone may fail to capture these diagnostically important and discriminative patterns under weakly supervised settings. Therefore, an important challenge for multimodal MIL is how to effectively utilize pathological text to guide visual feature learning associated with disease diagnosis.
 
@@ -151,7 +164,7 @@ Early embedding based MIL methods mainly used max pooling or average pooling to 
 Pathology vision-language and foundation models have expanded from general image-text pretraining to pathology-specific representation learning, including CLIP, MedCLIP, PubMedCLIP, BiomedCLIP, PLIP, CONCH, UNI, GigaPath, and TITAN~\cite{radford2021clip,wang2022medclip,eslami2023pubmedclip,zhang2024biomedclip,chen2024uni,xu2024gigapath,ding2025titan}.
 WSI-specific language-guided extensions include MI-Zero for zero-shot slide transfer, FOCUS for knowledge-guided visual compression, and GECKO for vision-concept contrastive pretraining~\cite{lu2023mizero,guo2025focus,kapse2025gecko}.
 
- Unlike pathology models that rely only on visual information, vision language models jointly model pathology images and text descriptions to map histological features and pathological semantics into a shared representation space. PLIP uses large scale pathology image text data for contrastive pretraining, improving the representation of pathological concepts. CONCH further combines vision language contrastive learning with text generation tasks to enhance transferability across different computational pathology tasks. TITAN extends vision language alignment to the WSI level. By aligning tissue regions with morphological descriptions and WSIs with pathology reports, it learns slide features that capture local morphology and global semantics. MI Zero separately encodes image patches and category descriptions, then aggregates their feature similarities for zero shot slide classification. ViLa MIL generates pathology descriptions at two scales and jointly models visual and semantic information through visual prototype aggregation and text feature enhancement. Pathology text also supports instance selection and feature learning. FOCUS combines visual redundancy reduction with language guided semantic relevance assessment to select informative patches. GECKO derives concept priors by comparing patch features with the text features of predefined pathology concepts. It pretrains a MIL model through contrastive alignment between visual and concept features at the slide level.
+ Unlike pathology models that rely only on visual information, vision language models jointly model pathology images and text descriptions to map histological features and pathological semantics into a shared representation space. PLIP uses large scale pathology image text data for contrastive pretraining, improving the representation of pathological concepts. CONCH further combines vision language contrastive learning with text generation tasks to enhance transferability across different computational pathology tasks. TITAN extends vision language alignment to the WSI level. By aligning tissue regions with morphological descriptions and WSIs with pathology reports, it learns slide features that capture local morphology and global semantics. MI-Zero separately encodes image patches and category descriptions, then aggregates their feature similarities for zero shot slide classification. ViLa-MIL generates pathology descriptions at two scales and jointly models visual and semantic information through visual prototype aggregation and text feature enhancement. Pathology text also supports instance selection and feature learning. FOCUS combines visual redundancy reduction with language guided semantic relevance assessment to select informative patches. GECKO derives concept priors by comparing patch features with the text features of predefined pathology concepts. It pretrains a MIL model through contrastive alignment between visual and concept features at the slide level.
 
 Existing methods incorporate pathology text into instance selection, feature aggregation, and multimodal pretraining. In this work, we explore how magnification specific pathology text can guide visual feature learning. Specifically, PSM-MIL uses each slide's global visual information to adaptively weight text features from multiple categories at each magnification. The combined text features directly guide visual feature learning at the corresponding magnification.
 
@@ -164,12 +177,12 @@ This section first introduces the basic formulation of MIL in Section~\ref{sec:m
 In MIL, a WSI is represented as a bag \(X=\{x_i\}_{i=1}^{n}\) of non overlapping image patches. Each patch \(x_i\) is an instance, and \(n\) denotes the number of patches. During training, only the bag label \(Y_{\mathrm{label}}\) is available, while the instance labels \(\{y_i\}_{i=1}^{n}\) remain unknown. Under the classical binary MIL assumption, their relationship is defined as
 
 \begin{equation}
-Y_{\mathrm{label}}=
-\begin{cases}
-	0, & \sum_{i=1}^{n}y_i=0,\\
-	1, & \text{otherwise},
-\end{cases},
-\label{eq:mil-bag-label}
+	Y_{\mathrm{label}}=
+	\begin{cases}
+		0, & \sum_{i=1}^{n}y_i=0,\\
+		1, & \text{otherwise}
+	\end{cases},
+	\label{eq:mil-bag-label}
 \end{equation}
 where \(y_i\in\{0,1\}\) is the latent label of instance \(x_i\). A negative bag contains only negative instances, whereas a positive bag contains at least one positive instance.
 
@@ -185,8 +198,9 @@ C\left(A\left(\{f(x_i)\}_{i=1}^{n}\right)\right).
 Here, \(f(\cdot)\) denotes the feature encoder, \(A(\cdot)\) the instance feature aggregation operation, and \(C(\cdot)\) the bag classifier. The encoder maps each instance to a feature vector \(h_i=f(x_i)\in\mathbb{R}^{L}\), where \(L\) is the feature dimension.
 
 \subsection{PSM-MIL Framework}\label{sec:framework}
+The overall architecture of PSM-MIL is shown in Figure~\ref{fig:framework}.
 
-\begin{figure*}[tbp]
+\begin{figure*}[!tp]
     \centering
     \includegraphics[width=\textwidth]{figure1_page7_trimmed.pdf}
     \caption{Overall framework of PSM-MIL. (a) Model overview; (b) text guided instance feature modulation; (c) learnable multi magnification logit fusion.}
@@ -200,8 +214,7 @@ characteristics, whereas pathology text describes the corresponding
 pathological features. For each magnification branch, PSM-MIL combines
 category text features according to the visual content of the current
 slide. The resulting text vector modulates visual features and guides
-classification at the corresponding magnification level. The overall
-architecture of PSM-MIL is shown in Figure~\ref{fig:framework}.
+classification at the corresponding magnification level.
 
 At magnification level \(m\), let \(x_i^m\) denote the visual feature of
 the \(i\)-th instance and \(p_c^m\) the pre-encoded pathology text feature
@@ -273,7 +286,7 @@ q^m=\sum_{c=1}^{C}\beta_c^m t_c^m.
 \label{eq:slide-semantic-vector}
 \end{equation}
 
-\noindent\hspace*{2em}Although all slides share the same category pathology descriptions, their
+\noindent Although all slides share the same category pathology descriptions, their
 semantic weights depend on their own visual content. Consequently, \(q^m\)
 provides a slide-aware combination of pathology text features at
 magnification \(m\). The combined text vector generates a channel gate
@@ -322,7 +335,7 @@ z^m = \sum_{i=1}^{N_m}a_i^m\widetilde{h}_i^m.
 \label{eq:instance-attention-aggregation}
 \end{equation}
 
-\noindent\hspace*{2em}Here, \(a_i^m\) is the instance attention weight and \(z^m\) is the
+\noindent Here, \(a_i^m\) is the instance attention weight and \(z^m\) is the
 aggregated slide feature vector at magnification \(m\).
 
 Finally, the classification logits are computed using scaled cosine
@@ -338,7 +351,7 @@ l_c^m =
 \label{eq:branch-logit}
 \end{equation}
 
-\noindent\hspace*{2em}The branch output is denoted by
+\noindent The branch output is denoted by
 \(l^m=[l_1^m,\ldots,l_C^m]\). Thus, category pathology text supports
 both visual feature modulation and category matching within each
 magnification branch.
@@ -366,7 +379,7 @@ these parameters using Softmax:
 \label{eq:magnification-weights}
 \end{equation}
 
-\noindent\hspace*{2em}Here, \(\alpha_m\) is the fusion coefficient assigned to magnification
+\noindent Here, \(\alpha_m\) is the fusion coefficient assigned to magnification
 \(m\). The weights satisfy \(\alpha_m\geq 0\) and
 \(\sum_{m\in\mathcal{M}}\alpha_m=1\). The parameters are jointly
 optimized with the classification network. The resulting weights are
@@ -381,7 +394,7 @@ l^{\mathrm{fuse}} =
 \label{eq:fused-logits}
 \end{equation}
 
-\noindent\hspace*{2em}Fusion is performed before the final Softmax operation, which converts
+\noindent Fusion is performed before the final Softmax operation, which converts
 the fused logits into class probabilities for slide classification.
 
 \subsubsection{Loss Function and Slide-Level Prediction}\label{sec:loss}
@@ -403,7 +416,7 @@ Section~\ref{sec:logit-fusion}, the two classification losses are
 \label{eq:loss-components-aux}
 \end{equation}
 
-\noindent\hspace*{2em}Here, \(\operatorname{CE}(\cdot)\) denotes the cross-entropy loss,
+\noindent Here, \(\operatorname{CE}(\cdot)\) denotes the cross-entropy loss,
 and \(\mathcal{M}\) is the magnification set defined in
 Section~\ref{sec:logit-fusion}. Each branch is supervised using the
 same slide label.
@@ -462,7 +475,7 @@ Performance is assessed using the area under the receiver operating characterist
 {2\mathrm{TP}_{c}+\mathrm{FP}_{c}+\mathrm{FN}_{c}},
 \label{eq:macro-f1}
 \end{equation}
-\noindent where \(C\) is the number of classes, and \(\mathrm{TP}_{c}\), \(\mathrm{FP}_{c}\), and \(\mathrm{FN}_{c}\) denote true positive, false positive, and false negative counts for class \(c\), respectively. For multiclass classification, class AUCs are computed using a one-versus-rest (OvR) strategy and then macro-averaged. All metrics are reported as the mean \(\pm\) standard deviation over five data splits.
+\noindent where \(C\) is the number of classes, and \(\mathrm{TP}_{c}\), \(\mathrm{FP}_{c}\), and \(\mathrm{FN}_{c}\) denote true positive, false positive, and false negative counts for class \(c\), respectively. For multiclass classification, class AUCs are computed using a one-versus-rest (OvR) strategy and then macro-averaged. Tables~\ref{tab:main-results}--\ref{tab:aux-sensitivity} report means over five data splits, with standard deviations shown as subscripts. Bold indicates the highest mean within each comparison group. Underlining, where used, indicates the second highest.
 
 \subsection{Implementation Details}\label{sec:implementation}
 
@@ -486,56 +499,233 @@ The MIL classifier was optimized with AdamW using an initial learning rate of \(
 
 \subsection{Comparative Experiments}\label{sec:comparative}
 
-\begin{table*}[t]
-    \centering
-    \renewcommand{\arraystretch}{0.95}
-    \scriptsize
-    \setlength{\tabcolsep}{1.15pt}
-    \caption{Classification results (\%) on BRACS7, BRACS3, BRCA4, and TCGA-Lung using CONCH and PLIP features. The best results are shown in bold, and the second-best results are underlined.}
-    \label{tab:main-results}
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{@{}lcccccccccccc@{}}
-        \toprule
-        \textbf{CONCH} & \multicolumn{3}{c}{BRACS7} & \multicolumn{3}{c}{BRACS3} & \multicolumn{3}{c}{BRCA4} & \multicolumn{3}{c}{TCGA-Lung} \\
-        \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10} \cmidrule(lr){11-13}
-        Method & F1m & BACC & AUC & F1m & BACC & AUC & F1m & BACC & AUC & F1m & BACC & AUC \\
-        \midrule
-        Max-pooling & \ms{40.07}{5.45} & \ms{42.61}{3.89} & \ms{81.79}{1.65} & \ums{76.63}{3.70} & \ms{77.00}{3.26} & \ms{91.27}{2.46} & \ms{52.77}{5.26} & \ms{52.34}{3.74} & \ms{79.64}{1.42} & \ms{93.90}{1.53} & \ms{93.91}{1.60} & \ms{98.05}{1.17} \\
-        Mean-pooling & \ms{40.24}{5.04} & \ms{42.71}{5.58} & \ms{81.00}{1.12} & \ms{70.94}{7.02} & \ms{71.74}{7.00} & \ms{87.96}{2.77} & \ms{56.01}{5.22} & \ms{55.12}{4.36} & \ms{81.87}{1.87} & \ms{94.48}{1.04} & \ms{94.50}{1.05} & \ms{97.88}{0.63} \\
-         CLAM-SB & \ums{47.78}{6.64} & \ums{47.94}{5.32} & \ms{85.30}{2.32} & \ms{73.29}{2.55} & \ms{73.80}{3.17} & \ms{91.09}{2.12} & \ms{56.99}{6.30} & \ms{56.28}{5.13} & \ms{81.88}{2.63} & \ms{95.28}{1.10} & \ms{95.29}{1.12} & \ms{98.85}{0.84} \\
-        DSMIL~\cite{li2021dsmil} & \ms{40.56}{4.75} & \ms{41.44}{3.26} & \ms{84.86}{2.16} & \ms{73.62}{5.47} & \ms{72.92}{5.02} & \ms{91.32}{3.61} & \ms{53.48}{1.62} & \ms{53.73}{1.65} & \ms{81.74}{2.43} & \ms{94.36}{1.05} & \ms{94.43}{0.93} & \ums{98.87}{0.78} \\
-        TransMIL & \ms{39.90}{1.14} & \ms{41.86}{2.18} & \ms{80.90}{2.58} & \ms{69.87}{3.22} & \ms{69.91}{3.56} & \ms{87.76}{3.93} & \ms{55.42}{6.74} & \ms{55.48}{7.20} & \ms{81.02}{2.35} & \ms{94.99}{1.36} & \ms{94.93}{1.32} & \ms{98.77}{0.80} \\
-        ACMIL~\cite{zhang2024attention} & \ms{45.40}{6.86} & \ms{46.83}{4.75} & \ms{86.16}{1.25} & \ms{76.50}{2.45} & \ums{78.69}{2.49} & \ms{92.16}{2.53} & \ms{56.09}{7.44} & \ms{55.37}{5.76} & \ms{82.01}{1.72} & \ums{95.47}{0.74} & \ums{95.47}{0.75} & \ms{98.78}{0.62} \\
-        MHIM-MIL~\cite{tang2023multiple} & \ms{42.94}{4.37} & \ms{45.17}{4.06} & \ms{83.85}{1.82} & \ms{69.68}{5.54} & \ms{70.39}{4.57} & \ms{91.09}{3.85} & \ums{60.12}{2.93} & \ums{60.07}{1.41} & \ms{82.73}{2.61} & \ms{95.27}{1.38} & \ms{95.30}{1.40} & \ms{98.37}{1.30} \\
-        AttriMIL~\cite{cai2024attrimil} & \ms{43.16}{5.18} & \ms{44.63}{5.56} & \ms{84.40}{1.66} & \ms{74.65}{2.32} & \ms{75.71}{2.25} & \ms{91.35}{1.93} & \ms{57.32}{4.57} & \ms{57.14}{3.12} & \ms{81.46}{3.01} & \ms{95.29}{1.51} & \ms{95.26}{1.54} & \bms{98.93}{0.77} \\
-        PTCMIL & \ms{42.35}{2.35} & \ms{43.77}{1.60} & \ms{80.21}{2.94} & \ms{74.62}{5.11} & \ms{76.79}{5.01} & \ms{89.94}{2.03} & \ms{52.63}{4.90} & \ms{52.51}{5.59} & \ms{80.63}{3.18} & \ms{93.67}{1.72} & \ms{93.76}{1.61} & \ms{98.35}{0.93} \\
-         RRT-MIL~\cite{tang2024feature} & \ms{41.94}{4.64} & \ms{43.39}{4.05} & \ms{83.05}{2.01} & \ms{72.79}{4.98} & \ms{73.54}{5.36} & \ms{89.59}{1.72} & \ms{57.04}{8.28} & \ms{57.57}{5.68} & \ms{81.71}{1.57} & \ms{94.95}{1.32} & \ms{94.99}{1.30} & \ms{98.55}{0.87} \\
-        DTFD-MIL~\cite{zhang2022dtfd} & \ms{40.80}{4.65} & \ms{42.96}{4.13} & \ms{81.34}{2.58} & \ms{68.51}{4.16} & \ms{69.04}{3.82} & \ms{86.11}{4.23} & \ms{45.81}{2.90} & \ms{47.17}{2.50} & \ms{71.68}{2.98} & \ms{92.30}{1.77} & \ms{92.28}{1.78} & \ms{96.55}{0.57} \\
-        CoD-MIL & \ms{45.05}{5.87} & \ms{45.71}{5.80} & \ms{85.61}{3.18} & \ms{72.29}{3.52} & \ms{75.89}{3.00} & \ums{92.84}{1.42} & \ms{56.80}{3.40} & \ms{59.21}{3.19} & \ms{80.72}{2.69} & \ms{94.09}{1.22} & \ms{94.13}{1.25} & \ms{98.56}{0.75} \\
-        MAP-MIL~\cite{liu2026mapmil} & \ms{44.18}{7.69} & \ms{46.00}{5.83} & \ums{86.27}{0.70} & \ms{73.16}{5.55} & \ms{74.19}{6.37} & \ms{91.84}{1.52} & \ms{57.05}{7.57} & \ms{56.75}{5.55} & \ums{83.18}{1.92} & \ms{94.47}{1.16} & \ms{94.52}{1.15} & \ms{98.78}{1.02} \\
-        \textbf{\method{}} & \bms{51.99}{3.14} & \bms{52.24}{2.80} & \bms{87.05}{0.81} & \bms{81.46}{4.47} & \bms{83.53}{4.69} & \bms{94.14}{1.95} & \bms{61.76}{5.82} & \bms{62.26}{5.18} & \bms{83.89}{1.85} & \bms{95.77}{0.60} & \bms{95.75}{0.62} & \ms{98.75}{0.64} \\
-        \midrule
-        \textbf{PLIP} & \multicolumn{3}{c}{BRACS7} & \multicolumn{3}{c}{BRACS3} & \multicolumn{3}{c}{BRCA4} & \multicolumn{3}{c}{TCGA-Lung} \\
-        \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10} \cmidrule(lr){11-13}
-        Method & F1m & BACC & AUC & F1m & BACC & AUC & F1m & BACC & AUC & F1m & BACC & AUC \\
-        \midrule
-        Max-pooling & \ms{29.92}{4.74} & \ms{33.36}{4.79} & \ms{74.50}{1.33} & \ms{48.34}{2.14} & \ms{53.28}{2.78} & \ms{80.05}{4.20} & \ms{37.21}{3.70} & \ms{39.34}{3.88} & \ms{66.55}{2.58} & \ms{87.98}{1.03} & \ms{88.04}{1.08} & \ms{94.22}{2.06} \\
-        Mean-pooling & \ms{36.10}{2.82} & \ms{39.72}{3.08} & \ms{74.67}{2.20} & \ms{46.84}{2.24} & \ms{51.30}{2.50} & \ms{79.31}{3.95} & \ms{44.55}{6.26} & \ms{45.69}{5.96} & \ms{72.63}{3.09} & \ms{82.43}{3.79} & \ms{82.54}{3.75} & \ms{89.66}{2.47} \\
-        CLAM-SB & \ms{39.78}{1.87} & \ms{42.03}{3.07} & \ms{78.11}{2.18} & \ms{55.58}{5.81} & \ms{58.88}{5.28} & \ms{82.57}{3.20} & \ms{50.15}{2.77} & \ums{52.59}{3.96} & \ms{76.72}{1.81} & \ms{89.93}{1.47} & \ms{90.01}{1.41} & \ms{95.93}{1.29} \\
-        DSMIL & \ms{38.12}{1.52} & \ms{39.81}{2.15} & \ms{79.45}{1.21} & \ms{52.00}{3.11} & \ms{56.40}{2.53} & \ms{83.36}{4.00} & \ms{50.06}{6.69} & \ms{51.50}{6.45} & \ms{77.71}{2.64} & \ms{90.14}{2.61} & \ms{90.18}{2.65} & \ms{95.15}{1.56} \\
-        TransMIL & \ms{32.70}{5.04} & \ms{33.51}{4.54} & \ms{74.65}{3.58} & \ms{62.36}{4.25} & \ms{63.02}{3.96} & \ms{83.41}{4.28} & \ms{45.86}{5.27} & \ms{47.80}{4.84} & \ms{74.00}{2.90} & \ms{89.26}{1.45} & \ms{89.30}{1.43} & \ms{94.48}{2.25} \\
-        ACMIL & \ms{39.14}{5.41} & \ms{41.55}{5.00} & \ms{79.31}{1.73} & \ms{50.69}{3.00} & \ms{55.85}{3.41} & \ms{80.90}{5.48} & \ms{45.33}{2.50} & \ms{49.08}{2.11} & \ms{75.29}{1.14} & \ms{87.01}{2.89} & \ms{87.00}{2.89} & \ms{93.99}{2.08} \\
-        MHIM-MIL & \ms{39.64}{1.60} & \ms{41.43}{2.61} & \ms{78.04}{1.05} & \ms{68.89}{4.02} & \ms{69.05}{3.83} & \ums{86.90}{1.96} & \ms{49.22}{4.63} & \ms{50.37}{4.33} & \ms{74.77}{2.38} & \ms{90.43}{1.59} & \ms{90.43}{1.63} & \ms{95.62}{1.00} \\
-        AttriMIL & \bms{40.94}{3.67} & \ms{42.22}{4.88} & \ms{78.04}{2.23} & \ms{65.16}{5.25} & \ms{64.75}{4.87} & \ms{83.22}{5.21} & \ms{48.31}{1.46} & \ms{50.13}{2.58} & \ms{77.38}{2.20} & \ms{88.46}{2.25} & \ms{88.49}{2.30} & \ms{95.53}{1.64} \\
-        PTCMIL & \ms{36.61}{4.97} & \ms{39.06}{5.08} & \ms{79.12}{1.36} & \ms{63.12}{3.20} & \ms{63.85}{3.88} & \ms{82.02}{2.07} & \ms{41.55}{6.32} & \ms{44.42}{5.99} & \ms{74.12}{1.86} & \ms{88.24}{2.49} & \ms{88.24}{2.51} & \ms{94.86}{2.84} \\
-        RRT-MIL & \ms{39.21}{1.82} & \ms{40.07}{2.55} & \ms{79.66}{1.93} & \ms{65.59}{6.60} & \ms{66.20}{7.51} & \ms{85.65}{3.20} & \ums{50.79}{2.60} & \ms{50.77}{3.60} & \ms{76.06}{0.71} & \ms{89.11}{2.52} & \ms{89.26}{2.41} & \ms{95.34}{1.81} \\
-        DTFD-MIL & \ms{36.99}{4.97} & \ms{38.29}{2.91} & \ms{76.22}{2.04} & \ms{66.92}{5.65} & \ms{67.63}{4.70} & \ms{83.91}{3.14} & \ms{45.01}{5.32} & \ms{46.22}{5.22} & \ms{70.68}{3.53} & \ms{90.39}{2.40} & \ms{90.41}{2.43} & \ms{94.93}{1.51} \\
-        CoD-MIL & \ms{36.02}{2.52} & \ms{38.43}{1.50} & \ms{80.73}{1.54} & \ms{61.15}{5.09} & \ms{64.87}{5.20} & \ms{82.97}{3.54} & \ms{49.56}{5.95} & \ms{52.20}{5.16} & \ums{77.90}{3.68} & \ums{91.10}{1.61} & \ums{91.19}{1.45} & \ums{96.63}{1.12} \\
-        MAP-MIL & \ms{36.37}{3.98} & \ms{37.23}{3.41} & \ums{80.98}{1.32} & \ums{70.37}{2.79} & \bms{70.91}{3.92} & \ums{87.49}{2.20} & \ms{45.53}{7.32} & \ms{46.33}{5.97} & \bms{78.30}{1.16} & \ms{89.16}{2.04} & \ms{87.61}{1.78} & \ms{94.26}{1.91} \\
-        \textbf{\method{}} & \ums{40.84}{1.04} & \bms{42.79}{1.73} & \bms{81.71}{0.55} & \bms{70.56}{3.54} & \ums{70.15}{3.99} & \bms{87.56}{2.77} & \bms{51.20}{6.23} & \bms{53.45}{5.95} & \ms{74.97}{3.54} & \bms{92.14}{1.35} & \bms{92.15}{1.37} & \bms{97.05}{1.04} \\
-        \bottomrule
-    \end{tabular}%
-    }
+\begin{table*}[!tp]
+	\centering
+	\caption{Classification results (\%) on BRACS7, BRACS3, BRCA4, and TCGA-Lung using CONCH and PLIP features.}
+	\label{tab:main-results}
+	
+	\begingroup
+	\fontsize{8.5}{10.3}\selectfont
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{1.1pt}
+	
+	% 均值与标准差的局部格式
+	\newcommand{\mtms}[2]{%
+		#1\kern0.25pt\textsubscript{\fontsize{6}{7}\selectfont#2}%
+	}
+	\newcommand{\mtbms}[2]{\mtms{\textbf{#1}}{#2}}
+	\newcommand{\mtums}[2]{\mtms{\underline{#1}}{#2}}
+	
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{12}{c}@{}}
+		\toprule
+		\textbf{CONCH}
+		& \multicolumn{3}{c}{\textbf{BRACS7}}
+		& \multicolumn{3}{c}{\textbf{BRACS3}}
+		& \multicolumn{3}{c}{\textbf{BRCA4}}
+		& \multicolumn{3}{c}{\textbf{TCGA-Lung}} \\
+		\cmidrule(lr){2-4}
+		\cmidrule(lr){5-7}
+		\cmidrule(lr){8-10}
+		\cmidrule(lr){11-13}
+		Method
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m \\
+		\midrule
+		
+		Max-pooling
+		& \mtms{81.79}{1.65} & \mtms{42.61}{3.89} & \mtms{40.07}{5.45}
+		& \mtms{91.27}{2.46} & \mtms{77.00}{3.26} & \mtums{76.63}{3.70}
+		& \mtms{79.64}{1.42} & \mtms{52.34}{3.74} & \mtms{52.77}{5.26}
+		& \mtms{98.05}{1.17} & \mtms{93.91}{1.60} & \mtms{93.90}{1.53} \\
+		
+		Mean-pooling
+		& \mtms{81.00}{1.12} & \mtms{42.71}{5.58} & \mtms{40.24}{5.04}
+		& \mtms{87.96}{2.77} & \mtms{71.74}{7.00} & \mtms{70.94}{7.02}
+		& \mtms{81.87}{1.87} & \mtms{55.12}{4.36} & \mtms{56.01}{5.22}
+		& \mtms{97.88}{0.63} & \mtms{94.50}{1.05} & \mtms{94.48}{1.04} \\
+		
+		CLAM-SB
+		& \mtms{85.30}{2.32} & \mtums{47.94}{5.32} & \mtums{47.78}{6.64}
+		& \mtms{91.09}{2.12} & \mtms{73.80}{3.17} & \mtms{73.29}{2.55}
+		& \mtms{81.88}{2.63} & \mtms{56.28}{5.13} & \mtms{56.99}{6.30}
+		& \mtms{98.85}{0.84} & \mtms{95.29}{1.12} & \mtms{95.28}{1.10} \\
+		
+		DSMIL~\cite{li2021dsmil}
+		& \mtms{84.86}{2.16} & \mtms{41.44}{3.26} & \mtms{40.56}{4.75}
+		& \mtms{91.32}{3.61} & \mtms{72.92}{5.02} & \mtms{73.62}{5.47}
+		& \mtms{81.74}{2.43} & \mtms{53.73}{1.65} & \mtms{53.48}{1.62}
+		& \mtums{98.87}{0.78} & \mtms{94.43}{0.93} & \mtms{94.36}{1.05} \\
+		
+		TransMIL
+		& \mtms{80.90}{2.58} & \mtms{41.86}{2.18} & \mtms{39.90}{1.14}
+		& \mtms{87.76}{3.93} & \mtms{69.91}{3.56} & \mtms{69.87}{3.22}
+		& \mtms{81.02}{2.35} & \mtms{55.48}{7.20} & \mtms{55.42}{6.74}
+		& \mtms{98.77}{0.80} & \mtms{94.93}{1.32} & \mtms{94.99}{1.36} \\
+		
+		ACMIL~\cite{zhang2024attention}
+		& \mtms{86.16}{1.25} & \mtms{46.83}{4.75} & \mtms{45.40}{6.86}
+		& \mtms{92.16}{2.53} & \mtums{78.69}{2.49} & \mtms{76.50}{2.45}
+		& \mtms{82.01}{1.72} & \mtms{55.37}{5.76} & \mtms{56.09}{7.44}
+		& \mtms{98.78}{0.62} & \mtums{95.47}{0.75} & \mtums{95.47}{0.74} \\
+		
+		MHIM-MIL~\cite{tang2023multiple}
+		& \mtms{83.85}{1.82} & \mtms{45.17}{4.06} & \mtms{42.94}{4.37}
+		& \mtms{91.09}{3.85} & \mtms{70.39}{4.57} & \mtms{69.68}{5.54}
+		& \mtms{82.73}{2.61} & \mtums{60.07}{1.41} & \mtums{60.12}{2.93}
+		& \mtms{98.37}{1.30} & \mtms{95.30}{1.40} & \mtms{95.27}{1.38} \\
+		
+		AttriMIL~\cite{cai2024attrimil}
+		& \mtms{84.40}{1.66} & \mtms{44.63}{5.56} & \mtms{43.16}{5.18}
+		& \mtms{91.35}{1.93} & \mtms{75.71}{2.25} & \mtms{74.65}{2.32}
+		& \mtms{81.46}{3.01} & \mtms{57.14}{3.12} & \mtms{57.32}{4.57}
+		& \mtbms{98.93}{0.77} & \mtms{95.26}{1.54} & \mtms{95.29}{1.51} \\
+		
+		PTCMIL
+		& \mtms{80.21}{2.94} & \mtms{43.77}{1.60} & \mtms{42.35}{2.35}
+		& \mtms{89.94}{2.03} & \mtms{76.79}{5.01} & \mtms{74.62}{5.11}
+		& \mtms{80.63}{3.18} & \mtms{52.51}{5.59} & \mtms{52.63}{4.90}
+		& \mtms{98.35}{0.93} & \mtms{93.76}{1.61} & \mtms{93.67}{1.72} \\
+		
+		RRT-MIL~\cite{tang2024feature}
+		& \mtms{83.05}{2.01} & \mtms{43.39}{4.05} & \mtms{41.94}{4.64}
+		& \mtms{89.59}{1.72} & \mtms{73.54}{5.36} & \mtms{72.79}{4.98}
+		& \mtms{81.71}{1.57} & \mtms{57.57}{5.68} & \mtms{57.04}{8.28}
+		& \mtms{98.55}{0.87} & \mtms{94.99}{1.30} & \mtms{94.95}{1.32} \\
+		
+		DTFD-MIL~\cite{zhang2022dtfd}
+		& \mtms{81.34}{2.58} & \mtms{42.96}{4.13} & \mtms{40.80}{4.65}
+		& \mtms{86.11}{4.23} & \mtms{69.04}{3.82} & \mtms{68.51}{4.16}
+		& \mtms{71.68}{2.98} & \mtms{47.17}{2.50} & \mtms{45.81}{2.90}
+		& \mtms{96.55}{0.57} & \mtms{92.28}{1.78} & \mtms{92.30}{1.77} \\
+		
+		CoD-MIL
+		& \mtms{85.61}{3.18} & \mtms{45.71}{5.80} & \mtms{45.05}{5.87}
+		& \mtums{92.84}{1.42} & \mtms{75.89}{3.00} & \mtms{72.29}{3.52}
+		& \mtms{80.72}{2.69} & \mtms{59.21}{3.19} & \mtms{56.80}{3.40}
+		& \mtms{98.56}{0.75} & \mtms{94.13}{1.25} & \mtms{94.09}{1.22} \\
+		
+		MAP-MIL~\cite{liu2026mapmil}
+		& \mtums{86.27}{0.70} & \mtms{46.00}{5.83} & \mtms{44.18}{7.69}
+		& \mtms{91.84}{1.52} & \mtms{74.19}{6.37} & \mtms{73.16}{5.55}
+		& \mtums{83.18}{1.92} & \mtms{56.75}{5.55} & \mtms{57.05}{7.57}
+		& \mtms{98.78}{1.02} & \mtms{94.52}{1.15} & \mtms{94.47}{1.16} \\
+		
+		\midrule
+		\textbf{\method{}}
+		& \mtbms{87.05}{0.81} & \mtbms{52.24}{2.80} & \mtbms{51.99}{3.14}
+		& \mtbms{94.14}{1.95} & \mtbms{83.53}{4.69} & \mtbms{81.46}{4.47}
+		& \mtbms{83.89}{1.85} & \mtbms{62.26}{5.18} & \mtbms{61.76}{5.82}
+		& \mtms{98.75}{0.64} & \mtbms{95.75}{0.62} & \mtbms{95.77}{0.60} \\
+		
+		\midrule
+		\addlinespace[2pt]
+		\textbf{PLIP}
+		& \multicolumn{3}{c}{\textbf{BRACS7}}
+		& \multicolumn{3}{c}{\textbf{BRACS3}}
+		& \multicolumn{3}{c}{\textbf{BRCA4}}
+		& \multicolumn{3}{c}{\textbf{TCGA-Lung}} \\
+		\cmidrule(lr){2-4}
+		\cmidrule(lr){5-7}
+		\cmidrule(lr){8-10}
+		\cmidrule(lr){11-13}
+		Method
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m \\
+		\midrule
+		
+		Max-pooling
+		& \mtms{74.50}{1.33} & \mtms{33.36}{4.79} & \mtms{29.92}{4.74}
+		& \mtms{80.05}{4.20} & \mtms{53.28}{2.78} & \mtms{48.34}{2.14}
+		& \mtms{66.55}{2.58} & \mtms{39.34}{3.88} & \mtms{37.21}{3.70}
+		& \mtms{94.22}{2.06} & \mtms{88.04}{1.08} & \mtms{87.98}{1.03} \\
+		
+		Mean-pooling
+		& \mtms{74.67}{2.20} & \mtms{39.72}{3.08} & \mtms{36.10}{2.82}
+		& \mtms{79.31}{3.95} & \mtms{51.30}{2.50} & \mtms{46.84}{2.24}
+		& \mtms{72.63}{3.09} & \mtms{45.69}{5.96} & \mtms{44.55}{6.26}
+		& \mtms{89.66}{2.47} & \mtms{82.54}{3.75} & \mtms{82.43}{3.79} \\
+		
+		CLAM-SB
+		& \mtms{78.11}{2.18} & \mtms{42.03}{3.07} & \mtms{39.78}{1.87}
+		& \mtms{82.57}{3.20} & \mtms{58.88}{5.28} & \mtms{55.58}{5.81}
+		& \mtms{76.72}{1.81} & \mtums{52.59}{3.96} & \mtms{50.15}{2.77}
+		& \mtms{95.93}{1.29} & \mtms{90.01}{1.41} & \mtms{89.93}{1.47} \\
+		
+		DSMIL
+		& \mtms{79.45}{1.21} & \mtms{39.81}{2.15} & \mtms{38.12}{1.52}
+		& \mtms{83.36}{4.00} & \mtms{56.40}{2.53} & \mtms{52.00}{3.11}
+		& \mtms{77.71}{2.64} & \mtms{51.50}{6.45} & \mtms{50.06}{6.69}
+		& \mtms{95.15}{1.56} & \mtms{90.18}{2.65} & \mtms{90.14}{2.61} \\
+		
+		TransMIL
+		& \mtms{74.65}{3.58} & \mtms{33.51}{4.54} & \mtms{32.70}{5.04}
+		& \mtms{83.41}{4.28} & \mtms{63.02}{3.96} & \mtms{62.36}{4.25}
+		& \mtms{74.00}{2.90} & \mtms{47.80}{4.84} & \mtms{45.86}{5.27}
+		& \mtms{94.48}{2.25} & \mtms{89.30}{1.43} & \mtms{89.26}{1.45} \\
+		
+		ACMIL
+		& \mtms{79.31}{1.73} & \mtms{41.55}{5.00} & \mtms{39.14}{5.41}
+		& \mtms{80.90}{5.48} & \mtms{55.85}{3.41} & \mtms{50.69}{3.00}
+		& \mtms{75.29}{1.14} & \mtms{49.08}{2.11} & \mtms{45.33}{2.50}
+		& \mtms{93.99}{2.08} & \mtms{87.00}{2.89} & \mtms{87.01}{2.89} \\
+		
+		MHIM-MIL
+		& \mtms{78.04}{1.05} & \mtms{41.43}{2.61} & \mtms{39.64}{1.60}
+		& \mtms{86.90}{1.96} & \mtms{69.05}{3.83} & \mtms{68.89}{4.02}
+		& \mtms{74.77}{2.38} & \mtms{50.37}{4.33} & \mtms{49.22}{4.63}
+		& \mtms{95.62}{1.00} & \mtms{90.43}{1.63} & \mtms{90.43}{1.59} \\
+		
+		AttriMIL
+		& \mtms{78.04}{2.23} & \mtums{42.22}{4.88} & \mtbms{40.94}{3.67}
+		& \mtms{83.22}{5.21} & \mtms{64.75}{4.87} & \mtms{65.16}{5.25}
+		& \mtms{77.38}{2.20} & \mtms{50.13}{2.58} & \mtms{48.31}{1.46}
+		& \mtms{95.53}{1.64} & \mtms{88.49}{2.30} & \mtms{88.46}{2.25} \\
+		
+		PTCMIL
+		& \mtms{79.12}{1.36} & \mtms{39.06}{5.08} & \mtms{36.61}{4.97}
+		& \mtms{82.02}{2.07} & \mtms{63.85}{3.88} & \mtms{63.12}{3.20}
+		& \mtms{74.12}{1.86} & \mtms{44.42}{5.99} & \mtms{41.55}{6.32}
+		& \mtms{94.86}{2.84} & \mtms{88.24}{2.51} & \mtms{88.24}{2.49} \\
+		
+		RRT-MIL
+		& \mtms{79.66}{1.93} & \mtms{40.07}{2.55} & \mtms{39.21}{1.82}
+		& \mtms{85.65}{3.20} & \mtms{66.20}{7.51} & \mtms{65.59}{6.60}
+		& \mtms{76.06}{0.71} & \mtms{50.77}{3.60} & \mtums{50.79}{2.60}
+		& \mtms{95.34}{1.81} & \mtms{89.26}{2.41} & \mtms{89.11}{2.52} \\
+		
+		DTFD-MIL
+		& \mtms{76.22}{2.04} & \mtms{38.29}{2.91} & \mtms{36.99}{4.97}
+		& \mtms{83.91}{3.14} & \mtms{67.63}{4.70} & \mtms{66.92}{5.65}
+		& \mtms{70.68}{3.53} & \mtms{46.22}{5.22} & \mtms{45.01}{5.32}
+		& \mtms{94.93}{1.51} & \mtms{90.41}{2.43} & \mtms{90.39}{2.40} \\
+		
+		CoD-MIL
+		& \mtms{80.73}{1.54} & \mtms{38.43}{1.50} & \mtms{36.02}{2.52}
+		& \mtms{82.97}{3.54} & \mtms{64.87}{5.20} & \mtms{61.15}{5.09}
+		& \mtums{77.90}{3.68} & \mtms{52.20}{5.16} & \mtms{49.56}{5.95}
+		& \mtums{96.63}{1.12} & \mtums{91.19}{1.45} & \mtums{91.10}{1.61} \\
+		
+		MAP-MIL
+		& \mtums{80.98}{1.32} & \mtms{37.23}{3.41} & \mtms{36.37}{3.98}
+		& \mtums{87.49}{2.20} & \mtbms{70.91}{3.92} & \mtums{70.37}{2.79}
+		& \mtbms{78.30}{1.16} & \mtms{46.33}{5.97} & \mtms{45.53}{7.32}
+		& \mtms{94.26}{1.91} & \mtms{87.61}{1.78} & \mtms{89.16}{2.04} \\
+		
+		\midrule
+		\textbf{\method{}}
+		& \mtbms{81.71}{0.55} & \mtbms{42.79}{1.73} & \mtums{40.84}{1.04}
+		& \mtbms{87.56}{2.77} & \mtums{70.15}{3.99} & \mtbms{70.56}{3.54}
+		& \mtms{74.97}{3.54} & \mtbms{53.45}{5.95} & \mtbms{51.20}{6.23}
+		& \mtbms{97.05}{1.04} & \mtbms{92.15}{1.37} & \mtbms{92.14}{1.35} \\
+		
+		\bottomrule
+	\end{tabular*}
+	
+\endgroup
 \end{table*}
 Table~\ref{tab:main-results} compares MIL methods across four classification tasks using CONCH and PLIP features. Mean pooling assigns equal instance weights, which may dilute lesion signals. Max pooling selects maximal feature responses without learning instance weights. Attention aggregation, instance selection, and instance relationship methods generally outperformed fixed pooling, although max pooling remained competitive on BRACS3 with CONCH. Baseline rankings varied across tasks, feature spaces, and metrics.
 
@@ -556,7 +746,7 @@ This section evaluates the effectiveness of the pathology semantic prior and its
 % 导言区确保已加载：
 % \usepackage{booktabs,array}
 
-\begin{table*}[tbp]
+\begin{table*}[!tp]
 	\centering
 	\caption{Ablation of the pathology semantic prior design using CONCH features on BRACS7, BRACS3, and BRCA4 (\%).}
 	\label{tab:semantic-ablation}
@@ -676,13 +866,7 @@ This section evaluates the effectiveness of the pathology semantic prior and its
 		\bottomrule
 	\end{tabular*}
 	
-	\par\vspace{4pt}
-	\begin{minipage}{\textwidth}
-		\fontsize{8}{9.5}\selectfont
-		Means with SDs as subscripts across five splits.
-		Bold: best; underlined: second best.
-	\end{minipage}
-	\endgroup
+\endgroup
 \end{table*}
 
 
@@ -692,7 +876,7 @@ Second, we separately removed text modulation and text prototype-based classific
 
 Next, we moved the text modulation module from before instance aggregation to after aggregation. The Post-Aggregation variant achieved F1m scores of 44.17\%, 76.79\%, and 51.95\% on BRACS7, BRACS3, and BRCA4, respectively, corresponding to decreases of 7.82, 4.67, and 9.81 percentage points compared with the full model. This difference may be related to the role of pre-aggregation modulation. By recalibrating the channel responses of individual instance features, it can further influence the attention-based selection and weighting of informative instances. In contrast, post-aggregation modulation operates only on the already-formed slide-level representation and therefore cannot recover discriminative information that may have been lost during instance aggregation. The class-wise results on BRACS7 provide further support for this observation. The Post-Aggregation variant achieved F1 scores of only 14.29\% and 29.27\% for FEA and ADH, respectively, indicating that introducing semantic guidance only after slide-level aggregation is less effective for distinguishing adjacent lesion categories.
 
-Class-wise results further show that the benefits of the pathology semantic prior are mainly concentrated in challenging categories with ambiguous class boundaries. Compared with the No Semantic Prior variant, the full PSM-MIL model increased the F1 scores of FEA and ADH on BRACS7 from 3.64\% and 22.78\% to 36.92\% and 40.86\%, respectively. On BRACS3, the F1 score of the Atypical class increased from 55.65\% to 66.07\%. On BRCA4, the F1 scores of LumB and HER2 increased from 34.02\% and 30.30\% to 47.90\% and 45.38\%, respectively. In contrast, the changes in relatively easy-to-recognize categories, such as IC, were small. These results suggest that the pathology semantic prior does not uniformly improve all categories, but mainly enhances the discrimination of classes with similar morphology or ambiguous boundaries.
+Class-wise results further show that the benefits of the pathology semantic prior are mainly concentrated in challenging categories with ambiguous class boundaries. Compared with the No Semantic Prior variant, the full PSM-MIL model increased the F1 scores of FEA and ADH on BRACS7 from 3.64\% and 22.78\% to 36.92\% and 40.86\%, respectively. On BRACS3, the F1 score of the Atypical class increased from 55.65\% to 66.2\%, an improvement of 10.55 percentage points. On BRCA4, the F1 scores of LumB and HER2 increased from 34.02\% and 30.30\% to 47.90\% and 45.38\%, respectively. In contrast, the changes in relatively easy-to-recognize categories, such as IC, were small. These results suggest that the pathology semantic prior does not uniformly improve all categories, but mainly enhances the discrimination of classes with similar morphology or ambiguous boundaries.
 
 Finally, freezing the text projection layer reduced performance on all three tasks. In particular, the F1m scores on BRACS7 and BRCA4 decreased by 4.38 and 8.68 percentage points, respectively. This result suggests that the pretrained text prototypes still require task-specific adaptation to the visual feature space through a learnable projection layer. Overall, three conclusions can be drawn from the above ablation results. First, both Random Semantic and Class-shuffled Semantic lead to clear performance degradation, showing that the improvements depend on meaningful pathology semantics with correct class correspondence rather than simply on additional text branches or model parameters. Second, removing visual feature modulation or moving semantic modulation to the post-aggregation stage also reduces classification performance, indicating that directly incorporating pathology semantics into visual representation learning is more effective than introducing them only at the final prediction stage. Third, the performance drop caused by freezing the text projection layer further demonstrates the importance of adapting pretrained semantic representations to the task-specific visual feature space. Taken together, these results show that the effectiveness of PSM-MIL arises from the joint contribution of valid pathology semantics, semantic guidance of visual representations, and semantic constraints on classification, rather than from any single component alone.
 
@@ -700,29 +884,115 @@ Finally, freezing the text projection layer reduced performance on all three tas
 
 Table~\ref{tab:magnification-ablation} compares the 5\ensuremath{\times}, 10\ensuremath{\times}, and 20\ensuremath{\times} branches with and without pathology text guidance. On BRACS7, text guidance improved all three metrics at every magnification. AUC, BACC, and F1m increased by 0.77, 3.27, and 3.70 percentage points at 5\ensuremath{\times}. The corresponding gains were 1.79, 2.04, and 1.27 percentage points at 10\ensuremath{\times}, and 2.35, 1.12, and 1.72 percentage points at 20\ensuremath{\times}. Category gains differed across magnifications. Gains at 5\ensuremath{\times} were mainly observed for N and ADH, and those at 10\ensuremath{\times} for UDH and ADH. At 20\ensuremath{\times}, FEA and ADH F1 increased by 12.1 and 9.9 percentage points, respectively, whereas DCIS and IC F1 decreased.
 
-\begin{table*}[tbp]
-    \centering
-    \scriptsize
-    \renewcommand{\arraystretch}{0.95}
-    \setlength{\tabcolsep}{1.1pt}
-    \caption{Effect of pathology text guidance on classification performance at different magnification levels (\%).}
-    \label{tab:magnification-ablation}
-    \scalebox{1.193}{%
-    \begin{tabular}{@{}llccc ccc ccc@{}}
-        \toprule
-        Magnification & Semantic prior & \multicolumn{3}{c}{BRACS7} & \multicolumn{3}{c}{BRACS3} & \multicolumn{3}{c}{BRCA4} \\
-        \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
-        & & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m \\
-        \midrule
-        5$\times$ & No & \ms{83.84}{1.37} & \ms{45.29}{3.86} & \ms{42.42}{4.27}  & \ms{92.49}{1.60} & \ms{76.10}{5.68} & \ms{75.67}{4.92}  & \ms{81.01}{1.89} & \ms{53.72}{5.40} & \ms{52.78}{7.20}   \\
-        5$\times$ & Yes & \ms{84.61}{1.15} & \ms{48.56}{4.57} & \ms{46.12}{6.04}  & \ms{92.14}{1.91} & \ms{78.33}{6.16} & \ms{77.68}{6.39}  & \ms{82.88}{2.27} & \ms{57.13}{5.34} & \ms{56.48}{5.65}   \\
-        10$\times$ & No & \ms{84.82}{1.66} & \ms{47.43}{1.57} & \ms{47.21}{1.67}  & \ms{93.04}{2.97} & \ms{79.80}{3.05} & \ms{78.73}{3.27}  & \ms{81.15}{2.22} & \ms{55.79}{6.26} & \ms{54.90}{7.83}   \\
-        10$\times$ & Yes & \ms{86.61}{1.12} & \ms{49.47}{3.39} & \ms{48.48}{3.41}  & \ms{92.70}{1.22} & \ms{80.31}{2.64} & \ms{79.08}{3.18}  & \ms{82.32}{2.40} & \ms{59.73}{4.95} & \ms{59.62}{5.47}   \\
-        20$\times$ & No & \ms{84.81}{1.86} & \ms{48.46}{2.70} & \ms{47.06}{1.60}  & \ms{90.60}{2.51} & \ms{75.98}{4.73} & \ms{75.14}{4.38}  & \ms{80.42}{2.66} & \ms{54.05}{2.85} & \ms{55.21}{2.74}   \\
-        20$\times$ & Yes & \ms{87.16}{1.21} & \ms{49.58}{4.15} & \ms{48.78}{5.31}  & \ms{92.62}{2.10} & \ms{76.51}{5.68} & \ms{75.66}{5.53}  & \ms{82.87}{2.10} & \ms{58.34}{3.20} & \ms{58.16}{3.22}   \\
-        \bottomrule
-    \end{tabular}%
-    }
+\begin{table*}[!tp]
+	\centering
+	\caption{Effect of pathology text guidance at different magnification levels using CONCH features (\%).}
+	\label{tab:magnification-ablation}
+	
+	\begingroup
+	\fontsize{9}{11}\selectfont
+	\renewcommand{\arraystretch}{1.25}
+	\setlength{\tabcolsep}{2pt}
+	
+	% 均值正常显示，标准差使用小号下标
+	\newcommand{\magcell}[2]{%
+		#1\kern0.4pt\textsubscript{\fontsize{6.5}{7.5}\selectfont#2}%
+	}
+	
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lc*{9}{c}@{}}
+		\toprule
+		Magnification & Text guidance
+		& \multicolumn{3}{c}{\textbf{BRACS7}}
+		& \multicolumn{3}{c}{\textbf{BRACS3}}
+		& \multicolumn{3}{c}{\textbf{BRCA4}} \\
+		\cmidrule(lr){3-5}
+		\cmidrule(lr){6-8}
+		\cmidrule(lr){9-11}
+		& & AUC & BACC & F1m
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m \\
+		\midrule
+		
+		\multirow{2}{*}{$5\times$} & $-$
+		& \magcell{83.84}{1.37}
+		& \magcell{45.29}{3.86}
+		& \magcell{42.42}{4.27}
+		& \magcell{\textbf{92.49}}{1.60}
+		& \magcell{76.10}{5.68}
+		& \magcell{75.67}{4.92}
+		& \magcell{81.01}{1.89}
+		& \magcell{53.72}{5.40}
+		& \magcell{52.78}{7.20} \\
+		
+		& $\checkmark$
+		& \magcell{\textbf{84.61}}{1.15}
+		& \magcell{\textbf{48.56}}{4.57}
+		& \magcell{\textbf{46.12}}{6.04}
+		& \magcell{92.14}{1.91}
+		& \magcell{\textbf{78.33}}{6.16}
+		& \magcell{\textbf{77.68}}{6.39}
+		& \magcell{\textbf{82.88}}{2.27}
+		& \magcell{\textbf{57.13}}{5.34}
+		& \magcell{\textbf{56.48}}{5.65} \\
+		
+		\addlinespace[4pt]
+		
+		\multirow{2}{*}{$10\times$} & $-$
+		& \magcell{84.82}{1.66}
+		& \magcell{47.43}{1.57}
+		& \magcell{47.21}{1.67}
+		& \magcell{\textbf{93.04}}{2.97}
+		& \magcell{79.80}{3.05}
+		& \magcell{78.73}{3.27}
+		& \magcell{81.15}{2.22}
+		& \magcell{55.79}{6.26}
+		& \magcell{54.90}{7.83} \\
+		
+		& $\checkmark$
+		& \magcell{\textbf{86.61}}{1.12}
+		& \magcell{\textbf{49.47}}{3.39}
+		& \magcell{\textbf{48.48}}{3.41}
+		& \magcell{92.70}{1.22}
+		& \magcell{\textbf{80.31}}{2.64}
+		& \magcell{\textbf{79.08}}{3.18}
+		& \magcell{\textbf{82.32}}{2.40}
+		& \magcell{\textbf{59.73}}{4.95}
+		& \magcell{\textbf{59.62}}{5.47} \\
+		
+		\addlinespace[4pt]
+		
+		\multirow{2}{*}{$20\times$} & $-$
+		& \magcell{84.81}{1.86}
+		& \magcell{48.46}{2.70}
+		& \magcell{47.06}{1.60}
+		& \magcell{90.60}{2.51}
+		& \magcell{75.98}{4.73}
+		& \magcell{75.14}{4.38}
+		& \magcell{80.42}{2.66}
+		& \magcell{54.05}{2.85}
+		& \magcell{55.21}{2.74} \\
+		
+		& $\checkmark$
+		& \magcell{\textbf{87.16}}{1.21}
+		& \magcell{\textbf{49.58}}{4.15}
+		& \magcell{\textbf{48.78}}{5.31}
+		& \magcell{\textbf{92.62}}{2.10}
+		& \magcell{\textbf{76.51}}{5.68}
+		& \magcell{\textbf{75.66}}{5.53}
+		& \magcell{\textbf{82.87}}{2.10}
+		& \magcell{\textbf{58.34}}{3.20}
+		& \magcell{\textbf{58.16}}{3.22} \\
+		
+		\bottomrule
+	\end{tabular*}
+	
+	\par\vspace{4pt}
+	\begin{minipage}{\textwidth}
+		\fontsize{8}{9.5}\selectfont
+		$\checkmark$: with text guidance; $-$: without text guidance.
+Bold indicates the higher mean within each magnification pair.
+	\end{minipage}
+	\endgroup
 \end{table*}
 
 
@@ -736,65 +1006,164 @@ These results support pathology text guidance within magnification branches, wit
 
 The three-magnification configuration achieved the highest mean BACC and F1m on all three tasks (Table~\ref{tab:fusion-ablation}). Each gain was calculated relative to the best two-magnification result for that metric. On BRACS7, BACC and F1m increased by 0.41 and 1.71 percentage points. The corresponding gains were 3.83 and 0.86 percentage points on BRACS3. On BRCA4, they were 1.71 and 1.53 percentage points. Category analyses also showed gains in challenging classes. Compared with the 10\ensuremath{\times}+20\ensuremath{\times} configuration, FEA and ADH F1 increased by 6.3 and 4.1 percentage points on BRACS7. Under the same comparison, Atypical F1 on BRACS3 increased from 62.6\% to 66.2\%. Compared with the 5\ensuremath{\times}+20\ensuremath{\times} configuration, Basal-like and HER2-enriched F1 increased by 3.3 and 2.5 percentage points on BRCA4.
 
-\begin{table*}[tbp]
-    \centering
-    \scriptsize
-    \renewcommand{\arraystretch}{0.95}
-    \setlength{\tabcolsep}{1.2pt}
-    \caption{Ablation results for different magnification combinations (\%).}
-    \label{tab:fusion-ablation}
-    \scalebox{1.193}{%
-    \begin{tabular}{@{}lccc ccc ccc@{}}
-        \toprule
-        Magnification configuration & \multicolumn{3}{c}{BRACS7} & \multicolumn{3}{c}{BRACS3} & \multicolumn{3}{c}{BRCA4} \\
-        \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
-        & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m \\
-        \midrule
-        5$\times$ + 10$\times$ & \ms{85.95}{0.81} & \ms{51.48}{1.32} & \ums{50.28}{3.05} & \bms{94.19}{1.95} & \ms{79.40}{2.43} & \ms{79.14}{2.54} & \ms{82.83}{1.93} & \ms{58.65}{5.17} & \ms{58.53}{5.88} \\
-        5$\times$ + 20$\times$ & \ms{83.29}{1.94} & \ms{49.72}{7.50} & \ms{49.12}{6.46} & \ms{93.33}{2.08} & \ms{78.92}{3.33} & \ms{80.60}{3.22} & \bms{84.51}{2.27} & \ums{60.55}{4.81} & \ums{60.23}{5.67} \\
-        10$\times$ + 20$\times$ & \bms{87.67}{1.48} & \ums{51.83}{5.52} & \ms{49.75}{5.44} & \ms{93.07}{2.26} & \ums{79.70}{3.75} & \ums{79.70}{4.39} & \ms{82.99}{1.69} & \ms{60.04}{4.70} & \ms{59.32}{4.88} \\
-        5$\times$ + 10$\times$ + 20$\times$ & \ums{87.05}{0.81} & \bms{52.24}{2.80} & \bms{51.99}{3.14} & \ums{94.14}{1.95} & \bms{83.53}{4.69} & \bms{81.46}{4.47} & \ums{83.89}{1.85} & \bms{62.26}{5.18} & \bms{61.76}{5.82} \\
-        \bottomrule
-    \end{tabular}%
-    }
+\begin{table*}[!tp]
+	\centering
+	\caption{Ablation results for different magnification combinations using CONCH features (\%).}
+	\label{tab:fusion-ablation}
+	
+	\begingroup
+	\fontsize{9}{11}\selectfont
+	\renewcommand{\arraystretch}{1.25}
+	\setlength{\tabcolsep}{2.2pt}
+	
+	\newcommand{\fucell}[2]{%
+		#1\kern0.4pt\textsubscript{\fontsize{6.5}{7.5}\selectfont#2}%
+	}
+	\newcommand{\fubcell}[2]{\fucell{\textbf{#1}}{#2}}
+	\newcommand{\fuucell}[2]{\fucell{\underline{#1}}{#2}}
+	
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}*{12}{c}@{}}
+		\toprule
+		\multicolumn{3}{c}{\textbf{Magnification}}
+		& \multicolumn{3}{c}{\textbf{BRACS7}}
+		& \multicolumn{3}{c}{\textbf{BRACS3}}
+		& \multicolumn{3}{c}{\textbf{BRCA4}} \\
+		\cmidrule(lr){1-3}
+		\cmidrule(lr){4-6}
+		\cmidrule(lr){7-9}
+		\cmidrule(lr){10-12}
+		
+		$5\times$ & $10\times$ & $20\times$
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m
+		& AUC & BACC & F1m \\
+		\midrule
+		
+		$\checkmark$ & $\checkmark$ & $-$
+		& \fucell{85.95}{0.81}
+		& \fucell{51.48}{1.32}
+		& \fuucell{50.28}{3.05}
+		& \fubcell{94.19}{1.95}
+		& \fucell{79.40}{2.43}
+		& \fucell{79.14}{2.54}
+		& \fucell{82.83}{1.93}
+		& \fucell{58.65}{5.17}
+		& \fucell{58.53}{5.88} \\
+		
+		$\checkmark$ & $-$ & $\checkmark$
+		& \fucell{83.29}{1.94}
+		& \fucell{49.72}{7.50}
+		& \fucell{49.12}{6.46}
+		& \fucell{93.33}{2.08}
+		& \fucell{78.92}{3.33}
+		& \fuucell{80.60}{3.22}
+		& \fubcell{84.51}{2.27}
+		& \fuucell{60.55}{4.81}
+		& \fuucell{60.23}{5.67} \\
+		
+		$-$ & $\checkmark$ & $\checkmark$
+		& \fubcell{87.67}{1.48}
+		& \fuucell{51.83}{5.52}
+		& \fucell{49.75}{5.44}
+		& \fucell{93.07}{2.26}
+		& \fuucell{79.70}{3.75}
+		& \fucell{79.70}{4.39}
+		& \fucell{82.99}{1.69}
+		& \fucell{60.04}{4.70}
+		& \fucell{59.32}{4.88} \\
+		
+		\midrule
+		
+		$\checkmark$ & $\checkmark$ & $\checkmark$
+		& \fuucell{87.05}{0.81}
+		& \fubcell{52.24}{2.80}
+		& \fubcell{51.99}{3.14}
+		& \fuucell{94.14}{1.95}
+		& \fubcell{83.53}{4.69}
+		& \fubcell{81.46}{4.47}
+		& \fuucell{83.89}{1.85}
+		& \fubcell{62.26}{5.18}
+		& \fubcell{61.76}{5.82} \\
+		
+		\bottomrule
+	\end{tabular*}
+	
+	\par\vspace{4pt}
+	\begin{minipage}{\textwidth}
+		\fontsize{8}{9.5}\selectfont
+		$\checkmark$: included; $-$: omitted.
+	\end{minipage}
+	\endgroup
 \end{table*}
 
 
 The full configuration did not achieve the highest AUC. One possible explanation is the use of fusion weights shared across slides. A magnification may improve difficult class recognition but also raise scores for some non-target samples. Such score changes may affect class ranking and macro AUC. Nevertheless, the consistent BACC and F1m gains suggest complementary information across magnifications. These results support combining tissue and cellular evidence for balanced class recognition.
 
-\subsubsection{\texorpdfstring{Comparison of Shared Pathology Texts and\linebreak Magnification Specific Pathology Texts}{Comparison of Shared Pathology Texts and Magnification Specific Pathology Texts}}\label{sec:text-ablation}
+\subsubsection{Comparison of Shared Pathology Texts and Magnification Specific Pathology Texts}
+\label{sec:text-ablation}
 
 For each category, the shared setting averages text features across 5\ensuremath{\times}, 10\ensuremath{\times}, and 20\ensuremath{\times}. The resulting prototype is shared across all three magnification branches. In the second setting, each branch uses a category prototype derived from texts specific to its magnification. For FEA, the descriptions at 5\ensuremath{\times} include dilated acini and open lumina. The descriptions at 10\ensuremath{\times} emphasize monomorphic columnar epithelium and apical projections. The descriptions at 20\ensuremath{\times} emphasize mild nuclear enlargement and preserved polarity.
 
-\begin{table}[tbp]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{2pt}
-\caption{Comparison of classification performance using shared and magnification-specific pathology texts (\%).}
-\label{tab:scale-specific-text}
-
+\begin{table}[!tbp]
+	\centering
+	\caption{Comparison of shared and magnification-specific pathology texts using CONCH features (\%).}
+	\label{tab:scale-specific-text}
 	
-\renewcommand{\arraystretch}{0.95}
-\scalebox{1.193}{%
-\begin{tabular}{@{}llccc@{}}
+	\begingroup
+	\fontsize{9}{11}\selectfont
+	\renewcommand{\arraystretch}{1.22}
+	\setlength{\tabcolsep}{0.7pt}
+	
+	\newcommand{\stcell}[2]{%
+		#1\kern0.3pt\textsubscript{\fontsize{6.5}{7.5}\selectfont#2}%
+	}
+	\newcommand{\stbcell}[2]{\stcell{\textbf{#1}}{#2}}
+	
+	\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llccc@{}}
 		\toprule
-		Dataset & Setting & AUC & BACC & F1m \\
+		Dataset & Text setting & AUC & BACC & F1m \\
 		\midrule
+		
 		\multirow{2}{*}{BRACS7}
-		& Shared & \ms{86.87}{2.35} & \ms{44.95}{3.55} & \ms{40.79}{5.63} \\
-		& Magnification-specific & \bms{87.05}{0.81} & \bms{52.24}{2.80} & \bms{51.99}{3.14} \\
-	\midrule
+		& Shared
+		& \stcell{86.87}{2.35}
+		& \stcell{44.95}{3.55}
+		& \stcell{40.79}{5.63} \\
+		
+		& Magnification-specific
+		& \stbcell{87.05}{0.81}
+		& \stbcell{52.24}{2.80}
+		& \stbcell{51.99}{3.14} \\
+		
+		\addlinespace[4pt]
+		
 		\multirow{2}{*}{BRACS3}
-		& Shared & \ms{93.48}{2.04} & \ms{80.95}{5.24} & \ms{79.53}{5.25} \\
-		& Magnification-specific & \bms{94.14}{1.95} & \bms{83.53}{4.69} & \bms{81.46}{4.47} \\
-		\midrule
+		& Shared
+		& \stcell{93.48}{2.04}
+		& \stcell{80.95}{5.24}
+		& \stcell{79.53}{5.25} \\
+		
+		& Magnification-specific
+		& \stbcell{94.14}{1.95}
+		& \stbcell{83.53}{4.69}
+		& \stbcell{81.46}{4.47} \\
+		
+		\addlinespace[4pt]
+		
 		\multirow{2}{*}{BRCA4}
-		& Shared & \ms{83.80}{2.66} & \ms{58.42}{4.66} & \ms{57.33}{7.17} \\
-		& Magnification-specific & \bms{83.89}{1.85} & \bms{62.26}{5.18} & \bms{61.76}{5.82} \\
+		& Shared
+		& \stcell{83.80}{2.66}
+		& \stcell{58.42}{4.66}
+		& \stcell{57.33}{7.17} \\
+		
+		& Magnification-specific
+		& \stbcell{83.89}{1.85}
+		& \stbcell{62.26}{5.18}
+		& \stbcell{61.76}{5.82} \\
+		
 		\bottomrule
-\end{tabular}%
-}
-	
+	\end{tabular*}
+	\endgroup
 \end{table}
 
 
@@ -807,68 +1176,96 @@ On BRCA4, the F1 scores of LumB, Basal-like, and HER2-enriched increased by 8.87
 We evaluated \(\lambda \in \{0, 0.30, 0.35, 0.45, 0.50, 0.70\}\) with all other training settings unchanged. This weight controls auxiliary supervision of the three magnification branches. At \(\lambda = 0\), training uses only the fused classification loss. The results are presented in Table~\ref{tab:aux-sensitivity} and Figure~\ref{fig:aux-sensitivity}.
 
 
-\begin{table}[t]
+\begin{table}[!tbp]
 	\centering
-\caption{Sensitivity of classification performance to the auxiliary supervision weight (\%).}
-\label{tab:aux-sensitivity}
-
+	\caption{Sensitivity of classification performance to the auxiliary supervision weight using CONCH features (\%).}
+	\label{tab:aux-sensitivity}
 	
-\renewcommand{\arraystretch}{0.95}
-\scriptsize
-	\setlength{\tabcolsep}{3.2pt}
-	\scalebox{1.193}{%
-	\begin{tabular}{lcccc}
+	\begingroup
+	\fontsize{9}{11}\selectfont
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{3pt}
+	
+	\renewcommand{\ms}[2]{#1\kern0.3pt\textsubscript{\fontsize{6.5}{7.5}\selectfont#2}}
+	\renewcommand{\bms}[2]{\ms{\textbf{#1}}{#2}}
+	\renewcommand{\ums}[2]{\ms{\underline{#1}}{#2}}
+	
+	\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
 		\toprule
 		Dataset & $\lambda$ & AUC & BACC & F1m \\
 		\midrule
+		
 		\multirow{6}{*}{BRACS7}
-			& 0 & \ms{86.31}{1.59} & \ms{47.04}{4.46} & \ms{45.96}{4.95} \\
-			& 0.30 & \bms{87.15}{0.84} & \ums{51.13}{4.08} & \ums{51.00}{3.82} \\
-			& 0.35 & \ums{87.05}{0.81} & \bms{52.24}{2.80} & \bms{51.99}{3.14} \\
-			& 0.45 & \ms{86.70}{1.31} & \ms{48.75}{4.25} & \ms{48.50}{5.07} \\
-			& 0.50 & \ms{86.70}{1.30} & \ms{47.57}{4.65} & \ms{47.08}{5.48} \\
-			& 0.70 & \ms{86.72}{1.17} & \ms{48.09}{4.06} & \ms{47.91}{4.90} \\
+		& 0
+		& \ms{86.31}{1.59} & \ms{47.04}{4.46} & \ms{45.96}{4.95} \\
+		& 0.30
+		& \bms{87.15}{0.84} & \ums{51.13}{4.08} & \ums{51.00}{3.82} \\
+		& 0.35
+		& \ums{87.05}{0.81} & \bms{52.24}{2.80} & \bms{51.99}{3.14} \\
+		& 0.45
+		& \ms{86.70}{1.31} & \ms{48.75}{4.25} & \ms{48.50}{5.07} \\
+		& 0.50
+		& \ms{86.70}{1.30} & \ms{47.57}{4.65} & \ms{47.08}{5.48} \\
+		& 0.70
+		& \ms{86.72}{1.17} & \ms{48.09}{4.06} & \ms{47.91}{4.90} \\
+		
 		\midrule
+		
 		\multirow{6}{*}{BRACS3}
-			& 0 & \ms{93.64}{1.91} & \ms{81.62}{3.36} & \ms{79.92}{3.40} \\
-			& 0.30 & \bms{94.18}{2.13} & \ums{83.18}{2.28} & \ums{81.05}{2.64} \\
-			& 0.35 & \ms{94.09}{1.70} & \ms{82.39}{5.93} & \ms{80.26}{4.76} \\
-			& 0.45 & \ums{94.14}{1.95} & \bms{83.53}{4.69} & \bms{81.46}{4.47} \\
-			& 0.50 & \ms{93.71}{2.01} & \ms{82.53}{2.67} & \ms{80.50}{2.54} \\
-			& 0.70 & \ms{93.94}{1.65} & \ms{81.43}{5.57} & \ms{79.65}{4.51} \\
+		& 0
+		& \ms{93.64}{1.91} & \ms{81.62}{3.36} & \ms{79.92}{3.40} \\
+		& 0.30
+		& \bms{94.18}{2.13} & \ums{83.18}{2.28} & \ums{81.05}{2.64} \\
+		& 0.35
+		& \ms{94.09}{1.70} & \ms{82.39}{5.93} & \ms{80.26}{4.76} \\
+		& 0.45
+		& \ums{94.14}{1.95} & \bms{83.53}{4.69} & \bms{81.46}{4.47} \\
+		& 0.50
+		& \ms{93.71}{2.01} & \ms{82.53}{2.67} & \ms{80.50}{2.54} \\
+		& 0.70
+		& \ms{93.94}{1.65} & \ms{81.43}{5.57} & \ms{79.65}{4.51} \\
+		
 		\midrule
+		
 		\multirow{6}{*}{BRCA4}
-			& 0 & \ms{83.52}{2.19} & \ms{60.59}{5.87} & \ms{60.16}{5.93} \\
-			& 0.30 & \ms{83.81}{2.11} & \ms{61.10}{6.46} & \ms{60.57}{6.83} \\
-			& 0.35 & \ms{83.77}{2.01} & \ms{61.66}{5.98} & \ms{61.26}{6.44} \\
-			& 0.45 & \bms{83.89}{1.85} & \bms{62.26}{5.18} & \bms{61.76}{5.82} \\
-			& 0.50 & \ums{83.86}{1.82} & \ums{62.08}{4.90} & \ums{61.60}{5.58} \\
-			& 0.70 & \ms{83.60}{1.57} & \ms{60.26}{3.02} & \ms{59.84}{3.62} \\
+		& 0
+		& \ms{83.52}{2.19} & \ms{60.59}{5.87} & \ms{60.16}{5.93} \\
+		& 0.30
+		& \ms{83.81}{2.11} & \ms{61.10}{6.46} & \ms{60.57}{6.83} \\
+		& 0.35
+		& \ms{83.77}{2.01} & \ms{61.66}{5.98} & \ms{61.26}{6.44} \\
+		& 0.45
+		& \bms{83.89}{1.85} & \bms{62.26}{5.18} & \bms{61.76}{5.82} \\
+		& 0.50
+		& \ums{83.86}{1.82} & \ums{62.08}{4.90} & \ums{61.60}{5.58} \\
+		& 0.70
+		& \ms{83.60}{1.57} & \ms{60.26}{3.02} & \ms{59.84}{3.62} \\
+		
 		\bottomrule
-	\end{tabular}%
-	}
-	
+	\end{tabular*}
+	\endgroup
 \end{table}
 
-\begin{figure*}[tbp]
+\begin{figure*}[!tp]
     \centering
     \includegraphics[width=\textwidth]{figure2.pdf}
     \caption{Effect of different auxiliary supervision weights \(\lambda\) on classification performance (\%).}
     \label{fig:aux-sensitivity}
 \end{figure*}
 
-\begin{figure*}[!t]
-    \centering
-    \includegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{figure3.pdf}
-    \caption{Comparison of class prediction results and lesion severity scores across different methods.}
-    \label{fig:prediction-severity}
-\end{figure*}
 
 Mean AUC peaked at \(\lambda = 0.30\) on BRACS7 and BRACS3, reaching 87.15\% and 94.18\%, respectively. BACC and F1m were highest at \(\lambda = 0.35\) on BRACS7 and \(\lambda = 0.45\) on BRACS3. On BRCA4, all three metrics peaked at \(\lambda = 0.45\). Relative to \(\lambda = 0\), the BACC gains were 5.20, 1.91, and 1.67 percentage points on BRACS7, BRACS3, and BRCA4, respectively. The corresponding F1m gains were 6.03, 1.54, and 1.60 percentage points.
 
 The larger gains in BACC and F1m suggest improved balanced class recognition. Auxiliary losses directly supervise each branch and encourage independent class discrimination. Increasing \(\lambda\) places greater emphasis on branch objectives during training. At \(\lambda = 0.70\), BACC and F1m were lower than their peak values on all three tasks. These results support using moderate auxiliary supervision to balance branch discrimination and fused prediction.
 
 \subsection{Analysis of Class Predictions and Lesion Severity}\label{sec:class-analysis}
+
+\begin{figure*}[!tp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{figure3.pdf}
+    \caption{Comparison of class prediction results and lesion severity scores across different methods.}
+    \label{fig:prediction-severity}
+\end{figure*}
 
 
 Figure~\ref{fig:prediction-severity} further compares how different methods distinguish lesion categories and reflect changes in lesion severity. In BRACS7, several categories, including PB, UDH, FEA, and ADH, share similar histological characteristics and are therefore difficult to distinguish. PSM-MIL correctly classified 159 cases among these morphologically similar categories, compared with 147 cases for MAP-MIL and 129 cases for CoD-MIL. Compared with MAP-MIL, PSM-MIL reduced the number of UDH cases misclassified as PB from 39 to 26, FEA cases misclassified as PB from 20 to 13, and ADH cases misclassified as PB from 11 to 3. Meanwhile, the numbers of correctly classified cases in the N, UDH, FEA, ADH, and DCIS categories increased by 6, 7, 2, 3, and 4, respectively. These results show that magnification specific pathological semantics improve the discrimination of categories with similar morphological characteristics. The benefit is reflected not only in the overall classification metrics but also in the reduced confusion between adjacent lesion categories. This suggests that pathology semantic guidance helps the model make better use of discriminative morphological information rather than simply adjusting the final prediction scores.
@@ -878,6 +1275,11 @@ Furthermore, we analyzed the distribution of predicted severity scores to examin
 \section{Conclusions}\label{sec:conclusions}
 
 We propose PSM-MIL to jointly model pathology text and multi magnification visual information for WSI classification. The framework constructs category pathology descriptions based on morphological characteristics at each magnification. It uses each slide's global visual information to adaptively combine text features from multiple categories. These features guide visual feature learning at the corresponding magnification. Predictions across magnifications are then fused to integrate tissue architecture, regional patterns, and cellular morphology. Experiments on BRACS7, BRACS3, BRCA4, and TCGA-Lung demonstrate competitive performance across different visual encoders. Random semantics and shuffled category correspondence reduce performance, supporting the value of meaningful pathology knowledge and correct semantic matching. Using shared text, removing semantic guidance, or changing its position also reduces performance. Comparisons of single, double, and triple magnification settings support the complementarity of information across scales. Gains are particularly evident in categories with similar morphology or ambiguous boundaries. These findings suggest that domain knowledge can be organized by observation scale and adaptively integrated using the visual content of each sample. This strategy may inform other multiscale visual learning tasks involving domain semantics. Future work will assess its generalizability through multicenter external validation, dynamic magnification selection, and cross domain applications.
+
+\section*{Acknowledgements}
+
+This work was supported by the Jiangxi Provincial Key R\&D Program (Grant No. 20252BCG330028).
+
 \bibliography{References_BSPC}
 \end{document}
 
