@@ -1,0 +1,13 @@
+{
+  "comparison": "Class-shuffled Semantic minus No Semantic Modulation",
+  "test_n": 107,
+  "same_split_index": true,
+  "same_train_order_all_20_epochs": true,
+  "inferential_test_performed": false,
+  "note": "Single original split and single seed; descriptive difference only.",
+  "test_auc_difference": 0.011166761890048837,
+  "test_accuracy_difference": 0.028037383177569986,
+  "test_balanced_accuracy_difference": 0.003413253413253381,
+  "test_macro_f1_difference": 0.021393405847252467,
+  "test_weighted_f1_difference": 0.01742891909398414
+}

@@ -1,0 +1,26 @@
+{
+  "successful_full_trainings": 2,
+  "attempts": [
+    {
+      "variant": "Class-shuffled Semantic",
+      "attempt": 1,
+      "status": "FAILED_BEFORE_TRAINING",
+      "reason": "NameError: name 'os' is not defined",
+      "train_batches_completed": 0,
+      "optimizer_updates_completed": 0,
+      "preserved_private_remote_dir": "class_shuffled_seed2024_fold0"
+    },
+    {
+      "variant": "Class-shuffled Semantic",
+      "attempt": 2,
+      "status": "FINISHED",
+      "epochs_completed": 20
+    },
+    {
+      "variant": "No Semantic Modulation",
+      "attempt": 1,
+      "status": "FINISHED",
+      "epochs_completed": 20
+    }
+  ]
+}

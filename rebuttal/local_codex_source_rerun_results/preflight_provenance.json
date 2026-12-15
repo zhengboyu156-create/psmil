@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "runtime": {
+    "python": "3.10.22",
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "feature_files_hashed": 4815,
+  "feature_hash_mismatches": 0,
+  "feature_files_missing": 0,
+  "feature_cache_bytes": 14429685068,
+  "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+  "master_rows": 547,
+  "split_counts": {
+    "train": 375,
+    "val": 53,
+    "test": 107
+  },
+  "split_overlap_count": 0,
+  "split_ids_missing_features": {
+    "5x": 0,
+    "10x": 0,
+    "20x": 0
+  },
+  "split_ids_missing_maps": 0,
+  "master_rows_excluded_for_missing_features": 12,
+  "all_omitted_master_ids_unfeatured": true,
+  "source_files_verified": 122,
+  "source_hash_mismatches": [],
+  "asset_files_verified": 9,
+  "asset_hash_mismatches": [],
+  "class_shuffle_perm": [
+    3,
+    4,
+    5,
+    6,
+    0,
+    1,
+    2
+  ],
+  "paired_order_hashes_match_all_20": true,
+  "prohibited_weight_mount_accessed": false
+}

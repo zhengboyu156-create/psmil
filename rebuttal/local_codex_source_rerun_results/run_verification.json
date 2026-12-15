@@ -1,0 +1,53 @@
+{
+  "status": "FINISHED",
+  "paired_order_hashes_match_all_20": true,
+  "runs": [
+    {
+      "variant": "Class-shuffled Semantic",
+      "status": "FINISHED",
+      "epochs": 20,
+      "train_slides": 375,
+      "selected_epoch": 16,
+      "selected_val_auc": 0.9094564023247199,
+      "test_n": 107,
+      "test_auc": 0.870962959156703,
+      "test_accuracy": 0.6074766355140186,
+      "test_balanced_accuracy": 0.5038295038295039,
+      "test_macro_f1": 0.5211601492623742,
+      "test_weighted_f1": 0.6033584102583717,
+      "disable_text_gate": false,
+      "disable_text_classifier": false,
+      "train_order_hash_count": 20,
+      "selected_checkpoint_sha256": "c67410be1d246877f7ced09c71d11f4da107ae89968d654ffc41a4c07032da34",
+      "selected_checkpoint_bytes": 7970618,
+      "launch_config_sha256": "41332be719b16fe4e38c6b9d57ed38f44e394da7febae75565fde7aa9b0fd7b5",
+      "pass": true
+    },
+    {
+      "variant": "No Semantic Modulation",
+      "status": "FINISHED",
+      "epochs": 20,
+      "train_slides": 375,
+      "selected_epoch": 9,
+      "selected_val_auc": 0.9024663161335915,
+      "test_n": 107,
+      "test_auc": 0.8597961972666541,
+      "test_accuracy": 0.5794392523364487,
+      "test_balanced_accuracy": 0.5004162504162505,
+      "test_macro_f1": 0.49976674341512173,
+      "test_weighted_f1": 0.5859294911643875,
+      "disable_text_gate": true,
+      "disable_text_classifier": false,
+      "train_order_hash_count": 20,
+      "selected_checkpoint_sha256": "729ffb09e866612895a9029d861b76d3a5c618e715c932211a715cd33ae8c4a0",
+      "selected_checkpoint_bytes": 7970618,
+      "launch_config_sha256": "80f5439ef38fb460f7addd604960829a2af15bfeda897d5127fde1d81d29abfd",
+      "pass": true
+    }
+  ],
+  "feature_cache_sha256_check": "4815/4815 exact local match from preflight",
+  "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+  "source_manifest_sha256": "bf3a200c25cf67c0688947043cee8f2a7d5ff227b202a0f583e72ec6ca9d1436",
+  "asset_manifest_sha256": "0794eede44d7295c414281501326b0df63b0bee136bf7127e87c9fa4939c2431",
+  "prohibited_weight_mount_accessed": false
+}
