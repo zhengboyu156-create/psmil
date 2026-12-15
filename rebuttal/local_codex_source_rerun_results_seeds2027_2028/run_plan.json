@@ -1,0 +1,18 @@
+{
+  "dataset": "BRACS7 CONCH",
+  "split_index": 0,
+  "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+  "new_seeds": [2027, 2028],
+  "variants": ["class_shuffled", "no_semantic_modulation"],
+  "runs_total": 4,
+  "epochs_per_run": 20,
+  "early_stopping": false,
+  "checkpoint_selection": "highest validation AUC",
+  "full_retrained": false,
+  "paired_train_order_expected_within_seed": true,
+  "source_manifest_sha256": "bf3a200c25cf67c0688947043cee8f2a7d5ff227b202a0f583e72ec6ca9d1436",
+  "asset_manifest_sha256": "0794eede44d7295c414281501326b0df63b0bee136bf7127e87c9fa4939c2431",
+  "seeded_launcher_sha256": "10efd743a9818147fe7d870f69221b6c577e9b7f7d4ca3ada1b9880b1b479c7c",
+  "runtime": {"python": "3.10.22", "torch": "2.1.2+cu118", "gpu": "NVIDIA GeForce RTX 2080 Ti"},
+  "notes": "Four new training runs: both ablation configurations at each of two new seeds. Same split 0. No significance claim across seeds."
+}

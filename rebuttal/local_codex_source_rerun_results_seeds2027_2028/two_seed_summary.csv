@@ -1,0 +1,11 @@
+variant,metric,mean,sample_sd,number_of_seeds
+Class-shuffled Semantic,test_auc,0.8620553669402966,0.0034211240566576406,2
+Class-shuffled Semantic,test_accuracy,0.6074766355140186,0.0,2
+Class-shuffled Semantic,test_balanced_accuracy,0.5318015318015317,0.009183204950474646,2
+Class-shuffled Semantic,test_macro_f1,0.5217951545710074,0.0036228453807032024,2
+Class-shuffled Semantic,test_weighted_f1,0.6006394143891529,0.007162807343003213,2
+No Semantic Modulation,test_auc,0.8647562697666942,0.002373988890161782,2
+No Semantic Modulation,test_accuracy,0.5747663551401869,0.0462593221336993,2
+No Semantic Modulation,test_balanced_accuracy,0.512029637029637,0.030905016660251194,2
+No Semantic Modulation,test_macro_f1,0.49113556292568455,0.04647927914410583,2
+No Semantic Modulation,test_weighted_f1,0.5685347938193643,0.05241989718910457,2

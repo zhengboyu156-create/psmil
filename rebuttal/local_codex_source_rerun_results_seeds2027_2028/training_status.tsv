@@ -1,0 +1,5 @@
+seed	variant	status	exit_code	start_utc	end_utc
+2027	class_shuffled	FINISHED	0	2026-12-15T10:14:08Z	2026-12-15T10:20:42Z
+2027	no_semantic_modulation	FINISHED	0	2026-12-15T10:20:42Z	2026-12-15T10:26:05Z
+2028	class_shuffled	FINISHED	0	2026-12-15T10:26:05Z	2026-12-15T10:34:39Z
+2028	no_semantic_modulation	FINISHED	0	2026-12-15T10:34:39Z	2026-12-15T10:41:42Z

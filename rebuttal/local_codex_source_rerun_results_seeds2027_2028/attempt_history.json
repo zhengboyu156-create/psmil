@@ -1,0 +1,35 @@
+{
+  "attempts": 4,
+  "successful_runs": 4,
+  "failed_runs": 0,
+  "runs": [
+    {
+      "seed": 2027,
+      "variant": "Class-shuffled Semantic",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2027,
+      "variant": "No Semantic Modulation",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2028,
+      "variant": "Class-shuffled Semantic",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    },
+    {
+      "seed": 2028,
+      "variant": "No Semantic Modulation",
+      "status": "FINISHED",
+      "exit_code": 0,
+      "epochs_completed": 20
+    }
+  ]
+}
