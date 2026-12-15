@@ -1,0 +1,3 @@
+seed,comparison,test_n,test_auc_difference,test_accuracy_difference,test_balanced_accuracy_difference,test_macro_f1_difference,test_weighted_f1_difference
+2025,Class-shuffled Semantic minus No Semantic Modulation,107,0.007813742230585285,0.04672897196261694,0.04836829836829837,0.045693172027718276,0.038634974450399096
+2026,Class-shuffled Semantic minus No Semantic Modulation,107,-0.0028710602391255335,0.04672897196261694,0.0313020313020313,0.03326442202014729,0.03444999751400046

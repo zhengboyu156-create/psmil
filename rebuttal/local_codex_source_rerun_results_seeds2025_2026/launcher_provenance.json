@@ -1,0 +1,5 @@
+{
+  "file": "run_from_config_seeded.py",
+  "sha256": "10efd743a9818147fe7d870f69221b6c577e9b7f7d4ca3ada1b9880b1b479c7c",
+  "change": "Added a required --seed argument; passed that value to training args, run metadata, and the dedicated sample-order generator. All other task settings came from the recorded shared configuration. Private absolute paths are omitted from this archive."
+}

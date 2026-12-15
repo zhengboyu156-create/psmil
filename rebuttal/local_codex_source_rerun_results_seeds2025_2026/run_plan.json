@@ -1,0 +1,27 @@
+{
+  "dataset": "BRACS7 CONCH",
+  "split_index": 0,
+  "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+  "new_training_seeds": [
+    2025,
+    2026
+  ],
+  "variants": [
+    "class_shuffled",
+    "no_semantic_modulation"
+  ],
+  "full_retrained": false,
+  "runs_total": 4,
+  "epochs_each": 20,
+  "early_stopping": false,
+  "checkpoint_selection": "highest validation AUC",
+  "same_train_order_expected_within_each_seed": true,
+  "runtime": {
+    "python": "3.10.22",
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "source_manifest_sha256": "bf3a200c25cf67c0688947043cee8f2a7d5ff227b202a0f583e72ec6ca9d1436",
+  "seeded_launcher_sha256": "10efd743a9818147fe7d870f69221b6c577e9b7f7d4ca3ada1b9880b1b479c7c",
+  "note": "2025 and 2026 are new seeds after the completed seed 2024 pair; each new seed runs both conditions to preserve within-seed pairing."
+}

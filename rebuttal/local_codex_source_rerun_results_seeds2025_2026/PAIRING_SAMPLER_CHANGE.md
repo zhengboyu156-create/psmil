@@ -1,0 +1,3 @@
+# Paired sampler modification
+
+The original loader uses RandomSampler with the global PyTorch RNG. The two ablation conditions can consume different random numbers during forward/backward passes, which could change later epoch orders despite using the same seed. For this paired two-run task only, the copied source passes an explicit RandomSampler generator seeded with 2024 and logs a hash of the ordered dataset indices at every epoch. Both conditions therefore use the same order for all 20 epochs. The original local source tree was not modified.

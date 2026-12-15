@@ -1,0 +1,15 @@
+{
+  "new_seeds": [
+    2025,
+    2026
+  ],
+  "variants": [
+    "Class-shuffled Semantic",
+    "No Semantic Modulation"
+  ],
+  "planned_runs": 4,
+  "successful_runs": 4,
+  "failed_training_attempts": 0,
+  "epochs_each": 20,
+  "full_retrained": false
+}
