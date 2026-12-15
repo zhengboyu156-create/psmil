@@ -1,0 +1,3 @@
+method=三倍率文本
+source: local path redacted
+checkpoint_files_copied=no

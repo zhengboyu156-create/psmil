@@ -1,0 +1,6 @@
+Experiment: w/o Text Gate & Classifier
+Purpose: 同时去除文本门控和文本分类器，验证文本引导模块整体贡献
+Source: local path redacted
+Metrics order: F1m, AUC, ACC, BACC, F1w
+Metrics: 0.4619, 0.8665, 0.6112, 0.4708, 0.5843
+Note: copied lightweight result records only; checkpoints/model weights were intentionally excluded. Collapsed text is excluded from this main ablation folder.

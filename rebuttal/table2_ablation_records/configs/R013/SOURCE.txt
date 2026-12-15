@@ -1,0 +1,6 @@
+Experiment: w/o Text Gate
+Purpose: 去除文本门控，验证文本对图像特征调制的作用
+Source: local path redacted
+Metrics order: F1m, AUC, ACC, BACC, F1w
+Metrics: 0.4989, 0.8690, 0.6168, 0.5030, 0.6003
+Note: copied lightweight result records only; checkpoints/model weights were intentionally excluded. Collapsed text is excluded from this main ablation folder.

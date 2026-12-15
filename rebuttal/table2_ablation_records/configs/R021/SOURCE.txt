@@ -1,0 +1,6 @@
+Experiment: Frozen Text Projection
+Purpose: 冻结文本投影层，验证可学习文本投影层的作用
+Source: local path redacted
+Metrics order: F1m, AUC, ACC, BACC, F1w
+Metrics: 0.4761, 0.8671, 0.6037, 0.4821, 0.5868
+Note: copied lightweight result records only; checkpoints/model weights were intentionally excluded. Collapsed text is excluded from this main ablation folder.
