@@ -1,0 +1,17 @@
+﻿dataset,encoder,method,reference_auc_pct,reference_auc_sd_pop_pct,reference_bacc_pct,reference_bacc_sd_pop_pct,reference_f1m_pct,reference_f1m_sd_pop_pct,reproduced_auc_mean_pct,reproduced_auc_sd_pop_pct,reproduced_bacc_mean_pct,reproduced_bacc_sd_pop_pct,reproduced_f1m_mean_pct,reproduced_f1m_sd_pop_pct,aligned_to_table1,source_alias,reason
+bracs7,CONCH,PSM-MIL,87.05,0.81,52.24,2.8,51.99,3.14,87.051644,0.806235,52.238615,2.798476,51.993519,3.143957,YES,bracs7-conch/对比实验/三倍率文本,
+bracs7,CONCH,MAP-MIL,86.27,0.7,46.0,5.83,44.18,7.69,86.269063,0.699014,45.99974,5.834393,44.175702,7.694878,YES,bracs7-conch/对比实验/MAPMIL_20x,
+bracs7,PLIP,PSM-MIL,81.71,0.55,42.79,1.73,40.84,1.04,81.707315,0.553966,42.793432,1.731381,40.84226,1.039482,YES,bracs7-plip/对比实验/三倍率文本,
+bracs7,PLIP,MAP-MIL,80.98,1.32,37.23,3.41,36.37,3.98,80.982199,1.316642,37.227679,3.406227,36.365622,3.978875,YES,bracs7-plip/对比实验/MAPMIL_20x,
+bracs3,CONCH,PSM-MIL,94.14,1.95,83.53,4.69,81.46,4.47,94.140503,1.945811,83.526556,4.693988,81.456136,4.472232,YES,bracs3-conch/消融实验/5x10x20x_text,
+bracs3,CONCH,MAP-MIL,91.84,1.52,74.19,6.37,73.16,5.55,91.842644,1.523705,74.194152,6.367284,73.158817,5.554576,YES,bracs3-conch/对比实验/MAPMIL_20x,
+bracs3,PLIP,PSM-MIL,87.56,2.77,70.15,3.99,70.56,3.54,86.545147,3.114666,67.982216,2.655169,68.215993,2.50095,NO,bracs3-plip/对比实验/三倍率文本,available output does not reproduce the manuscript Table 1 row
+bracs3,PLIP,MAP-MIL,87.49,2.2,70.91,3.92,70.37,2.79,86.368825,2.227353,71.526556,4.238613,70.610629,4.39276,NO,bracs3-plip/对比实验/MAPMIL_20x,available output does not reproduce the manuscript Table 1 row
+brca4,CONCH,PSM-MIL,83.89,1.85,62.26,5.18,61.76,5.82,83.893035,1.853009,62.256323,5.181545,61.757301,5.821336,YES,brca4-conch/ablation_single_text/5x10x20x_text,
+brca4,CONCH,MAP-MIL,83.18,1.92,56.75,5.55,57.05,7.57,83.177527,1.918143,56.750828,5.55418,57.050502,7.570444,YES,brca4-conch/对比实验/BRCA4_CONCH_MAPMIL_20x_s2021,
+brca4,PLIP,PSM-MIL,74.97,3.54,53.45,5.95,51.2,6.23,74.973906,3.543278,53.448759,5.945645,51.20338,6.22728,YES,brca4-plip/对比实验/BRCA4_PLIP_ThreeBranchABMIL_TEXT_stage6_AUX165_AUXW453520_s2021,
+brca4,PLIP,MAP-MIL,78.3,1.16,46.33,5.97,45.53,7.32,78.298284,1.164337,46.330893,5.966077,45.526949,7.319596,YES,brca4-plip/对比实验/BRCA4_PLIP_MAPMIL_20x_s2021,
+tcgalung,CONCH,PSM-MIL,98.75,0.64,95.75,0.62,95.77,0.6,98.745989,0.637489,95.750179,0.617409,95.76692,0.603841,YES,tcgalung-conch/对比实验/Lung_ThreeBranchABMIL_TEXT_ADAPTIVE_BETA120_1016_PROMPTV6_AUX150_A5_080_s2021,
+tcgalung,CONCH,MAP-MIL,98.78,1.02,94.52,1.15,94.47,1.16,98.783398,1.022342,94.518025,1.151147,94.468414,1.163532,YES,tcgalung-conch/对比实验/Lung_MAPMIL_20x_1016_s2021,
+tcgalung,PLIP,PSM-MIL,97.05,1.04,92.15,1.37,92.14,1.35,97.053704,1.037399,92.14511,1.373658,92.138609,1.345123,YES,tcgalung-plip/对比实验/Lung_ThreeBranchABMIL_TEXT_PLIP_AUX150_A5_080_A10_200_A20_150_s2021,
+tcgalung,PLIP,MAP-MIL,94.26,1.91,87.61,1.78,89.16,2.04,96.290917,1.502678,90.194801,2.396323,90.1668,2.389376,NO,tcgalung-plip/对比实验/Lung_MAPMIL_20x_1016_s2021,available output does not reproduce the manuscript Table 1 row

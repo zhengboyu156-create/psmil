@@ -1,0 +1,391 @@
+﻿dataset,encoder,method,table1_alignment,fold,class_id,class_name,precision_pct,recall_pct,f1_pct,support,test_n,selection_rule,selected_epoch
+bracs7,CONCH,PSM-MIL,aligned,0,0,Type_N,80.0,66.666667,72.727273,6,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,0,1,Type_PB,67.647059,69.69697,68.656716,33,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,0,2,Type_UDH,38.461538,41.666667,40.0,12,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,0,3,Type_FEA,50.0,16.666667,25.0,6,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,0,4,Type_ADH,38.461538,38.461538,38.461538,13,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,0,5,Type_DCIS,45.454545,45.454545,45.454545,11,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,0,6,Type_IC,79.310345,88.461538,83.636364,26,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,1,0,Type_N,33.333333,14.285714,20.0,7,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,1,1,Type_PB,48.571429,73.913043,58.62069,23,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,1,2,Type_UDH,0.0,0.0,0.0,12,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,1,3,Type_FEA,54.545455,40.0,46.153846,15,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,1,4,Type_ADH,57.142857,50.0,53.333333,8,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,1,5,Type_DCIS,56.0,82.352941,66.666667,17,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,1,6,Type_IC,92.307692,96.0,94.117647,25,107,loss,3
+bracs7,CONCH,PSM-MIL,aligned,2,0,Type_N,20.0,11.111111,14.285714,9,107,f1,11
+bracs7,CONCH,PSM-MIL,aligned,2,1,Type_PB,57.575758,67.857143,62.295082,28,107,f1,11
+bracs7,CONCH,PSM-MIL,aligned,2,2,Type_UDH,38.461538,35.714286,37.037037,14,107,f1,11
+bracs7,CONCH,PSM-MIL,aligned,2,3,Type_FEA,25.0,25.0,25.0,4,107,f1,11
+bracs7,CONCH,PSM-MIL,aligned,2,4,Type_ADH,54.545455,50.0,52.173913,12,107,f1,11
+bracs7,CONCH,PSM-MIL,aligned,2,5,Type_DCIS,60.0,54.545455,57.142857,11,107,f1,11
+bracs7,CONCH,PSM-MIL,aligned,2,6,Type_IC,87.096774,93.103448,90.0,29,107,f1,11
+bracs7,CONCH,PSM-MIL,aligned,3,0,Type_N,57.142857,50.0,53.333333,8,107,f1,14
+bracs7,CONCH,PSM-MIL,aligned,3,1,Type_PB,71.111111,88.888889,79.012346,36,107,f1,14
+bracs7,CONCH,PSM-MIL,aligned,3,2,Type_UDH,27.272727,23.076923,25.0,13,107,f1,14
+bracs7,CONCH,PSM-MIL,aligned,3,3,Type_FEA,50.0,50.0,50.0,6,107,f1,14
+bracs7,CONCH,PSM-MIL,aligned,3,4,Type_ADH,66.666667,22.222222,33.333333,9,107,f1,14
+bracs7,CONCH,PSM-MIL,aligned,3,5,Type_DCIS,37.5,42.857143,40.0,7,107,f1,14
+bracs7,CONCH,PSM-MIL,aligned,3,6,Type_IC,96.296296,92.857143,94.545455,28,107,f1,14
+bracs7,CONCH,PSM-MIL,aligned,4,0,Type_N,71.428571,55.555556,62.5,9,107,f1,5
+bracs7,CONCH,PSM-MIL,aligned,4,1,Type_PB,68.75,88.0,77.192982,25,107,f1,5
+bracs7,CONCH,PSM-MIL,aligned,4,2,Type_UDH,55.555556,52.631579,54.054054,19,107,f1,5
+bracs7,CONCH,PSM-MIL,aligned,4,3,Type_FEA,100.0,10.0,18.181818,10,107,f1,5
+bracs7,CONCH,PSM-MIL,aligned,4,4,Type_ADH,18.181818,33.333333,23.529412,6,107,f1,5
+bracs7,CONCH,PSM-MIL,aligned,4,5,Type_DCIS,71.428571,66.666667,68.965517,15,107,f1,5
+bracs7,CONCH,PSM-MIL,aligned,4,6,Type_IC,87.5,91.304348,89.361702,23,107,f1,5
+bracs7,CONCH,MAP-MIL,aligned,0,0,Type_N,60.0,50.0,54.545455,6,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,0,1,Type_PB,66.666667,72.727273,69.565217,33,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,0,2,Type_UDH,41.666667,41.666667,41.666667,12,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,0,3,Type_FEA,50.0,16.666667,25.0,6,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,0,4,Type_ADH,28.571429,15.384615,20.0,13,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,0,5,Type_DCIS,41.176471,63.636364,50.0,11,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,0,6,Type_IC,85.714286,92.307692,88.888889,26,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,1,0,Type_N,20.0,14.285714,16.666667,7,107,f1_macro,7
+bracs7,CONCH,MAP-MIL,aligned,1,1,Type_PB,42.857143,65.217391,51.724138,23,107,f1_macro,7
+bracs7,CONCH,MAP-MIL,aligned,1,2,Type_UDH,40.0,66.666667,50.0,12,107,f1_macro,7
+bracs7,CONCH,MAP-MIL,aligned,1,3,Type_FEA,0.0,0.0,0.0,15,107,f1_macro,7
+bracs7,CONCH,MAP-MIL,aligned,1,4,Type_ADH,30.0,37.5,33.333333,8,107,f1_macro,7
+bracs7,CONCH,MAP-MIL,aligned,1,5,Type_DCIS,80.0,47.058824,59.259259,17,107,f1_macro,7
+bracs7,CONCH,MAP-MIL,aligned,1,6,Type_IC,81.481481,88.0,84.615385,25,107,f1_macro,7
+bracs7,CONCH,MAP-MIL,aligned,2,0,Type_N,0.0,0.0,0.0,9,107,f1_macro,4
+bracs7,CONCH,MAP-MIL,aligned,2,1,Type_PB,46.428571,92.857143,61.904762,28,107,f1_macro,4
+bracs7,CONCH,MAP-MIL,aligned,2,2,Type_UDH,0.0,0.0,0.0,14,107,f1_macro,4
+bracs7,CONCH,MAP-MIL,aligned,2,3,Type_FEA,0.0,0.0,0.0,4,107,f1_macro,4
+bracs7,CONCH,MAP-MIL,aligned,2,4,Type_ADH,75.0,25.0,37.5,12,107,f1_macro,4
+bracs7,CONCH,MAP-MIL,aligned,2,5,Type_DCIS,66.666667,54.545455,60.0,11,107,f1_macro,4
+bracs7,CONCH,MAP-MIL,aligned,2,6,Type_IC,84.375,93.103448,88.52459,29,107,f1_macro,4
+bracs7,CONCH,MAP-MIL,aligned,3,0,Type_N,75.0,37.5,50.0,8,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,3,1,Type_PB,64.285714,75.0,69.230769,36,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,3,2,Type_UDH,57.142857,30.769231,40.0,13,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,3,3,Type_FEA,75.0,50.0,60.0,6,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,3,4,Type_ADH,27.272727,33.333333,30.0,9,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,3,5,Type_DCIS,40.0,57.142857,47.058824,7,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,3,6,Type_IC,93.103448,96.428571,94.736842,28,107,f1_macro,19
+bracs7,CONCH,MAP-MIL,aligned,4,0,Type_N,37.5,33.333333,35.294118,9,107,f1_macro,1
+bracs7,CONCH,MAP-MIL,aligned,4,1,Type_PB,48.717949,76.0,59.375,25,107,f1_macro,1
+bracs7,CONCH,MAP-MIL,aligned,4,2,Type_UDH,66.666667,10.526316,18.181818,19,107,f1_macro,1
+bracs7,CONCH,MAP-MIL,aligned,4,3,Type_FEA,0.0,0.0,0.0,10,107,f1_macro,1
+bracs7,CONCH,MAP-MIL,aligned,4,4,Type_ADH,16.666667,33.333333,22.222222,6,107,f1_macro,1
+bracs7,CONCH,MAP-MIL,aligned,4,5,Type_DCIS,54.545455,40.0,46.153846,15,107,f1_macro,1
+bracs7,CONCH,MAP-MIL,aligned,4,6,Type_IC,67.647059,100.0,80.701754,23,107,f1_macro,1
+bracs7,PLIP,PSM-MIL,aligned,0,0,Type_N,33.333333,66.666667,44.444444,6,107,auc,17
+bracs7,PLIP,PSM-MIL,aligned,0,1,Type_PB,70.37037,57.575758,63.333333,33,107,auc,17
+bracs7,PLIP,PSM-MIL,aligned,0,2,Type_UDH,26.315789,41.666667,32.258065,12,107,auc,17
+bracs7,PLIP,PSM-MIL,aligned,0,3,Type_FEA,20.0,16.666667,18.181818,6,107,auc,17
+bracs7,PLIP,PSM-MIL,aligned,0,4,Type_ADH,50.0,15.384615,23.529412,13,107,auc,17
+bracs7,PLIP,PSM-MIL,aligned,0,5,Type_DCIS,33.333333,36.363636,34.782609,11,107,auc,17
+bracs7,PLIP,PSM-MIL,aligned,0,6,Type_IC,75.0,80.769231,77.777778,26,107,auc,17
+bracs7,PLIP,PSM-MIL,aligned,1,0,Type_N,50.0,28.571429,36.363636,7,107,auc,13
+bracs7,PLIP,PSM-MIL,aligned,1,1,Type_PB,60.0,52.173913,55.813953,23,107,auc,13
+bracs7,PLIP,PSM-MIL,aligned,1,2,Type_UDH,25.0,58.333333,35.0,12,107,auc,13
+bracs7,PLIP,PSM-MIL,aligned,1,3,Type_FEA,0.0,0.0,0.0,15,107,auc,13
+bracs7,PLIP,PSM-MIL,aligned,1,4,Type_ADH,7.692308,12.5,9.52381,8,107,auc,13
+bracs7,PLIP,PSM-MIL,aligned,1,5,Type_DCIS,64.285714,52.941176,58.064516,17,107,auc,13
+bracs7,PLIP,PSM-MIL,aligned,1,6,Type_IC,84.0,84.0,84.0,25,107,auc,13
+bracs7,PLIP,PSM-MIL,aligned,2,0,Type_N,50.0,33.333333,40.0,9,107,f1,11
+bracs7,PLIP,PSM-MIL,aligned,2,1,Type_PB,50.0,67.857143,57.575758,28,107,f1,11
+bracs7,PLIP,PSM-MIL,aligned,2,2,Type_UDH,10.0,7.142857,8.333333,14,107,f1,11
+bracs7,PLIP,PSM-MIL,aligned,2,3,Type_FEA,0.0,0.0,0.0,4,107,f1,11
+bracs7,PLIP,PSM-MIL,aligned,2,4,Type_ADH,55.555556,41.666667,47.619048,12,107,f1,11
+bracs7,PLIP,PSM-MIL,aligned,2,5,Type_DCIS,60.0,54.545455,57.142857,11,107,f1,11
+bracs7,PLIP,PSM-MIL,aligned,2,6,Type_IC,75.757576,86.206897,80.645161,29,107,f1,11
+bracs7,PLIP,PSM-MIL,aligned,3,0,Type_N,55.555556,62.5,58.823529,8,107,loss,11
+bracs7,PLIP,PSM-MIL,aligned,3,1,Type_PB,72.727273,44.444444,55.172414,36,107,loss,11
+bracs7,PLIP,PSM-MIL,aligned,3,2,Type_UDH,31.25,76.923077,44.444444,13,107,loss,11
+bracs7,PLIP,PSM-MIL,aligned,3,3,Type_FEA,0.0,0.0,0.0,6,107,loss,11
+bracs7,PLIP,PSM-MIL,aligned,3,4,Type_ADH,33.333333,33.333333,33.333333,9,107,loss,11
+bracs7,PLIP,PSM-MIL,aligned,3,5,Type_DCIS,16.666667,14.285714,15.384615,7,107,loss,11
+bracs7,PLIP,PSM-MIL,aligned,3,6,Type_IC,82.142857,82.142857,82.142857,28,107,loss,11
+bracs7,PLIP,PSM-MIL,aligned,4,0,Type_N,50.0,22.222222,30.769231,9,107,auc,10
+bracs7,PLIP,PSM-MIL,aligned,4,1,Type_PB,44.230769,92.0,59.74026,25,107,auc,10
+bracs7,PLIP,PSM-MIL,aligned,4,2,Type_UDH,20.0,5.263158,8.333333,19,107,auc,10
+bracs7,PLIP,PSM-MIL,aligned,4,3,Type_FEA,25.0,10.0,14.285714,10,107,auc,10
+bracs7,PLIP,PSM-MIL,aligned,4,4,Type_ADH,18.181818,33.333333,23.529412,6,107,auc,10
+bracs7,PLIP,PSM-MIL,aligned,4,5,Type_DCIS,75.0,40.0,52.173913,15,107,auc,10
+bracs7,PLIP,PSM-MIL,aligned,4,6,Type_IC,86.956522,86.956522,86.956522,23,107,auc,10
+bracs7,PLIP,MAP-MIL,aligned,0,0,Type_N,100.0,16.666667,28.571429,6,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,0,1,Type_PB,60.0,81.818182,69.230769,33,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,0,2,Type_UDH,10.0,8.333333,9.090909,12,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,0,3,Type_FEA,0.0,0.0,0.0,6,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,0,4,Type_ADH,20.0,23.076923,21.428571,13,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,0,5,Type_DCIS,66.666667,18.181818,28.571429,11,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,0,6,Type_IC,63.636364,80.769231,71.186441,26,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,1,0,Type_N,50.0,14.285714,22.222222,7,107,f1_macro,11
+bracs7,PLIP,MAP-MIL,aligned,1,1,Type_PB,55.172414,69.565217,61.538462,23,107,f1_macro,11
+bracs7,PLIP,MAP-MIL,aligned,1,2,Type_UDH,35.714286,41.666667,38.461538,12,107,f1_macro,11
+bracs7,PLIP,MAP-MIL,aligned,1,3,Type_FEA,25.0,6.666667,10.526316,15,107,f1_macro,11
+bracs7,PLIP,MAP-MIL,aligned,1,4,Type_ADH,0.0,0.0,0.0,8,107,f1_macro,11
+bracs7,PLIP,MAP-MIL,aligned,1,5,Type_DCIS,52.380952,64.705882,57.894737,17,107,f1_macro,11
+bracs7,PLIP,MAP-MIL,aligned,1,6,Type_IC,68.965517,80.0,74.074074,25,107,f1_macro,11
+bracs7,PLIP,MAP-MIL,aligned,2,0,Type_N,100.0,55.555556,71.428571,9,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,2,1,Type_PB,51.351351,67.857143,58.461538,28,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,2,2,Type_UDH,7.142857,7.142857,7.142857,14,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,2,3,Type_FEA,0.0,0.0,0.0,4,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,2,4,Type_ADH,100.0,16.666667,28.571429,12,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,2,5,Type_DCIS,43.75,63.636364,51.851852,11,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,2,6,Type_IC,80.645161,86.206897,83.333333,29,107,f1_macro,8
+bracs7,PLIP,MAP-MIL,aligned,3,0,Type_N,50.0,37.5,42.857143,8,107,f1_macro,13
+bracs7,PLIP,MAP-MIL,aligned,3,1,Type_PB,50.0,58.333333,53.846154,36,107,f1_macro,13
+bracs7,PLIP,MAP-MIL,aligned,3,2,Type_UDH,33.333333,23.076923,27.272727,13,107,f1_macro,13
+bracs7,PLIP,MAP-MIL,aligned,3,3,Type_FEA,12.5,16.666667,14.285714,6,107,f1_macro,13
+bracs7,PLIP,MAP-MIL,aligned,3,4,Type_ADH,25.0,22.222222,23.529412,9,107,f1_macro,13
+bracs7,PLIP,MAP-MIL,aligned,3,5,Type_DCIS,9.090909,14.285714,11.111111,7,107,f1_macro,13
+bracs7,PLIP,MAP-MIL,aligned,3,6,Type_IC,91.304348,75.0,82.352941,28,107,f1_macro,13
+bracs7,PLIP,MAP-MIL,aligned,4,0,Type_N,44.444444,44.444444,44.444444,9,107,f1_macro,12
+bracs7,PLIP,MAP-MIL,aligned,4,1,Type_PB,41.176471,84.0,55.263158,25,107,f1_macro,12
+bracs7,PLIP,MAP-MIL,aligned,4,2,Type_UDH,0.0,0.0,0.0,19,107,f1_macro,12
+bracs7,PLIP,MAP-MIL,aligned,4,3,Type_FEA,0.0,0.0,0.0,10,107,f1_macro,12
+bracs7,PLIP,MAP-MIL,aligned,4,4,Type_ADH,0.0,0.0,0.0,6,107,f1_macro,12
+bracs7,PLIP,MAP-MIL,aligned,4,5,Type_DCIS,62.5,33.333333,43.478261,15,107,f1_macro,12
+bracs7,PLIP,MAP-MIL,aligned,4,6,Type_IC,72.413793,91.304348,80.769231,23,107,f1_macro,12
+bracs3,CONCH,PSM-MIL,aligned,0,0,Benign,91.304348,80.769231,85.714286,26,54,loss,3
+bracs3,CONCH,PSM-MIL,aligned,0,1,Atypical,50.0,77.777778,60.869565,9,54,loss,3
+bracs3,CONCH,PSM-MIL,aligned,0,2,Malignant,100.0,89.473684,94.444444,19,54,loss,3
+bracs3,CONCH,PSM-MIL,aligned,1,0,Benign,90.909091,76.923077,83.333333,26,54,acc,0
+bracs3,CONCH,PSM-MIL,aligned,1,1,Atypical,42.857143,66.666667,52.173913,9,54,acc,0
+bracs3,CONCH,PSM-MIL,aligned,1,2,Malignant,88.888889,84.210526,86.486486,19,54,acc,0
+bracs3,CONCH,PSM-MIL,aligned,2,0,Benign,100.0,84.615385,91.666667,26,54,loss,0
+bracs3,CONCH,PSM-MIL,aligned,2,1,Atypical,56.25,100.0,72.0,9,54,loss,0
+bracs3,CONCH,PSM-MIL,aligned,2,2,Malignant,100.0,84.210526,91.428571,19,54,loss,0
+bracs3,CONCH,PSM-MIL,aligned,3,0,Benign,88.461538,92.0,90.196078,25,54,loss,2
+bracs3,CONCH,PSM-MIL,aligned,3,1,Atypical,72.727273,80.0,76.190476,10,54,loss,2
+bracs3,CONCH,PSM-MIL,aligned,3,2,Malignant,100.0,89.473684,94.444444,19,54,loss,2
+bracs3,CONCH,PSM-MIL,aligned,4,0,Benign,87.5,84.0,85.714286,25,54,loss,0
+bracs3,CONCH,PSM-MIL,aligned,4,1,Atypical,63.636364,77.777778,70.0,9,54,loss,0
+bracs3,CONCH,PSM-MIL,aligned,4,2,Malignant,89.473684,85.0,87.179487,20,54,loss,0
+bracs3,CONCH,MAP-MIL,aligned,0,0,Benign,85.714286,92.307692,88.888889,26,54,f1_macro,10
+bracs3,CONCH,MAP-MIL,aligned,0,1,Atypical,71.428571,55.555556,62.5,9,54,f1_macro,10
+bracs3,CONCH,MAP-MIL,aligned,0,2,Malignant,89.473684,89.473684,89.473684,19,54,f1_macro,10
+bracs3,CONCH,MAP-MIL,aligned,1,0,Benign,75.757576,96.153846,84.745763,26,54,f1_macro,5
+bracs3,CONCH,MAP-MIL,aligned,1,1,Atypical,25.0,22.222222,23.529412,9,54,f1_macro,5
+bracs3,CONCH,MAP-MIL,aligned,1,2,Malignant,100.0,68.421053,81.25,19,54,f1_macro,5
+bracs3,CONCH,MAP-MIL,aligned,2,0,Benign,100.0,61.538462,76.190476,26,54,f1_macro,2
+bracs3,CONCH,MAP-MIL,aligned,2,1,Atypical,40.909091,100.0,58.064516,9,54,f1_macro,2
+bracs3,CONCH,MAP-MIL,aligned,2,2,Malignant,93.75,78.947368,85.714286,19,54,f1_macro,2
+bracs3,CONCH,MAP-MIL,aligned,3,0,Benign,83.333333,80.0,81.632653,25,54,f1_macro,7
+bracs3,CONCH,MAP-MIL,aligned,3,1,Atypical,55.555556,50.0,52.631579,10,54,f1_macro,7
+bracs3,CONCH,MAP-MIL,aligned,3,2,Malignant,85.714286,94.736842,90.0,19,54,f1_macro,7
+bracs3,CONCH,MAP-MIL,aligned,4,0,Benign,84.615385,88.0,86.27451,25,54,f1_macro,16
+bracs3,CONCH,MAP-MIL,aligned,4,1,Atypical,45.454545,55.555556,50.0,9,54,f1_macro,16
+bracs3,CONCH,MAP-MIL,aligned,4,2,Malignant,94.117647,80.0,86.486486,20,54,f1_macro,16
+bracs3,PLIP,PSM-MIL,unaligned,0,0,Benign,74.193548,88.461538,80.701754,26,54,f1,11
+bracs3,PLIP,PSM-MIL,unaligned,0,1,Atypical,66.666667,22.222222,33.333333,9,54,f1,11
+bracs3,PLIP,PSM-MIL,unaligned,0,2,Malignant,85.0,89.473684,87.179487,19,54,f1,11
+bracs3,PLIP,PSM-MIL,unaligned,1,0,Benign,88.0,84.615385,86.27451,26,54,acc,13
+bracs3,PLIP,PSM-MIL,unaligned,1,1,Atypical,55.555556,55.555556,55.555556,9,54,acc,13
+bracs3,PLIP,PSM-MIL,unaligned,1,2,Malignant,75.0,78.947368,76.923077,19,54,acc,13
+bracs3,PLIP,PSM-MIL,unaligned,2,0,Benign,84.615385,84.615385,84.615385,26,54,loss,10
+bracs3,PLIP,PSM-MIL,unaligned,2,1,Atypical,44.444444,44.444444,44.444444,9,54,loss,10
+bracs3,PLIP,PSM-MIL,unaligned,2,2,Malignant,68.421053,68.421053,68.421053,19,54,loss,10
+bracs3,PLIP,PSM-MIL,unaligned,3,0,Benign,71.428571,80.0,75.471698,25,54,loss,4
+bracs3,PLIP,PSM-MIL,unaligned,3,1,Atypical,55.555556,50.0,52.631579,10,54,loss,4
+bracs3,PLIP,PSM-MIL,unaligned,3,2,Malignant,76.470588,68.421053,72.222222,19,54,loss,4
+bracs3,PLIP,PSM-MIL,unaligned,4,0,Benign,70.0,84.0,76.363636,25,54,f1,12
+bracs3,PLIP,PSM-MIL,unaligned,4,1,Atypical,50.0,55.555556,52.631579,9,54,f1,12
+bracs3,PLIP,PSM-MIL,unaligned,4,2,Malignant,92.857143,65.0,76.470588,20,54,f1,12
+bracs3,PLIP,MAP-MIL,unaligned,0,0,Benign,84.0,80.769231,82.352941,26,54,f1_macro,8
+bracs3,PLIP,MAP-MIL,unaligned,0,1,Atypical,62.5,55.555556,58.823529,9,54,f1_macro,8
+bracs3,PLIP,MAP-MIL,unaligned,0,2,Malignant,85.714286,94.736842,90.0,19,54,f1_macro,8
+bracs3,PLIP,MAP-MIL,unaligned,1,0,Benign,90.47619,73.076923,80.851064,26,54,f1_macro,17
+bracs3,PLIP,MAP-MIL,unaligned,1,1,Atypical,50.0,66.666667,57.142857,9,54,f1_macro,17
+bracs3,PLIP,MAP-MIL,unaligned,1,2,Malignant,76.190476,84.210526,80.0,19,54,f1_macro,17
+bracs3,PLIP,MAP-MIL,unaligned,2,0,Benign,85.185185,88.461538,86.792453,26,54,f1_macro,14
+bracs3,PLIP,MAP-MIL,unaligned,2,1,Atypical,37.5,33.333333,35.294118,9,54,f1_macro,14
+bracs3,PLIP,MAP-MIL,unaligned,2,2,Malignant,73.684211,73.684211,73.684211,19,54,f1_macro,14
+bracs3,PLIP,MAP-MIL,unaligned,3,0,Benign,81.818182,72.0,76.595745,25,54,f1_macro,15
+bracs3,PLIP,MAP-MIL,unaligned,3,1,Atypical,62.5,50.0,55.555556,10,54,f1_macro,15
+bracs3,PLIP,MAP-MIL,unaligned,3,2,Malignant,75.0,94.736842,83.72093,19,54,f1_macro,15
+bracs3,PLIP,MAP-MIL,unaligned,4,0,Benign,80.0,64.0,71.111111,25,54,f1_macro,8
+bracs3,PLIP,MAP-MIL,unaligned,4,1,Atypical,35.294118,66.666667,46.153846,9,54,f1_macro,8
+bracs3,PLIP,MAP-MIL,unaligned,4,2,Malignant,88.235294,75.0,81.081081,20,54,f1_macro,8
+brca4,CONCH,PSM-MIL,aligned,0,0,Luminal A,78.947368,90.0,84.11215,50,107,loss,2
+brca4,CONCH,PSM-MIL,aligned,0,1,Luminal B,72.727273,32.0,44.444444,25,107,loss,2
+brca4,CONCH,PSM-MIL,aligned,0,2,Basal-like,73.913043,85.0,79.069767,20,107,loss,2
+brca4,CONCH,PSM-MIL,aligned,0,3,HER2-enriched,37.5,50.0,42.857143,12,107,loss,2
+brca4,CONCH,PSM-MIL,aligned,1,0,Luminal A,67.924528,76.595745,72.0,47,103,loss,2
+brca4,CONCH,PSM-MIL,aligned,1,1,Luminal B,25.0,15.384615,19.047619,26,103,loss,2
+brca4,CONCH,PSM-MIL,aligned,1,2,Basal-like,70.0,73.684211,71.794872,19,103,loss,2
+brca4,CONCH,PSM-MIL,aligned,1,3,HER2-enriched,42.857143,54.545455,48.0,11,103,loss,2
+brca4,CONCH,PSM-MIL,aligned,2,0,Luminal A,85.365854,76.086957,80.45977,46,105,f1,9
+brca4,CONCH,PSM-MIL,aligned,2,1,Luminal B,57.142857,71.428571,63.492063,28,105,f1,9
+brca4,CONCH,PSM-MIL,aligned,2,2,Basal-like,84.210526,80.0,82.051282,20,105,f1,9
+brca4,CONCH,PSM-MIL,aligned,2,3,HER2-enriched,60.0,54.545455,57.142857,11,105,f1,9
+brca4,CONCH,PSM-MIL,aligned,3,0,Luminal A,79.545455,77.777778,78.651685,45,102,loss,1
+brca4,CONCH,PSM-MIL,aligned,3,1,Luminal B,55.172414,64.0,59.259259,25,102,loss,1
+brca4,CONCH,PSM-MIL,aligned,3,2,Basal-like,88.235294,71.428571,78.947368,21,102,loss,1
+brca4,CONCH,PSM-MIL,aligned,3,3,HER2-enriched,33.333333,36.363636,34.782609,11,102,loss,1
+brca4,CONCH,PSM-MIL,aligned,4,0,Luminal A,69.090909,82.608696,75.247525,46,100,f1,16
+brca4,CONCH,PSM-MIL,aligned,4,1,Luminal B,50.0,36.0,41.860465,25,100,f1,16
+brca4,CONCH,PSM-MIL,aligned,4,2,Basal-like,81.25,72.222222,76.470588,18,100,f1,16
+brca4,CONCH,PSM-MIL,aligned,4,3,HER2-enriched,45.454545,45.454545,45.454545,11,100,f1,16
+brca4,CONCH,MAP-MIL,aligned,0,0,Luminal A,71.666667,86.0,78.181818,50,107,f1_macro,14
+brca4,CONCH,MAP-MIL,aligned,0,1,Luminal B,47.619048,40.0,43.478261,25,107,f1_macro,14
+brca4,CONCH,MAP-MIL,aligned,0,2,Basal-like,78.947368,75.0,76.923077,20,107,f1_macro,14
+brca4,CONCH,MAP-MIL,aligned,0,3,HER2-enriched,42.857143,25.0,31.578947,12,107,f1_macro,14
+brca4,CONCH,MAP-MIL,aligned,1,0,Luminal A,67.924528,76.595745,72.0,47,103,f1_macro,8
+brca4,CONCH,MAP-MIL,aligned,1,1,Luminal B,35.0,26.923077,30.434783,26,103,f1_macro,8
+brca4,CONCH,MAP-MIL,aligned,1,2,Basal-like,59.259259,84.210526,69.565217,19,103,f1_macro,8
+brca4,CONCH,MAP-MIL,aligned,1,3,HER2-enriched,0.0,0.0,0.0,11,103,f1_macro,8
+brca4,CONCH,MAP-MIL,aligned,2,0,Luminal A,75.0,84.782609,79.591837,46,105,f1_macro,3
+brca4,CONCH,MAP-MIL,aligned,2,1,Luminal B,50.0,50.0,50.0,28,105,f1_macro,3
+brca4,CONCH,MAP-MIL,aligned,2,2,Basal-like,81.25,65.0,72.222222,20,105,f1_macro,3
+brca4,CONCH,MAP-MIL,aligned,2,3,HER2-enriched,66.666667,54.545455,60.0,11,105,f1_macro,3
+brca4,CONCH,MAP-MIL,aligned,3,0,Luminal A,74.468085,77.777778,76.086957,45,102,f1_macro,7
+brca4,CONCH,MAP-MIL,aligned,3,1,Luminal B,45.714286,64.0,53.333333,25,102,f1_macro,7
+brca4,CONCH,MAP-MIL,aligned,3,2,Basal-like,93.333333,66.666667,77.777778,21,102,f1_macro,7
+brca4,CONCH,MAP-MIL,aligned,3,3,HER2-enriched,40.0,18.181818,25.0,11,102,f1_macro,7
+brca4,CONCH,MAP-MIL,aligned,4,0,Luminal A,66.666667,69.565217,68.085106,46,100,f1_macro,14
+brca4,CONCH,MAP-MIL,aligned,4,1,Luminal B,42.307692,44.0,43.137255,25,100,f1_macro,14
+brca4,CONCH,MAP-MIL,aligned,4,2,Basal-like,81.25,72.222222,76.470588,18,100,f1_macro,14
+brca4,CONCH,MAP-MIL,aligned,4,3,HER2-enriched,60.0,54.545455,57.142857,11,100,f1_macro,14
+brca4,PLIP,PSM-MIL,aligned,0,0,Luminal A,69.230769,54.0,60.674157,50,107,auc,6
+brca4,PLIP,PSM-MIL,aligned,0,1,Luminal B,38.461538,40.0,39.215686,25,107,auc,6
+brca4,PLIP,PSM-MIL,aligned,0,2,Basal-like,41.666667,50.0,45.454545,20,107,auc,6
+brca4,PLIP,PSM-MIL,aligned,0,3,HER2-enriched,22.222222,33.333333,26.666667,12,107,auc,6
+brca4,PLIP,PSM-MIL,aligned,1,0,Luminal A,71.428571,74.468085,72.916667,47,103,auc,7
+brca4,PLIP,PSM-MIL,aligned,1,1,Luminal B,45.454545,19.230769,27.027027,26,103,auc,7
+brca4,PLIP,PSM-MIL,aligned,1,2,Basal-like,45.833333,57.894737,51.162791,19,103,auc,7
+brca4,PLIP,PSM-MIL,aligned,1,3,HER2-enriched,26.315789,45.454545,33.333333,11,103,auc,7
+brca4,PLIP,PSM-MIL,aligned,2,0,Luminal A,79.411765,58.695652,67.5,46,105,auc,8
+brca4,PLIP,PSM-MIL,aligned,2,1,Luminal B,48.0,42.857143,45.283019,28,105,auc,8
+brca4,PLIP,PSM-MIL,aligned,2,2,Basal-like,52.941176,45.0,48.648649,20,105,auc,8
+brca4,PLIP,PSM-MIL,aligned,2,3,HER2-enriched,27.586207,72.727273,40.0,11,105,auc,8
+brca4,PLIP,PSM-MIL,aligned,3,0,Luminal A,78.571429,73.333333,75.862069,45,102,acc,6
+brca4,PLIP,PSM-MIL,aligned,3,1,Luminal B,44.827586,52.0,48.148148,25,102,acc,6
+brca4,PLIP,PSM-MIL,aligned,3,2,Basal-like,61.904762,61.904762,61.904762,21,102,acc,6
+brca4,PLIP,PSM-MIL,aligned,3,3,HER2-enriched,50.0,45.454545,47.619048,11,102,acc,6
+brca4,PLIP,PSM-MIL,aligned,4,0,Luminal A,69.642857,84.782609,76.470588,46,100,acc,7
+brca4,PLIP,PSM-MIL,aligned,4,1,Luminal B,60.0,24.0,34.285714,25,100,acc,7
+brca4,PLIP,PSM-MIL,aligned,4,2,Basal-like,55.0,61.111111,57.894737,18,100,acc,7
+brca4,PLIP,PSM-MIL,aligned,4,3,HER2-enriched,57.142857,72.727273,64.0,11,100,acc,7
+brca4,PLIP,MAP-MIL,aligned,0,0,Luminal A,70.37037,76.0,73.076923,50,107,f1_macro,14
+brca4,PLIP,MAP-MIL,aligned,0,1,Luminal B,44.0,44.0,44.0,25,107,f1_macro,14
+brca4,PLIP,MAP-MIL,aligned,0,2,Basal-like,52.0,65.0,57.777778,20,107,f1_macro,14
+brca4,PLIP,MAP-MIL,aligned,0,3,HER2-enriched,0.0,0.0,0.0,12,107,f1_macro,14
+brca4,PLIP,MAP-MIL,aligned,1,0,Luminal A,72.727273,51.06383,60.0,47,103,f1_macro,7
+brca4,PLIP,MAP-MIL,aligned,1,1,Luminal B,23.076923,23.076923,23.076923,26,103,f1_macro,7
+brca4,PLIP,MAP-MIL,aligned,1,2,Basal-like,38.709677,63.157895,48.0,19,103,f1_macro,7
+brca4,PLIP,MAP-MIL,aligned,1,3,HER2-enriched,23.076923,27.272727,25.0,11,103,f1_macro,7
+brca4,PLIP,MAP-MIL,aligned,2,0,Luminal A,63.934426,84.782609,72.897196,46,105,f1_macro,10
+brca4,PLIP,MAP-MIL,aligned,2,1,Luminal B,45.454545,35.714286,40.0,28,105,f1_macro,10
+brca4,PLIP,MAP-MIL,aligned,2,2,Basal-like,66.666667,50.0,57.142857,20,105,f1_macro,10
+brca4,PLIP,MAP-MIL,aligned,2,3,HER2-enriched,57.142857,36.363636,44.444444,11,105,f1_macro,10
+brca4,PLIP,MAP-MIL,aligned,3,0,Luminal A,71.428571,77.777778,74.468085,45,102,f1_macro,12
+brca4,PLIP,MAP-MIL,aligned,3,1,Luminal B,56.666667,68.0,61.818182,25,102,f1_macro,12
+brca4,PLIP,MAP-MIL,aligned,3,2,Basal-like,68.75,52.380952,59.459459,21,102,f1_macro,12
+brca4,PLIP,MAP-MIL,aligned,3,3,HER2-enriched,28.571429,18.181818,22.222222,11,102,f1_macro,12
+brca4,PLIP,MAP-MIL,aligned,4,0,Luminal A,58.823529,86.956522,70.175439,46,100,f1_macro,1
+brca4,PLIP,MAP-MIL,aligned,4,1,Luminal B,36.842105,28.0,31.818182,25,100,f1_macro,1
+brca4,PLIP,MAP-MIL,aligned,4,2,Basal-like,53.846154,38.888889,45.16129,18,100,f1_macro,1
+brca4,PLIP,MAP-MIL,aligned,4,3,HER2-enriched,0.0,0.0,0.0,11,100,f1_macro,1
+tcgalung,CONCH,PSM-MIL,aligned,0,0,LUAD,96.078431,96.078431,96.078431,102,204,auc,2
+tcgalung,CONCH,PSM-MIL,aligned,0,1,LUSC,96.078431,96.078431,96.078431,102,204,auc,2
+tcgalung,CONCH,PSM-MIL,aligned,1,0,LUAD,97.058824,96.116505,96.585366,103,192,auc,9
+tcgalung,CONCH,PSM-MIL,aligned,1,1,LUSC,95.555556,96.629213,96.089385,89,192,auc,9
+tcgalung,CONCH,PSM-MIL,aligned,2,0,LUAD,93.693694,99.047619,96.296296,105,208,acc,9
+tcgalung,CONCH,PSM-MIL,aligned,2,1,LUSC,98.969072,93.203883,96.0,103,208,acc,9
+tcgalung,CONCH,PSM-MIL,aligned,3,0,LUAD,93.457944,96.153846,94.78673,104,206,auc,2
+tcgalung,CONCH,PSM-MIL,aligned,3,1,LUSC,95.959596,93.137255,94.527363,102,206,auc,2
+tcgalung,CONCH,PSM-MIL,aligned,4,0,LUAD,92.920354,99.056604,95.890411,106,206,auc,2
+tcgalung,CONCH,PSM-MIL,aligned,4,1,LUSC,98.924731,92.0,95.336788,100,206,auc,2
+tcgalung,CONCH,MAP-MIL,aligned,0,0,LUAD,87.931034,100.0,93.577982,102,204,f1_macro,2
+tcgalung,CONCH,MAP-MIL,aligned,0,1,LUSC,100.0,86.27451,92.631579,102,204,f1_macro,2
+tcgalung,CONCH,MAP-MIL,aligned,1,0,LUAD,97.916667,91.262136,94.472362,103,192,f1_macro,1
+tcgalung,CONCH,MAP-MIL,aligned,1,1,LUSC,90.625,97.752809,94.054054,89,192,f1_macro,1
+tcgalung,CONCH,MAP-MIL,aligned,2,0,LUAD,96.226415,97.142857,96.682464,105,208,f1_macro,5
+tcgalung,CONCH,MAP-MIL,aligned,2,1,LUSC,97.058824,96.116505,96.585366,103,208,f1_macro,5
+tcgalung,CONCH,MAP-MIL,aligned,3,0,LUAD,94.230769,94.230769,94.230769,104,206,f1_macro,8
+tcgalung,CONCH,MAP-MIL,aligned,3,1,LUSC,94.117647,94.117647,94.117647,102,206,f1_macro,8
+tcgalung,CONCH,MAP-MIL,aligned,4,0,LUAD,93.518519,95.283019,94.392523,106,206,f1_macro,11
+tcgalung,CONCH,MAP-MIL,aligned,4,1,LUSC,94.897959,93.0,93.939394,100,206,f1_macro,11
+tcgalung,PLIP,PSM-MIL,aligned,0,0,LUAD,93.203883,94.117647,93.658537,102,204,auc,17
+tcgalung,PLIP,PSM-MIL,aligned,0,1,LUSC,94.059406,93.137255,93.596059,102,204,auc,17
+tcgalung,PLIP,PSM-MIL,aligned,1,0,LUAD,95.049505,93.203883,94.117647,103,192,auc,12
+tcgalung,PLIP,PSM-MIL,aligned,1,1,LUSC,92.307692,94.382022,93.333333,89,192,auc,12
+tcgalung,PLIP,PSM-MIL,aligned,2,0,LUAD,88.495575,95.238095,91.743119,105,208,auc,15
+tcgalung,PLIP,PSM-MIL,aligned,2,1,LUSC,94.736842,87.378641,90.909091,103,208,auc,15
+tcgalung,PLIP,PSM-MIL,aligned,3,0,LUAD,93.939394,89.423077,91.625616,104,206,loss,5
+tcgalung,PLIP,PSM-MIL,aligned,3,1,LUSC,89.719626,94.117647,91.866029,102,206,loss,5
+tcgalung,PLIP,PSM-MIL,aligned,4,0,LUAD,89.090909,92.45283,90.740741,106,206,acc,9
+tcgalung,PLIP,PSM-MIL,aligned,4,1,LUSC,91.666667,88.0,89.795918,100,206,acc,9
+tcgalung,PLIP,MAP-MIL,unaligned,0,0,LUAD,90.47619,93.137255,91.78744,102,204,auc,9
+tcgalung,PLIP,MAP-MIL,unaligned,0,1,LUSC,92.929293,90.196078,91.542289,102,204,auc,9
+tcgalung,PLIP,MAP-MIL,unaligned,1,0,LUAD,93.939394,90.291262,92.079208,103,192,loss,8
+tcgalung,PLIP,MAP-MIL,unaligned,1,1,LUSC,89.247312,93.258427,91.208791,89,192,loss,8
+tcgalung,PLIP,MAP-MIL,unaligned,2,0,LUAD,87.826087,96.190476,91.818182,105,208,f1,12
+tcgalung,PLIP,MAP-MIL,unaligned,2,1,LUSC,95.698925,86.407767,90.816327,103,208,f1,12
+tcgalung,PLIP,MAP-MIL,unaligned,3,0,LUAD,91.262136,90.384615,90.821256,104,206,auc,16
+tcgalung,PLIP,MAP-MIL,unaligned,3,1,LUSC,90.291262,91.176471,90.731707,102,206,auc,16
+tcgalung,PLIP,MAP-MIL,unaligned,4,0,LUAD,86.538462,84.90566,85.714286,106,206,auc,7
+tcgalung,PLIP,MAP-MIL,unaligned,4,1,LUSC,84.313725,86.0,85.148515,100,206,auc,7
+bracs7,CONCH,CoD-MIL (archived run),unaligned,0,0,Type_N,41.666667,83.333333,55.555556,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,0,1,Type_PB,73.333333,33.333333,45.833333,33,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,0,2,Type_UDH,31.25,41.666667,35.714286,12,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,0,3,Type_FEA,0.0,0.0,0.0,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,0,4,Type_ADH,15.384615,15.384615,15.384615,13,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,0,5,Type_DCIS,33.333333,63.636364,43.75,11,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,0,6,Type_IC,75.862069,84.615385,80.0,26,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,1,0,Type_N,42.857143,42.857143,42.857143,7,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,1,1,Type_PB,48.0,52.173913,50.0,23,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,1,2,Type_UDH,57.142857,66.666667,61.538462,12,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,1,3,Type_FEA,33.333333,20.0,25.0,15,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,1,4,Type_ADH,30.0,37.5,33.333333,8,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,1,5,Type_DCIS,70.0,82.352941,75.675676,17,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,1,6,Type_IC,100.0,88.0,93.617021,25,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,2,0,Type_N,66.666667,22.222222,33.333333,9,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,2,1,Type_PB,57.692308,53.571429,55.555556,28,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,2,2,Type_UDH,35.0,50.0,41.176471,14,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,2,3,Type_FEA,0.0,0.0,0.0,4,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,2,4,Type_ADH,50.0,8.333333,14.285714,12,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,2,5,Type_DCIS,46.153846,54.545455,50.0,11,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,2,6,Type_IC,85.294118,100.0,92.063492,29,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,3,0,Type_N,42.857143,37.5,40.0,8,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,3,1,Type_PB,65.789474,69.444444,67.567568,36,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,3,2,Type_UDH,50.0,7.692308,13.333333,13,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,3,3,Type_FEA,25.0,33.333333,28.571429,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,3,4,Type_ADH,22.222222,44.444444,29.62963,9,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,3,5,Type_DCIS,37.5,42.857143,40.0,7,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,3,6,Type_IC,96.153846,89.285714,92.592593,28,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,4,0,Type_N,100.0,55.555556,71.428571,9,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,4,1,Type_PB,56.410256,88.0,68.75,25,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,4,2,Type_UDH,34.782609,42.105263,38.095238,19,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,4,3,Type_FEA,0.0,0.0,0.0,10,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,4,4,Type_ADH,0.0,0.0,0.0,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,4,5,Type_DCIS,80.0,26.666667,40.0,15,107,not preserved in surviving summary artifacts,not preserved
+bracs7,CONCH,CoD-MIL (archived run),unaligned,4,6,Type_IC,72.413793,91.304348,80.769231,23,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,0,0,Type_N,50.0,83.333333,62.5,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,0,1,Type_PB,68.75,66.666667,67.692308,33,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,0,2,Type_UDH,22.222222,16.666667,19.047619,12,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,0,3,Type_FEA,0.0,0.0,0.0,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,0,4,Type_ADH,33.333333,7.692308,12.5,13,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,0,5,Type_DCIS,30.0,54.545455,38.709677,11,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,0,6,Type_IC,66.666667,84.615385,74.576271,26,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,1,0,Type_N,16.666667,14.285714,15.384615,7,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,1,1,Type_PB,50.0,60.869565,54.901961,23,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,1,2,Type_UDH,30.0,25.0,27.272727,12,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,1,3,Type_FEA,33.333333,40.0,36.363636,15,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,1,4,Type_ADH,15.384615,25.0,19.047619,8,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,1,5,Type_DCIS,50.0,41.176471,45.16129,17,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,1,6,Type_IC,94.444444,68.0,79.069767,25,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,2,0,Type_N,100.0,44.444444,61.538462,9,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,2,1,Type_PB,53.125,60.714286,56.666667,28,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,2,2,Type_UDH,21.428571,21.428571,21.428571,14,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,2,3,Type_FEA,12.5,25.0,16.666667,4,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,2,4,Type_ADH,66.666667,16.666667,26.666667,12,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,2,5,Type_DCIS,58.333333,63.636364,60.869565,11,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,2,6,Type_IC,79.411765,93.103448,85.714286,29,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,3,0,Type_N,50.0,37.5,42.857143,8,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,3,1,Type_PB,57.894737,61.111111,59.459459,36,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,3,2,Type_UDH,0.0,0.0,0.0,13,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,3,3,Type_FEA,27.777778,83.333333,41.666667,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,3,4,Type_ADH,15.384615,22.222222,18.181818,9,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,3,5,Type_DCIS,0.0,0.0,0.0,7,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,3,6,Type_IC,90.47619,67.857143,77.55102,28,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,4,0,Type_N,66.666667,44.444444,53.333333,9,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,4,1,Type_PB,48.780488,80.0,60.606061,25,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,4,2,Type_UDH,37.5,31.578947,34.285714,19,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,4,3,Type_FEA,0.0,0.0,0.0,10,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,4,4,Type_ADH,18.181818,33.333333,23.529412,6,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,4,5,Type_DCIS,57.142857,26.666667,36.363636,15,107,not preserved in surviving summary artifacts,not preserved
+bracs7,PLIP,CoD-MIL (archived run),unaligned,4,6,Type_IC,83.333333,86.956522,85.106383,23,107,not preserved in surviving summary artifacts,not preserved

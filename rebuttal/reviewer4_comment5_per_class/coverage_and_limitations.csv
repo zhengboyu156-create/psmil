@@ -1,0 +1,19 @@
+﻿dataset,encoder,method,status,reason,source_alias
+bracs7,CONCH,PSM-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,bracs7-conch/对比实验/三倍率文本
+bracs7,CONCH,MAP-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,bracs7-conch/对比实验/MAPMIL_20x
+bracs7,PLIP,PSM-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,bracs7-plip/对比实验/三倍率文本
+bracs7,PLIP,MAP-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,bracs7-plip/对比实验/MAPMIL_20x
+bracs3,CONCH,PSM-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,bracs3-conch/消融实验/5x10x20x_text
+bracs3,CONCH,MAP-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,bracs3-conch/对比实验/MAPMIL_20x
+bracs3,PLIP,PSM-MIL,available_unaligned,saved run differs from Table 1; maximum mean or SD gap=2.344 percentage points,bracs3-plip/对比实验/三倍率文本
+bracs3,PLIP,MAP-MIL,available_unaligned,saved run differs from Table 1; maximum mean or SD gap=1.603 percentage points,bracs3-plip/对比实验/MAPMIL_20x
+brca4,CONCH,PSM-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,brca4-conch/ablation_single_text/5x10x20x_text
+brca4,CONCH,MAP-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,brca4-conch/对比实验/BRCA4_CONCH_MAPMIL_20x_s2021
+brca4,PLIP,PSM-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,brca4-plip/对比实验/BRCA4_PLIP_ThreeBranchABMIL_TEXT_stage6_AUX165_AUXW453520_s2021
+brca4,PLIP,MAP-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,brca4-plip/对比实验/BRCA4_PLIP_MAPMIL_20x_s2021
+tcgalung,CONCH,PSM-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,tcgalung-conch/对比实验/Lung_ThreeBranchABMIL_TEXT_ADAPTIVE_BETA120_1016_PROMPTV6_AUX150_A5_080_s2021
+tcgalung,CONCH,MAP-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,tcgalung-conch/对比实验/Lung_MAPMIL_20x_1016_s2021
+tcgalung,PLIP,PSM-MIL,table1_aligned,five-fold means and population SDs reproduce Table 1 rounded values,tcgalung-plip/对比实验/Lung_ThreeBranchABMIL_TEXT_PLIP_AUX150_A5_080_A10_200_A20_150_s2021
+tcgalung,PLIP,MAP-MIL,available_unaligned,saved run differs from Table 1; maximum mean or SD gap=2.585 percentage points,tcgalung-plip/对比实验/Lung_MAPMIL_20x_1016_s2021
+bracs7,CONCH,CoD-MIL,available_unaligned,"per-fold prediction pickles exist, but archived aggregate F1/BACC do not reproduce Table 1 and selected-checkpoint rule is absent",bracs7-conch/对比实验/CoD-MIL_10x20x
+bracs7,PLIP,CoD-MIL,available_unaligned,"per-fold prediction pickles exist, but archived aggregate F1/BACC do not reproduce Table 1 and selected-checkpoint rule is absent",bracs7-plip/对比实验/CoD-MIL_10x20x

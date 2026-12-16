@@ -1,0 +1,5 @@
+﻿dataset,fold_count,test_partition_sizes,unique_test_records_across_folds,unique_ground_truth_records_checked,cross_source_label_conflicts,pairwise_intersection_max,pairwise_overlapping_pairs,five_test_partitions_pairwise_disjoint,all_methods_encoders_share_fold_partitions
+bracs7,5,107;107;107;107;107,535,535,0,0,0,YES,YES
+bracs3,5,54;54;54;54;54,218,218,0,11,10,NO,YES
+brca4,5,107;103;105;102;100,517,517,0,0,0,YES,YES
+tcgalung,5,204;192;208;206;206,1016,1016,0,0,0,YES,YES

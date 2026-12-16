@@ -1,0 +1,66 @@
+{
+  "bracs7": {
+    "ordered_class_names": [
+      "Type_N",
+      "Type_PB",
+      "Type_UDH",
+      "Type_FEA",
+      "Type_ADH",
+      "Type_DCIS",
+      "Type_IC"
+    ],
+    "class_name_to_index": {
+      "Type_N": 0,
+      "Type_PB": 1,
+      "Type_UDH": 2,
+      "Type_FEA": 3,
+      "Type_ADH": 4,
+      "Type_DCIS": 5,
+      "Type_IC": 6
+    },
+    "source_alias": "bracs7-conch/对比实验/MAPMIL_20x/run_manifest.json",
+    "sha256": "40989b3016dadfc17326ec164383c6413ef5c64bc2a93403e0719712e9607f7c"
+  },
+  "bracs3": {
+    "ordered_class_names": [
+      "Benign",
+      "Atypical",
+      "Malignant"
+    ],
+    "class_name_to_index": {
+      "Benign": 0,
+      "Atypical": 1,
+      "Malignant": 2
+    },
+    "source_alias": "bracs3-conch/对比实验/MAPMIL_20x/run_manifest.json",
+    "sha256": "46b8dee2da45dabc7657a46382a446d6a6598c11d094874e3cd7066681b3e49e"
+  },
+  "brca4": {
+    "ordered_class_names": [
+      "Luminal A",
+      "Luminal B",
+      "Basal-like",
+      "HER2-enriched"
+    ],
+    "class_name_to_index": {
+      "Luminal A": 0,
+      "Luminal B": 1,
+      "Basal-like": 2,
+      "HER2-enriched": 3
+    },
+    "source_alias": "brca4-conch/对比实验/BRCA4_CONCH_MAPMIL_20x_s2021/run_manifest.json",
+    "sha256": "9d0f46a49c4ba6587c1a0c036e44676df065694cc16d0bef3c4125120e0392be"
+  },
+  "tcgalung": {
+    "ordered_class_names": [
+      "LUAD",
+      "LUSC"
+    ],
+    "class_name_to_index": {
+      "LUAD": 0,
+      "LUSC": 1
+    },
+    "source_alias": "tcgalung-conch/对比实验/Lung_MAPMIL_20x_1016_s2021/run_manifest.json",
+    "sha256": "65f507b70bf63c8fa0185b2fba5a26ac0caf38cc7a29c0c2317d212821679239"
+  }
+}

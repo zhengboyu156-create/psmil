@@ -1,0 +1,361 @@
+﻿encoder,method,table1_alignment,fold,true_class,predicted_class,misclassified_count,fraction_of_true_class_pct
+CONCH,PSM-MIL,aligned,0,Type_UDH,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,0,Type_UDH,Type_PB,6,50.0
+CONCH,PSM-MIL,aligned,0,Type_UDH,Type_FEA,0,0.0
+CONCH,PSM-MIL,aligned,0,Type_UDH,Type_ADH,0,0.0
+CONCH,PSM-MIL,aligned,0,Type_UDH,Type_DCIS,1,8.333333
+CONCH,PSM-MIL,aligned,0,Type_UDH,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,0,Type_FEA,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,0,Type_FEA,Type_PB,1,16.666667
+CONCH,PSM-MIL,aligned,0,Type_FEA,Type_UDH,2,33.333333
+CONCH,PSM-MIL,aligned,0,Type_FEA,Type_ADH,1,16.666667
+CONCH,PSM-MIL,aligned,0,Type_FEA,Type_DCIS,0,0.0
+CONCH,PSM-MIL,aligned,0,Type_FEA,Type_IC,1,16.666667
+CONCH,PSM-MIL,aligned,1,Type_UDH,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,1,Type_UDH,Type_PB,7,58.333333
+CONCH,PSM-MIL,aligned,1,Type_UDH,Type_FEA,2,16.666667
+CONCH,PSM-MIL,aligned,1,Type_UDH,Type_ADH,1,8.333333
+CONCH,PSM-MIL,aligned,1,Type_UDH,Type_DCIS,2,16.666667
+CONCH,PSM-MIL,aligned,1,Type_UDH,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,1,Type_FEA,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,1,Type_FEA,Type_PB,5,33.333333
+CONCH,PSM-MIL,aligned,1,Type_FEA,Type_UDH,0,0.0
+CONCH,PSM-MIL,aligned,1,Type_FEA,Type_ADH,0,0.0
+CONCH,PSM-MIL,aligned,1,Type_FEA,Type_DCIS,4,26.666667
+CONCH,PSM-MIL,aligned,1,Type_FEA,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,2,Type_UDH,Type_N,2,14.285714
+CONCH,PSM-MIL,aligned,2,Type_UDH,Type_PB,6,42.857143
+CONCH,PSM-MIL,aligned,2,Type_UDH,Type_FEA,0,0.0
+CONCH,PSM-MIL,aligned,2,Type_UDH,Type_ADH,0,0.0
+CONCH,PSM-MIL,aligned,2,Type_UDH,Type_DCIS,1,7.142857
+CONCH,PSM-MIL,aligned,2,Type_UDH,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,2,Type_FEA,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,2,Type_FEA,Type_PB,0,0.0
+CONCH,PSM-MIL,aligned,2,Type_FEA,Type_UDH,1,25.0
+CONCH,PSM-MIL,aligned,2,Type_FEA,Type_ADH,2,50.0
+CONCH,PSM-MIL,aligned,2,Type_FEA,Type_DCIS,0,0.0
+CONCH,PSM-MIL,aligned,2,Type_FEA,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,3,Type_UDH,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,3,Type_UDH,Type_PB,7,53.846154
+CONCH,PSM-MIL,aligned,3,Type_UDH,Type_FEA,1,7.692308
+CONCH,PSM-MIL,aligned,3,Type_UDH,Type_ADH,0,0.0
+CONCH,PSM-MIL,aligned,3,Type_UDH,Type_DCIS,2,15.384615
+CONCH,PSM-MIL,aligned,3,Type_UDH,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,3,Type_FEA,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,3,Type_FEA,Type_PB,2,33.333333
+CONCH,PSM-MIL,aligned,3,Type_FEA,Type_UDH,0,0.0
+CONCH,PSM-MIL,aligned,3,Type_FEA,Type_ADH,0,0.0
+CONCH,PSM-MIL,aligned,3,Type_FEA,Type_DCIS,1,16.666667
+CONCH,PSM-MIL,aligned,3,Type_FEA,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,4,Type_UDH,Type_N,1,5.263158
+CONCH,PSM-MIL,aligned,4,Type_UDH,Type_PB,3,15.789474
+CONCH,PSM-MIL,aligned,4,Type_UDH,Type_FEA,0,0.0
+CONCH,PSM-MIL,aligned,4,Type_UDH,Type_ADH,4,21.052632
+CONCH,PSM-MIL,aligned,4,Type_UDH,Type_DCIS,1,5.263158
+CONCH,PSM-MIL,aligned,4,Type_UDH,Type_IC,0,0.0
+CONCH,PSM-MIL,aligned,4,Type_FEA,Type_N,0,0.0
+CONCH,PSM-MIL,aligned,4,Type_FEA,Type_PB,5,50.0
+CONCH,PSM-MIL,aligned,4,Type_FEA,Type_UDH,2,20.0
+CONCH,PSM-MIL,aligned,4,Type_FEA,Type_ADH,1,10.0
+CONCH,PSM-MIL,aligned,4,Type_FEA,Type_DCIS,1,10.0
+CONCH,PSM-MIL,aligned,4,Type_FEA,Type_IC,0,0.0
+CONCH,MAP-MIL,aligned,0,Type_UDH,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,0,Type_UDH,Type_PB,5,41.666667
+CONCH,MAP-MIL,aligned,0,Type_UDH,Type_FEA,0,0.0
+CONCH,MAP-MIL,aligned,0,Type_UDH,Type_ADH,1,8.333333
+CONCH,MAP-MIL,aligned,0,Type_UDH,Type_DCIS,1,8.333333
+CONCH,MAP-MIL,aligned,0,Type_UDH,Type_IC,0,0.0
+CONCH,MAP-MIL,aligned,0,Type_FEA,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,0,Type_FEA,Type_PB,1,16.666667
+CONCH,MAP-MIL,aligned,0,Type_FEA,Type_UDH,1,16.666667
+CONCH,MAP-MIL,aligned,0,Type_FEA,Type_ADH,1,16.666667
+CONCH,MAP-MIL,aligned,0,Type_FEA,Type_DCIS,1,16.666667
+CONCH,MAP-MIL,aligned,0,Type_FEA,Type_IC,1,16.666667
+CONCH,MAP-MIL,aligned,1,Type_UDH,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,1,Type_UDH,Type_PB,4,33.333333
+CONCH,MAP-MIL,aligned,1,Type_UDH,Type_FEA,0,0.0
+CONCH,MAP-MIL,aligned,1,Type_UDH,Type_ADH,0,0.0
+CONCH,MAP-MIL,aligned,1,Type_UDH,Type_DCIS,0,0.0
+CONCH,MAP-MIL,aligned,1,Type_UDH,Type_IC,0,0.0
+CONCH,MAP-MIL,aligned,1,Type_FEA,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,1,Type_FEA,Type_PB,9,60.0
+CONCH,MAP-MIL,aligned,1,Type_FEA,Type_UDH,4,26.666667
+CONCH,MAP-MIL,aligned,1,Type_FEA,Type_ADH,2,13.333333
+CONCH,MAP-MIL,aligned,1,Type_FEA,Type_DCIS,0,0.0
+CONCH,MAP-MIL,aligned,1,Type_FEA,Type_IC,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_UDH,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_UDH,Type_PB,14,100.0
+CONCH,MAP-MIL,aligned,2,Type_UDH,Type_FEA,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_UDH,Type_ADH,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_UDH,Type_DCIS,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_UDH,Type_IC,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_FEA,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_FEA,Type_PB,1,25.0
+CONCH,MAP-MIL,aligned,2,Type_FEA,Type_UDH,1,25.0
+CONCH,MAP-MIL,aligned,2,Type_FEA,Type_ADH,0,0.0
+CONCH,MAP-MIL,aligned,2,Type_FEA,Type_DCIS,1,25.0
+CONCH,MAP-MIL,aligned,2,Type_FEA,Type_IC,1,25.0
+CONCH,MAP-MIL,aligned,3,Type_UDH,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,3,Type_UDH,Type_PB,6,46.153846
+CONCH,MAP-MIL,aligned,3,Type_UDH,Type_FEA,0,0.0
+CONCH,MAP-MIL,aligned,3,Type_UDH,Type_ADH,2,15.384615
+CONCH,MAP-MIL,aligned,3,Type_UDH,Type_DCIS,1,7.692308
+CONCH,MAP-MIL,aligned,3,Type_UDH,Type_IC,0,0.0
+CONCH,MAP-MIL,aligned,3,Type_FEA,Type_N,0,0.0
+CONCH,MAP-MIL,aligned,3,Type_FEA,Type_PB,3,50.0
+CONCH,MAP-MIL,aligned,3,Type_FEA,Type_UDH,0,0.0
+CONCH,MAP-MIL,aligned,3,Type_FEA,Type_ADH,0,0.0
+CONCH,MAP-MIL,aligned,3,Type_FEA,Type_DCIS,0,0.0
+CONCH,MAP-MIL,aligned,3,Type_FEA,Type_IC,0,0.0
+CONCH,MAP-MIL,aligned,4,Type_UDH,Type_N,1,5.263158
+CONCH,MAP-MIL,aligned,4,Type_UDH,Type_PB,10,52.631579
+CONCH,MAP-MIL,aligned,4,Type_UDH,Type_FEA,0,0.0
+CONCH,MAP-MIL,aligned,4,Type_UDH,Type_ADH,3,15.789474
+CONCH,MAP-MIL,aligned,4,Type_UDH,Type_DCIS,1,5.263158
+CONCH,MAP-MIL,aligned,4,Type_UDH,Type_IC,2,10.526316
+CONCH,MAP-MIL,aligned,4,Type_FEA,Type_N,1,10.0
+CONCH,MAP-MIL,aligned,4,Type_FEA,Type_PB,6,60.0
+CONCH,MAP-MIL,aligned,4,Type_FEA,Type_UDH,0,0.0
+CONCH,MAP-MIL,aligned,4,Type_FEA,Type_ADH,2,20.0
+CONCH,MAP-MIL,aligned,4,Type_FEA,Type_DCIS,1,10.0
+CONCH,MAP-MIL,aligned,4,Type_FEA,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,0,Type_UDH,Type_N,1,8.333333
+PLIP,PSM-MIL,aligned,0,Type_UDH,Type_PB,4,33.333333
+PLIP,PSM-MIL,aligned,0,Type_UDH,Type_FEA,1,8.333333
+PLIP,PSM-MIL,aligned,0,Type_UDH,Type_ADH,0,0.0
+PLIP,PSM-MIL,aligned,0,Type_UDH,Type_DCIS,1,8.333333
+PLIP,PSM-MIL,aligned,0,Type_UDH,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,0,Type_FEA,Type_N,1,16.666667
+PLIP,PSM-MIL,aligned,0,Type_FEA,Type_PB,1,16.666667
+PLIP,PSM-MIL,aligned,0,Type_FEA,Type_UDH,2,33.333333
+PLIP,PSM-MIL,aligned,0,Type_FEA,Type_ADH,0,0.0
+PLIP,PSM-MIL,aligned,0,Type_FEA,Type_DCIS,1,16.666667
+PLIP,PSM-MIL,aligned,0,Type_FEA,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,1,Type_UDH,Type_N,0,0.0
+PLIP,PSM-MIL,aligned,1,Type_UDH,Type_PB,3,25.0
+PLIP,PSM-MIL,aligned,1,Type_UDH,Type_FEA,0,0.0
+PLIP,PSM-MIL,aligned,1,Type_UDH,Type_ADH,1,8.333333
+PLIP,PSM-MIL,aligned,1,Type_UDH,Type_DCIS,0,0.0
+PLIP,PSM-MIL,aligned,1,Type_UDH,Type_IC,1,8.333333
+PLIP,PSM-MIL,aligned,1,Type_FEA,Type_N,0,0.0
+PLIP,PSM-MIL,aligned,1,Type_FEA,Type_PB,2,13.333333
+PLIP,PSM-MIL,aligned,1,Type_FEA,Type_UDH,6,40.0
+PLIP,PSM-MIL,aligned,1,Type_FEA,Type_ADH,5,33.333333
+PLIP,PSM-MIL,aligned,1,Type_FEA,Type_DCIS,2,13.333333
+PLIP,PSM-MIL,aligned,1,Type_FEA,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_UDH,Type_N,1,7.142857
+PLIP,PSM-MIL,aligned,2,Type_UDH,Type_PB,10,71.428571
+PLIP,PSM-MIL,aligned,2,Type_UDH,Type_FEA,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_UDH,Type_ADH,2,14.285714
+PLIP,PSM-MIL,aligned,2,Type_UDH,Type_DCIS,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_UDH,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_FEA,Type_N,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_FEA,Type_PB,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_FEA,Type_UDH,2,50.0
+PLIP,PSM-MIL,aligned,2,Type_FEA,Type_ADH,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_FEA,Type_DCIS,0,0.0
+PLIP,PSM-MIL,aligned,2,Type_FEA,Type_IC,2,50.0
+PLIP,PSM-MIL,aligned,3,Type_UDH,Type_N,0,0.0
+PLIP,PSM-MIL,aligned,3,Type_UDH,Type_PB,2,15.384615
+PLIP,PSM-MIL,aligned,3,Type_UDH,Type_FEA,0,0.0
+PLIP,PSM-MIL,aligned,3,Type_UDH,Type_ADH,0,0.0
+PLIP,PSM-MIL,aligned,3,Type_UDH,Type_DCIS,1,7.692308
+PLIP,PSM-MIL,aligned,3,Type_UDH,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,3,Type_FEA,Type_N,0,0.0
+PLIP,PSM-MIL,aligned,3,Type_FEA,Type_PB,1,16.666667
+PLIP,PSM-MIL,aligned,3,Type_FEA,Type_UDH,3,50.0
+PLIP,PSM-MIL,aligned,3,Type_FEA,Type_ADH,1,16.666667
+PLIP,PSM-MIL,aligned,3,Type_FEA,Type_DCIS,1,16.666667
+PLIP,PSM-MIL,aligned,3,Type_FEA,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,4,Type_UDH,Type_N,1,5.263158
+PLIP,PSM-MIL,aligned,4,Type_UDH,Type_PB,12,63.157895
+PLIP,PSM-MIL,aligned,4,Type_UDH,Type_FEA,2,10.526316
+PLIP,PSM-MIL,aligned,4,Type_UDH,Type_ADH,3,15.789474
+PLIP,PSM-MIL,aligned,4,Type_UDH,Type_DCIS,0,0.0
+PLIP,PSM-MIL,aligned,4,Type_UDH,Type_IC,0,0.0
+PLIP,PSM-MIL,aligned,4,Type_FEA,Type_N,0,0.0
+PLIP,PSM-MIL,aligned,4,Type_FEA,Type_PB,5,50.0
+PLIP,PSM-MIL,aligned,4,Type_FEA,Type_UDH,2,20.0
+PLIP,PSM-MIL,aligned,4,Type_FEA,Type_ADH,1,10.0
+PLIP,PSM-MIL,aligned,4,Type_FEA,Type_DCIS,1,10.0
+PLIP,PSM-MIL,aligned,4,Type_FEA,Type_IC,0,0.0
+PLIP,MAP-MIL,aligned,0,Type_UDH,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,0,Type_UDH,Type_PB,8,66.666667
+PLIP,MAP-MIL,aligned,0,Type_UDH,Type_FEA,0,0.0
+PLIP,MAP-MIL,aligned,0,Type_UDH,Type_ADH,1,8.333333
+PLIP,MAP-MIL,aligned,0,Type_UDH,Type_DCIS,0,0.0
+PLIP,MAP-MIL,aligned,0,Type_UDH,Type_IC,2,16.666667
+PLIP,MAP-MIL,aligned,0,Type_FEA,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,0,Type_FEA,Type_PB,1,16.666667
+PLIP,MAP-MIL,aligned,0,Type_FEA,Type_UDH,0,0.0
+PLIP,MAP-MIL,aligned,0,Type_FEA,Type_ADH,4,66.666667
+PLIP,MAP-MIL,aligned,0,Type_FEA,Type_DCIS,0,0.0
+PLIP,MAP-MIL,aligned,0,Type_FEA,Type_IC,1,16.666667
+PLIP,MAP-MIL,aligned,1,Type_UDH,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,1,Type_UDH,Type_PB,1,8.333333
+PLIP,MAP-MIL,aligned,1,Type_UDH,Type_FEA,1,8.333333
+PLIP,MAP-MIL,aligned,1,Type_UDH,Type_ADH,1,8.333333
+PLIP,MAP-MIL,aligned,1,Type_UDH,Type_DCIS,1,8.333333
+PLIP,MAP-MIL,aligned,1,Type_UDH,Type_IC,3,25.0
+PLIP,MAP-MIL,aligned,1,Type_FEA,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,1,Type_FEA,Type_PB,4,26.666667
+PLIP,MAP-MIL,aligned,1,Type_FEA,Type_UDH,2,13.333333
+PLIP,MAP-MIL,aligned,1,Type_FEA,Type_ADH,3,20.0
+PLIP,MAP-MIL,aligned,1,Type_FEA,Type_DCIS,4,26.666667
+PLIP,MAP-MIL,aligned,1,Type_FEA,Type_IC,1,6.666667
+PLIP,MAP-MIL,aligned,2,Type_UDH,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,2,Type_UDH,Type_PB,12,85.714286
+PLIP,MAP-MIL,aligned,2,Type_UDH,Type_FEA,0,0.0
+PLIP,MAP-MIL,aligned,2,Type_UDH,Type_ADH,0,0.0
+PLIP,MAP-MIL,aligned,2,Type_UDH,Type_DCIS,1,7.142857
+PLIP,MAP-MIL,aligned,2,Type_UDH,Type_IC,0,0.0
+PLIP,MAP-MIL,aligned,2,Type_FEA,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,2,Type_FEA,Type_PB,0,0.0
+PLIP,MAP-MIL,aligned,2,Type_FEA,Type_UDH,2,50.0
+PLIP,MAP-MIL,aligned,2,Type_FEA,Type_ADH,0,0.0
+PLIP,MAP-MIL,aligned,2,Type_FEA,Type_DCIS,1,25.0
+PLIP,MAP-MIL,aligned,2,Type_FEA,Type_IC,1,25.0
+PLIP,MAP-MIL,aligned,3,Type_UDH,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,3,Type_UDH,Type_PB,8,61.538462
+PLIP,MAP-MIL,aligned,3,Type_UDH,Type_FEA,2,15.384615
+PLIP,MAP-MIL,aligned,3,Type_UDH,Type_ADH,0,0.0
+PLIP,MAP-MIL,aligned,3,Type_UDH,Type_DCIS,0,0.0
+PLIP,MAP-MIL,aligned,3,Type_UDH,Type_IC,0,0.0
+PLIP,MAP-MIL,aligned,3,Type_FEA,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,3,Type_FEA,Type_PB,3,50.0
+PLIP,MAP-MIL,aligned,3,Type_FEA,Type_UDH,0,0.0
+PLIP,MAP-MIL,aligned,3,Type_FEA,Type_ADH,1,16.666667
+PLIP,MAP-MIL,aligned,3,Type_FEA,Type_DCIS,1,16.666667
+PLIP,MAP-MIL,aligned,3,Type_FEA,Type_IC,0,0.0
+PLIP,MAP-MIL,aligned,4,Type_UDH,Type_N,1,5.263158
+PLIP,MAP-MIL,aligned,4,Type_UDH,Type_PB,15,78.947368
+PLIP,MAP-MIL,aligned,4,Type_UDH,Type_FEA,1,5.263158
+PLIP,MAP-MIL,aligned,4,Type_UDH,Type_ADH,1,5.263158
+PLIP,MAP-MIL,aligned,4,Type_UDH,Type_DCIS,1,5.263158
+PLIP,MAP-MIL,aligned,4,Type_UDH,Type_IC,0,0.0
+PLIP,MAP-MIL,aligned,4,Type_FEA,Type_N,0,0.0
+PLIP,MAP-MIL,aligned,4,Type_FEA,Type_PB,5,50.0
+PLIP,MAP-MIL,aligned,4,Type_FEA,Type_UDH,2,20.0
+PLIP,MAP-MIL,aligned,4,Type_FEA,Type_ADH,1,10.0
+PLIP,MAP-MIL,aligned,4,Type_FEA,Type_DCIS,0,0.0
+PLIP,MAP-MIL,aligned,4,Type_FEA,Type_IC,2,20.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_PB,3,25.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_FEA,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_ADH,1,8.333333
+CONCH,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_DCIS,3,25.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_PB,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_UDH,2,33.333333
+CONCH,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_ADH,2,33.333333
+CONCH,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_DCIS,1,16.666667
+CONCH,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_IC,1,16.666667
+CONCH,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_PB,2,16.666667
+CONCH,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_FEA,1,8.333333
+CONCH,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_ADH,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_DCIS,1,8.333333
+CONCH,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_PB,6,40.0
+CONCH,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_UDH,2,13.333333
+CONCH,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_ADH,3,20.0
+CONCH,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_DCIS,1,6.666667
+CONCH,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_N,1,7.142857
+CONCH,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_PB,5,35.714286
+CONCH,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_FEA,1,7.142857
+CONCH,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_ADH,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_DCIS,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_PB,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_UDH,2,50.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_ADH,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_DCIS,2,50.0
+CONCH,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_PB,5,38.461538
+CONCH,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_FEA,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_ADH,6,46.153846
+CONCH,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_DCIS,1,7.692308
+CONCH,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_PB,1,16.666667
+CONCH,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_UDH,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_ADH,2,33.333333
+CONCH,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_DCIS,1,16.666667
+CONCH,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_PB,9,47.368421
+CONCH,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_FEA,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_ADH,2,10.526316
+CONCH,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_DCIS,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_IC,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_N,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_PB,6,60.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_UDH,4,40.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_ADH,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_DCIS,0,0.0
+CONCH,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_IC,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_PB,5,41.666667
+PLIP,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_FEA,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_ADH,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_DCIS,2,16.666667
+PLIP,CoD-MIL (archived run),unaligned,0,Type_UDH,Type_IC,3,25.0
+PLIP,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_PB,1,16.666667
+PLIP,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_UDH,1,16.666667
+PLIP,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_ADH,1,16.666667
+PLIP,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_DCIS,1,16.666667
+PLIP,CoD-MIL (archived run),unaligned,0,Type_FEA,Type_IC,2,33.333333
+PLIP,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_N,1,8.333333
+PLIP,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_PB,2,16.666667
+PLIP,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_FEA,3,25.0
+PLIP,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_ADH,1,8.333333
+PLIP,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_DCIS,2,16.666667
+PLIP,CoD-MIL (archived run),unaligned,1,Type_UDH,Type_IC,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_PB,5,33.333333
+PLIP,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_UDH,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_ADH,3,20.0
+PLIP,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_DCIS,1,6.666667
+PLIP,CoD-MIL (archived run),unaligned,1,Type_FEA,Type_IC,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_PB,10,71.428571
+PLIP,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_FEA,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_ADH,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_DCIS,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_UDH,Type_IC,1,7.142857
+PLIP,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_PB,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_UDH,1,25.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_ADH,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_DCIS,2,50.0
+PLIP,CoD-MIL (archived run),unaligned,2,Type_FEA,Type_IC,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_PB,7,53.846154
+PLIP,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_FEA,3,23.076923
+PLIP,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_ADH,3,23.076923
+PLIP,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_DCIS,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_UDH,Type_IC,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_PB,1,16.666667
+PLIP,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_UDH,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_ADH,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_DCIS,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,3,Type_FEA,Type_IC,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_PB,9,47.368421
+PLIP,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_FEA,1,5.263158
+PLIP,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_ADH,3,15.789474
+PLIP,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_DCIS,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_UDH,Type_IC,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_N,0,0.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_PB,5,50.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_UDH,2,20.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_ADH,2,20.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_DCIS,1,10.0
+PLIP,CoD-MIL (archived run),unaligned,4,Type_FEA,Type_IC,0,0.0
