@@ -95,7 +95,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--project-root", type=Path, default=Path(__file__).resolve().parents[1])
-    ap.add_argument("--input", type=Path, default=Path(__file__).resolve().parent / "local_codex_source_rerun_max_mismatch_live_metric_audit" / "remote_metric_inputs_2048_2060.csv")
+    ap.add_argument("--input", type=Path, default=Path(__file__).resolve().parent / "local_codex_source_rerun_max_mismatch_live_metric_audit" / "remote_metric_inputs_2048_2061.csv")
     ap.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "local_codex_source_rerun_max_mismatch_live_metric_audit" / "computed_by_local")
     args = ap.parse_args()
     project_root = args.project_root.resolve()
