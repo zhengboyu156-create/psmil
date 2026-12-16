@@ -95,7 +95,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--project-root", type=Path, default=Path(__file__).resolve().parents[1])
-    ap.add_argument("--input", type=Path, default=Path(__file__).resolve().parent / "local_codex_source_rerun_max_mismatch_live_metric_audit" / "remote_metric_inputs_2048_2063.csv")
+    ap.add_argument("--input", type=Path, default=Path(__file__).resolve().parent / "local_codex_source_rerun_max_mismatch_live_metric_audit" / "remote_metric_inputs_2048_2065.csv")
     ap.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "local_codex_source_rerun_max_mismatch_live_metric_audit" / "computed_by_local")
     args = ap.parse_args()
     project_root = args.project_root.resolve()
@@ -156,7 +156,8 @@ def main() -> None:
 
     total_pass = sum(row["passes_all_conditions"] == "YES" for row in comparison_rows)
     summary = {
-        "scope": f"BRACS7 CONCH split 0, paired seed runs {min(by_seed)}-{max(by_seed)}",
+        "scope": f"BRACS7 CONCH split 0, completed paired seed runs {min(by_seed)}-{max(by_seed)}",
+        "paired_seed_ids": sorted(by_seed),
         "seed_count": len(comparison_rows),
         "passing_seeds": [row["seed"] for row in comparison_rows if row["passes_all_conditions"] == "YES"],
         "passing_seed_count": total_pass,
