@@ -57,6 +57,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument(
+        "--allow-subset",
+        action="store_true",
+        help="Validate only the seed pairs present in the input against the saved metric table.",
+    )
+    parser.add_argument(
         "--project-root", type=Path, default=Path(__file__).resolve().parents[1]
     )
     parser.add_argument(
@@ -125,8 +130,15 @@ def main() -> None:
             "source_metric_json_sha256": record["metric_json_sha256"],
         }
 
-    if len(records) != 2 * len({int(record["seed"]) for record in records}) or set(recomputed) != set(reported):
-        raise ValueError("Expected exactly two prediction records per paired seed and matching reported metrics")
+    expected_keys_match = set(recomputed) == set(reported)
+    subset_keys_match = set(recomputed).issubset(set(reported))
+    if (
+        len(records) != 2 * len({int(record["seed"]) for record in records})
+        or not (expected_keys_match or (args.allow_subset and subset_keys_match))
+    ):
+        raise ValueError(
+            "Expected exactly two prediction records per paired seed and matching saved metrics"
+        )
 
     metric_rows = []
     validation_rows = []
