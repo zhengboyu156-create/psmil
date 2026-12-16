@@ -1,0 +1,29 @@
+{
+  "split_index": 0,
+  "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+  "split_counts": {
+    "train": 375,
+    "val": 53,
+    "test": 107
+  },
+  "split_overlap_count": 0,
+  "feature_manifest_entries": 4815,
+  "feature_files_hashed": 4815,
+  "feature_bytes": 14429685068,
+  "feature_missing_files": 0,
+  "feature_size_mismatches": 0,
+  "feature_sha256_mismatches": 0,
+  "source_files_in_manifest": 122,
+  "source_hash_mismatches": 0,
+  "asset_files_in_manifest": 9,
+  "asset_hash_mismatches": 0,
+  "source_manifest_sha256": "bf3a200c25cf67c0688947043cee8f2a7d5ff227b202a0f583e72ec6ca9d1436",
+  "asset_manifest_sha256": "0794eede44d7295c414281501326b0df63b0bee136bf7127e87c9fa4939c2431",
+  "feature_manifest_sha256": "8fa50fdcaaf010c01e8f9f9a18e8f39ae4ec53d976ed6283b9a5eb46943b64c5",
+  "runtime": {
+    "python": "3.10.22",
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "feature_source": "BRACS CONCH feature cache; full mount path omitted"
+}

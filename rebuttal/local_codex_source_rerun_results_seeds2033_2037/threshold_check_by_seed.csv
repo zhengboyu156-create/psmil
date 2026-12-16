@@ -1,0 +1,6 @@
+seed,class_shuffled_gt_no_semantic_auc,class_shuffled_gt_no_semantic_bacc,class_shuffled_gt_no_semantic_f1m,class_shuffled_all_three_gt_no_semantic,class_shuffled_not_above_full_all_three,meets_both_conditions
+2033,False,False,True,False,True,False
+2034,True,True,True,True,False,False
+2035,True,True,True,True,False,False
+2036,True,False,True,False,False,False
+2037,False,False,False,False,False,False

@@ -1,0 +1,7 @@
+variant,metric,mean,sample_sd,number_of_seeds
+Class-shuffled Semantic,test_auc,0.8583075453446075,0.0072479367355652415,5
+Class-shuffled Semantic,test_bacc,0.5238761238761239,0.03449193715065908,5
+Class-shuffled Semantic,test_f1m,0.5225621525524148,0.028858472004241794,5
+No Semantic Modulation,test_auc,0.8574919655202123,0.006346748401805688,5
+No Semantic Modulation,test_bacc,0.5323176823176823,0.040797526997889286,5
+No Semantic Modulation,test_f1m,0.5196880463087938,0.04328597729590251,5

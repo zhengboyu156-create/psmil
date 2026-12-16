@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    2033,
+    2034,
+    2035,
+    2036,
+    2037
+  ],
+  "variants": [
+    "Class-shuffled Semantic",
+    "No Semantic Modulation"
+  ],
+  "runs_planned": 10,
+  "runs_finished_exit_0": 10,
+  "runs_failed": 0,
+  "all_runs_20_epochs": true,
+  "all_selected_epochs_match_max_validation_auc": true,
+  "all_seed_pairs_have_identical_20_epoch_order_hashes": true,
+  "per_seed_threshold_count": 0,
+  "full_reference_percent": {
+    "AUC": 87.05,
+    "BACC": 52.24,
+    "F1m": 51.99
+  },
+  "results_by_seed_rows": 10,
+  "validation_epoch_rows": 200,
+  "train_order_hash_rows": 200,
+  "source_files_verified": 122,
+  "asset_files_verified": 9,
+  "feature_files_verified": 4815
+}
