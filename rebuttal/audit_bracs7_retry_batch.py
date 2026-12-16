@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-SEEDS = tuple(range(2068, 2073))
+DEFAULT_SEEDS = tuple(range(2068, 2073))
 VARIANTS = {
     "max_mismatch": ("Class-shuffled", False, "max_mismatch"),
     "no_semantic_modulation": ("No Semantic Modulation", True, "base"),
@@ -33,7 +33,11 @@ def main() -> None:
     parser.add_argument("--archive-root", type=Path, required=True)
     parser.add_argument("--train-order-hashes", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--seeds", default=",".join(map(str, DEFAULT_SEEDS)))
     args = parser.parse_args()
+    seeds = tuple(int(item) for item in args.seeds.split(",") if item.strip())
+    if not seeds or len(set(seeds)) != len(seeds):
+        raise ValueError("--seeds must be a nonempty list of unique integers")
     root = args.archive_root.resolve()
     out = args.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -46,7 +50,7 @@ def main() -> None:
         for row in statuses
         if row.get("status") in {"COMPLETED", "FAILED"}
     }
-    expected = {(seed, variant) for seed in SEEDS for variant in VARIANTS}
+    expected = {(seed, variant) for seed in seeds for variant in VARIANTS}
     if set(final) != expected:
         raise ValueError(f"Expected {len(expected)} final statuses, found {len(final)}")
     if any(row["status"] != "COMPLETED" or row["exit_code"] != "0" for row in final.values()):
@@ -55,7 +59,7 @@ def main() -> None:
     order_hashes = json.loads(args.train_order_hashes.read_text(encoding="utf-8"))
     rows: list[dict[str, Any]] = []
     pair_ok = True
-    for seed in SEEDS:
+    for seed in seeds:
         split_hashes: set[str] = set()
         dataset_hashes: set[str] = set()
         feature_hashes: set[str] = set()
@@ -144,7 +148,7 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
     result = {
-        "seed_ids": list(SEEDS),
+        "seed_ids": list(seeds),
         "run_count": len(rows),
         "successful_runs": sum(row["status"] == "COMPLETED" and row["exit_code"] == "0" for row in rows),
         "pairing_checks_passed": pair_ok,
