@@ -1,0 +1,78 @@
+[
+  {
+    "dataset": "BRACS3",
+    "candidate_pair": "Table2-row comparator",
+    "same_seed": true,
+    "all_split_hashes_match": true,
+    "class_mean_auc_bacc_f1m": [
+      93.1993431887979,
+      71.74580896686159,
+      70.29899142982241
+    ],
+    "nogate_mean_auc_bacc_f1m": [
+      93.49282637951843,
+      79.63631728894886,
+      77.40340298795516
+    ],
+    "folds_numerically_passing": 1,
+    "strictly_matched_training_order": "unknown",
+    "mismatch_or_limit": "class uses validation AUC, comparator uses validation loss"
+  },
+  {
+    "dataset": "BRACS3",
+    "candidate_pair": "AUC-selection comparator",
+    "same_seed": true,
+    "all_split_hashes_match": true,
+    "class_mean_auc_bacc_f1m": [
+      93.1993431887979,
+      71.74580896686159,
+      70.29899142982241
+    ],
+    "nogate_mean_auc_bacc_f1m": [
+      93.38638863272982,
+      77.43208876893087,
+      76.19887954205241
+    ],
+    "folds_numerically_passing": 1,
+    "strictly_matched_training_order": "unknown",
+    "mismatch_or_limit": "same lambda, early stopping, selection metric, seed and split files; no_preload and disable_epoch_ckpt differ, training-order hashes absent"
+  },
+  {
+    "dataset": "BRCA4",
+    "candidate_pair": "Table2-row comparator",
+    "same_seed": true,
+    "all_split_hashes_match": true,
+    "class_mean_auc_bacc_f1m": [
+      83.62483499115602,
+      54.96027237554089,
+      53.82046823249313
+    ],
+    "nogate_mean_auc_bacc_f1m": [
+      81.1866105851014,
+      52.49826491759156,
+      50.77845464685605
+    ],
+    "folds_numerically_passing": 3,
+    "strictly_matched_training_order": "unknown",
+    "mismatch_or_limit": "lambda differs (0.45 vs 0.35), early-stopping setting differs"
+  },
+  {
+    "dataset": "BRCA4",
+    "candidate_pair": "CDRIVE comparator",
+    "same_seed": true,
+    "all_split_hashes_match": true,
+    "class_mean_auc_bacc_f1m": [
+      83.62483499115602,
+      54.96027237554089,
+      53.82046823249313
+    ],
+    "nogate_mean_auc_bacc_f1m": [
+      81.89123484451768,
+      55.69693527796405,
+      54.6449698975304
+    ],
+    "folds_numerically_passing": 1,
+    "strictly_matched_training_order": "unknown",
+    "mismatch_or_limit": "lambda differs (0.45 vs 0.35); same early-stopping setting and selection metric"
+  }
+]

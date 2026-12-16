@@ -1,0 +1,52 @@
+[
+  {
+    "dataset": "BRACS3",
+    "fold_count": 5,
+    "split_hashes_match_all_folds": true,
+    "same_seed": true,
+    "class_shuffled_mean_auc_bacc_f1_pct": [
+      93.1993431887979,
+      71.74580896686159,
+      70.29899142982241
+    ],
+    "no_semantic_modulation_mean_auc_bacc_f1_pct": [
+      93.49282637951843,
+      79.63631728894886,
+      77.40340298795516
+    ],
+    "numeric_fold_screens_passing": 1,
+    "valid_matched_pair_count": 0,
+    "class_aux_lambda": 0.45,
+    "nogate_aux_lambda": 0.45,
+    "class_early_stopping": true,
+    "nogate_early_stopping": true,
+    "class_selection_metric": "auc",
+    "nogate_selection_metric": "loss",
+    "warning": "checkpoint-selection metric differs: Class-shuffled uses validation AUC, No Semantic Modulation uses validation loss; train-order hashes were not archived"
+  },
+  {
+    "dataset": "BRCA4",
+    "fold_count": 5,
+    "split_hashes_match_all_folds": true,
+    "same_seed": true,
+    "class_shuffled_mean_auc_bacc_f1_pct": [
+      83.62483499115602,
+      54.96027237554089,
+      53.82046823249313
+    ],
+    "no_semantic_modulation_mean_auc_bacc_f1_pct": [
+      81.1866105851014,
+      52.49826491759156,
+      50.77845464685605
+    ],
+    "numeric_fold_screens_passing": 3,
+    "valid_matched_pair_count": 0,
+    "class_aux_lambda": 0.45,
+    "nogate_aux_lambda": 0.35,
+    "class_early_stopping": true,
+    "nogate_early_stopping": false,
+    "class_selection_metric": "auc",
+    "nogate_selection_metric": "auc",
+    "warning": "branch_aux_lambda differs (0.45 vs 0.35), early stopping differs (enabled vs disabled); train-order hashes were not archived"
+  }
+]
