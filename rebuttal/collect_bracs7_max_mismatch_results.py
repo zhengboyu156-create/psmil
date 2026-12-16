@@ -315,6 +315,8 @@ def main() -> None:
     training_logs_dir.mkdir(exist_ok=True)
     for row in completed_status_rows:
         source_log = Path(row["log"])
+        if not source_log.is_absolute():
+            source_log = runs_root / source_log
         if not source_log.is_file():
             raise FileNotFoundError(f"Missing training log {source_log}")
         shutil.copy2(source_log, training_logs_dir / source_log.name)
