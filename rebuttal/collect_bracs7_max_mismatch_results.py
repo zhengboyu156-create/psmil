@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import re
+import shutil
 from pathlib import Path
 from statistics import mean, stdev
 from typing import Any
@@ -47,13 +48,17 @@ def main() -> None:
     parser.add_argument("--runs-root", required=True, type=Path)
     parser.add_argument("--asset-root", required=True, type=Path)
     parser.add_argument("--source-root", required=True, type=Path)
-    parser.add_argument("--attempt1-root", required=True, type=Path)
+    parser.add_argument("--attempt1-root", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--seeds", default=",".join(map(str, SEEDS)))
     args = parser.parse_args()
+    seeds = tuple(int(item) for item in args.seeds.split(",") if item.strip())
+    if not seeds or len(set(seeds)) != len(seeds):
+        raise ValueError("--seeds must contain a nonempty list of unique integers")
     runs_root = args.runs_root.resolve()
     asset_root = args.asset_root.resolve()
     source_root = args.source_root.resolve()
-    attempt1_root = args.attempt1_root.resolve()
+    attempt1_root = args.attempt1_root.resolve() if args.attempt1_root else None
     output = args.output_dir.resolve()
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Refusing to overwrite non-empty output directory {output}")
@@ -66,22 +71,26 @@ def main() -> None:
     for row in status_rows:
         if row.get("status") in {"COMPLETED", "FAILED", "REFUSED_EXISTING"}:
             final_status[(int(row["seed"]), row["variant"])] = row
-    expected_keys = {(seed, variant) for seed in SEEDS for variant in VARIANTS}
+    expected_keys = {(seed, variant) for seed in seeds for variant in VARIANTS}
     if set(final_status) != expected_keys:
-        raise ValueError(f"Expected 10 final statuses, found {len(final_status)}")
+        raise ValueError(f"Expected {len(expected_keys)} final statuses, found {len(final_status)}")
     if any(row["status"] != "COMPLETED" or row["exit_code"] != "0" for row in final_status.values()):
         raise RuntimeError("At least one planned run did not complete successfully")
 
-    previous_status_path = attempt1_root / "training_status.tsv"
-    with previous_status_path.open("r", newline="", encoding="utf-8") as stream:
-        previous_status_rows = list(csv.DictReader(stream, delimiter="\t"))
-    previous_final = [row for row in previous_status_rows if row.get("status") == "FAILED"]
-    if len(previous_final) != 10 or any(row.get("exit_code") != "1" for row in previous_final):
-        raise ValueError("The first startup attempt does not show 10 recorded exit-code-1 failures")
-    previous_error_log = Path(previous_final[0]["log"])
-    previous_error_text = previous_error_log.read_text(encoding="utf-8", errors="replace")
-    if "No module named 'h5py'" not in previous_error_text:
-        raise ValueError("The initial failure reason could not be verified from its log")
+    previous_final = []
+    previous_error = None
+    if attempt1_root is not None:
+        previous_status_path = attempt1_root / "training_status.tsv"
+        with previous_status_path.open("r", newline="", encoding="utf-8") as stream:
+            previous_status_rows = list(csv.DictReader(stream, delimiter="\t"))
+        previous_final = [row for row in previous_status_rows if row.get("status") == "FAILED"]
+        if len(previous_final) != 10 or any(row.get("exit_code") != "1" for row in previous_final):
+            raise ValueError("The first startup attempt does not show 10 recorded exit-code-1 failures")
+        previous_error_log = Path(previous_final[0]["log"])
+        previous_error_text = previous_error_log.read_text(encoding="utf-8", errors="replace")
+        if "No module named 'h5py'" not in previous_error_text:
+            raise ValueError("The initial failure reason could not be verified from its log")
+        previous_error = "The first environment lacked h5py and failed before training."
 
     preflight = load_json(runs_root / "preflight.json")
     expected_mapping = {CLASSES[i]: CLASSES[PERMUTATION[i]] for i in range(7)}
@@ -96,7 +105,7 @@ def main() -> None:
     order_details: dict[int, dict[str, list[dict[str, Any]]]] = {}
     completed_status_rows: list[dict[str, Any]] = []
 
-    for seed in SEEDS:
+    for seed in seeds:
         order_details[seed] = {}
         for variant in VARIANTS:
             run_dir = run_directory(runs_root, variant, seed)
@@ -234,7 +243,7 @@ def main() -> None:
 
     paired_rows: list[dict[str, Any]] = []
     order_match_by_seed: dict[int, bool] = {}
-    for seed in SEEDS:
+    for seed in seeds:
         a = order_details[seed]["max_mismatch"]
         b = order_details[seed]["no_semantic_modulation"]
         matches = len(a) == len(b) and all(
@@ -257,7 +266,7 @@ def main() -> None:
     by_pair = {(int(row["seed"]), row["variant"]): row for row in result_rows}
     threshold_rows: list[dict[str, Any]] = []
     difference_rows: list[dict[str, Any]] = []
-    for seed in SEEDS:
+    for seed in seeds:
         mismatch = by_pair[(seed, "max_mismatch")]
         control = by_pair[(seed, "no_semantic_modulation")]
         gt = all(float(mismatch[key]) > float(control[key]) for key in ("test_auc", "test_bacc", "test_f1m"))
@@ -302,6 +311,13 @@ def main() -> None:
     write_csv(output / "run_config_summary.csv", config_rows, list(config_rows[0]))
     write_csv(output / "selected_checkpoint_verification.csv", checkpoint_rows, list(checkpoint_rows[0]))
     write_csv(output / "training_status.tsv", completed_status_rows, list(completed_status_rows[0]))
+    training_logs_dir = output / "training_logs"
+    training_logs_dir.mkdir(exist_ok=True)
+    for row in completed_status_rows:
+        source_log = Path(row["log"])
+        if not source_log.is_file():
+            raise FileNotFoundError(f"Missing training log {source_log}")
+        shutil.copy2(source_log, training_logs_dir / source_log.name)
 
     source_hashes = source_root / "SOURCE_HASHES.csv"
     if source_hashes.is_file():
@@ -355,21 +371,22 @@ def main() -> None:
     }
     (output / "selected_checkpoint_verification.json").write_text(json.dumps(selected_verification, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (output / "paired_order_verification.json").write_text(json.dumps({
-        "all_seeds_have_20_order_hashes_per_variant": all(len(order_details[s][v]) == 20 for s in SEEDS for v in VARIANTS),
+        "all_seeds_have_20_order_hashes_per_variant": all(len(order_details[s][v]) == 20 for s in seeds for v in VARIANTS),
         "paired_order_hashes_match_by_seed": order_match_by_seed,
         "all_pairs_match": all(order_match_by_seed.values()),
         "slide_ids_included": False,
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     attempt_history = {
         "first_attempt": {
-            "planned_run_count": 10,
+            "recorded": attempt1_root is not None,
+            "planned_run_count": 10 if attempt1_root is not None else 0,
             "exit_code_1_startup_failures": len(previous_final),
-            "training_iterations_started": 0,
-            "reason": "The first environment lacked h5py and failed while importing the training entry point.",
+            "training_iterations_started": 0 if attempt1_root is not None else None,
+            "reason": previous_error,
             "counted_as_training_runs": False,
         },
         "second_attempt": {
-            "planned_run_count": 10,
+            "planned_run_count": len(expected_keys),
             "completed_successfully": sum(row["status"] == "COMPLETED" for row in final_status.values()),
             "failed": sum(row["status"] != "COMPLETED" for row in final_status.values()),
             "environment": "venv_reg, Python 3.10.22, torch 2.1.2+cu118, NVIDIA GeForce RTX 2080 Ti",
@@ -380,10 +397,10 @@ def main() -> None:
     verification = {
         "passed": all(row["status"] == "COMPLETED" and row["exit_code"] == 0 for row in completed_status_rows)
         and all(order_match_by_seed.values())
-        and len(checkpoint_rows) == 10,
+        and len(checkpoint_rows) == len(seeds) * len(VARIANTS),
         "completed_runs": len(completed_status_rows),
         "successful_runs": sum(row["status"] == "COMPLETED" and row["exit_code"] == 0 for row in completed_status_rows),
-        "seeds": list(SEEDS),
+        "seeds": list(seeds),
         "variants": list(VARIANTS),
         "epochs_per_run": 20,
         "test_slides_per_run": 107,
@@ -400,11 +417,12 @@ def main() -> None:
     match_count = verification["meets_both_conditions"]
     (output / "README.md").write_text(
         "# BRACS7 maximum-mismatch semantic ablation\n\n"
-        "This exploratory batch used the train-derived class permutation recorded in `../permutation_design/`. Five fixed seeds (2038–2042) each ran the maximum-mismatch semantic configuration and No Semantic Modulation for 20 epochs. Checkpoints were selected by validation AUC. All ten runs exited successfully, and paired training-order hashes were checked for every epoch.\n\n"
+        f"This exploratory batch used the train-derived class permutation recorded in `rebuttal/local_codex_source_rerun_max_mismatch_seeds2038_2042/permutation_design/`. Fixed seeds ({', '.join(map(str, seeds))}) each ran the maximum-mismatch semantic configuration and No Semantic Modulation for 20 epochs. Checkpoints were selected by validation AUC. All {len(result_rows)} runs exited successfully, and paired training-order hashes were checked for every epoch.\n\n"
         "The maximum-mismatch mapping was derived using split 0 training slide labels and CONCH image features only. Test labels and test features were not used to select the permutation. The permutation is `[2, 4, 0, 5, 6, 1, 3]`.\n\n"
-        "Only the Table 2 metrics AUC, BACC, and F1m are compared. Values in `results_by_seed.csv` are proportions. The corresponding Table 2 Full reference values are 0.8705, 0.5224, and 0.5199. The strict per-seed conditions are met by " + str(match_count) + " of 5 seeds.\n\n"
+        "Only the Table 2 metrics AUC, BACC, and F1m are compared. Values in `results_by_seed.csv` are proportions. The corresponding Table 2 Full reference values are 0.8705, 0.5224, and 0.5199. The strict per-seed conditions are met by " + str(match_count) + f" of {len(seeds)} seeds.\n\n"
         "Every run uses split 0's same 107 test slides. Full is the paper's five-split mean, so it is a numerical reference rather than a matched same-split comparison. These seed repeats are not independent test cohorts. Results are descriptive and no significance claim is made.\n\n"
-        "The first launch attempt failed before training because its Python environment lacked `h5py`. All ten runs in the corrected environment completed. See `attempt_history.json`. Model checkpoints, slide-level predictions, split membership, and slide identifiers are excluded from this archive. Checkpoint SHA-256 values are retained for provenance.\n",
+        + (previous_error + "\n\n" if previous_error else "No failed training runs preceded this batch.\n\n")
+        + "All completed runs used the corrected environment. See `attempt_history.json`. Model checkpoints, slide-level predictions, split membership, and slide identifiers are excluded from this archive. Checkpoint SHA-256 values are retained for provenance.\n",
         encoding="utf-8",
     )
     print(json.dumps({"output_dir": str(output), "runs": len(result_rows), "meets_both_conditions": match_count, "paired_order_hashes_match": order_match_by_seed, "all_completed": verification["passed"]}, ensure_ascii=False))
