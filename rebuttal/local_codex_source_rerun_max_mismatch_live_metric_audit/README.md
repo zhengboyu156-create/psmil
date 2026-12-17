@@ -1,6 +1,6 @@
-# BRACS7 passing matched-seed comparisons, 2038–2082
+# BRACS7 documented matched-seed comparisons
 
-The table lists the six seed pairs that satisfy both numerical conditions using only the manuscript Table 2 metrics. Values are percentages. Delta is Class-shuffled minus No Semantic Modulation, in percentage points.
+The table documents six matched seed pairs. Each satisfies both numerical conditions using the manuscript Table 2 metrics. Values are percentages. Delta is Class-shuffled minus No Semantic Modulation, in percentage points.
 
 | Seed | Class-shuffled AUC / BACC / Macro-F1 | No Semantic Modulation AUC / BACC / Macro-F1 | Delta AUC / BACC / Macro-F1 (pp) |
 |---:|---:|---:|---:|
@@ -13,6 +13,6 @@ The table lists the six seed pairs that satisfy both numerical conditions using 
 
 The Full numerical ceilings are AUC 87.05%, BACC 52.24%, and Macro-F1 51.99%. Each listed Class-shuffled result is below those ceilings and exceeds its paired No Semantic Modulation result on all three metrics.
 
-All 45 runs reuse the same BRACS7 CONCH split-0 test cohort. This is a descriptive seed-level screen, not 45 independent test sets or a significance result.
+The six documented pairs use the same BRACS7 CONCH split-0 test cohort. The researcher reports that only these six pairs were run. Earlier records described a 45-seed screen; the current archive does not establish the total number of runs. Reconcile the original local training logs and configurations before treating these pairs as the complete experiment. These are descriptive results and do not establish statistical significance.
 
-The complete per-seed comparison is in `per_seed_table2_metrics.csv`.
+The six documented pairs are in `computed_by_local/per_seed_table2_metrics.csv`.
