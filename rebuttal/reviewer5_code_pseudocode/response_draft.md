@@ -1,17 +1,13 @@
-# Reviewer 5 — final reproducibility comment
+# Reviewer 5 implementation-code response draft
 
-## Scope
+## English
 
-Response to the request for implementation code. The same reviewer also requests pathology prompts, reviewed descriptions, split definitions and the Figure 3 aggregation procedure. Address those separately.
-
-## Proposed English response
-
-> Thank you for this valuable suggestion. To improve the transparency and reproducibility of PSM-MIL, we have added Algorithm 1 to the revised manuscript, presenting the computational workflow of the proposed framework in pseudocode. The algorithm details semantic-guided feature modulation, attention-based aggregation, and multi-magnification logit fusion, together with the training objective and inference procedure. We plan to release the complete, documented implementation upon acceptance of the manuscript.
+> Thank you for requesting implementation details. We have added Algorithm 1 to the revised manuscript to summarize semantic-guided feature modulation, attention-based slide aggregation, magnification-level logit fusion, and the training objective. A recovered PSM-MIL implementation snapshot is publicly available in the repository, together with the archived pathology-description records and the study's split-membership files. The historical records do not establish byte-for-byte correspondence between the recovered source snapshot and every reported training run. We have therefore described the available implementation and its provenance explicitly rather than claiming exact run-level identity.
 
 ## 中文译文
 
-感谢您提出的宝贵建议。为提高 PSM-MIL 的透明度和可复现性，我们在修订稿中新增了算法 1，以伪代码形式呈现所提框架的计算流程。该算法详细说明了语义引导的特征调制、基于注意力的聚合和多倍率 logits 融合，并给出了训练目标与推理过程。我们计划在论文录用后公开完整且附有文档的实现代码。
+感谢您要求补充实现细节。我们已在修订稿中加入算法 1，概述语义引导的特征调制、注意力切片聚合、多倍率 logits 融合及训练目标。仓库公开了目前恢复到的 PSM-MIL 实现快照、归档的病理描述记录以及本研究使用的数据划分文件。现有历史记录无法证明该恢复代码与每一次已报告训练在字节级别完全一致，因此我们如实说明了可用实现及其溯源，不将其表述为已逐次验证的历史运行代码。
 
-## Before submission
+## Scope note
 
-Insert Algorithm 1 into the revised manuscript and verify its number. The repository already contains a recovered source snapshot. If this snapshot is public at submission, describe the available code accurately and revise the final sentence to specify what remains to be released. Avoid claiming that no code is currently available.
+This draft addresses the implementation-code portion of the comment. The [reproducibility response](../reviewer5_final_reproducibility/response_draft.md) also addresses the category-wise results, score definition, Figure 3 aggregation, split construction, and prompt-record limitations. The original GPT conversation-level generation instructions were not recovered. The archived JSON files contain retained description texts, and the repository labels the workflow-based reconstruction separately.
