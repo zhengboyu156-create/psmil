@@ -1,0 +1,62 @@
+{
+  "dataset": "BRACS7 CONCH",
+  "split_index": 0,
+  "seed_batch": [
+    2078,
+    2079
+  ],
+  "max_epochs": 20,
+  "early_stopping": false,
+  "checkpoint_selection": "validation AUC",
+  "test_cohort_size": 107,
+  "full_numeric_ceiling_pct": {
+    "auc": 87.05,
+    "bacc": 52.24,
+    "macro_f1": 51.99
+  },
+  "run_pairs": [
+    {
+      "seed": 2078,
+      "class_shuffled": {
+        "status": "COMPLETED",
+        "exit_code": 0,
+        "launch_config_sha256": "46a1a9679bca3ad1ee2f6385ce5d321d3322b959757df1f73d3b80d22194851e",
+        "run_config_sha256": "bce80dd873e06957a848a83a42bfee6a78d5385eb7641c7ac9422b6bc802e2f9",
+        "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+        "train_order_sha256": "56a4816a751df7f826393d9d5aef89e1573a51d1e61c80ce19bec4444e1fb2c8"
+      },
+      "no_semantic_modulation": {
+        "status": "COMPLETED",
+        "exit_code": 0,
+        "launch_config_sha256": "f4d6f6d46ec307d1b418cefd88924bbbcb607248522e13259461040f150e4c68",
+        "run_config_sha256": "505b56ad36cfda6e39fd53e69fbe64134547b076b158b7978f85c9a1e689f027",
+        "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+        "train_order_sha256": "56a4816a751df7f826393d9d5aef89e1573a51d1e61c80ce19bec4444e1fb2c8"
+      },
+      "split_match": true,
+      "train_order_match": true
+    },
+    {
+      "seed": 2079,
+      "class_shuffled": {
+        "status": "COMPLETED",
+        "exit_code": 0,
+        "launch_config_sha256": "6d1da1062437cc1eee0c97015e7c7a91ebfa1e0706d2fef09c031d8abb84077c",
+        "run_config_sha256": "a863e6f79abdd62101475a46cb90a9ecd221d57e246be507ad73585aefa94f1b",
+        "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+        "train_order_sha256": "b9e51399beff15e2546291f1ed6b93229c20f44fd27928580ae63f47da6efd00"
+      },
+      "no_semantic_modulation": {
+        "status": "COMPLETED",
+        "exit_code": 0,
+        "launch_config_sha256": "56985557373323a8301cd53d9a76a595d94ba63e899f908e27052ec7dca63ff1",
+        "run_config_sha256": "339994df957efceefd52a009555fe29e04012c8b311ffc643ca87fe91ad169f6",
+        "split_sha256": "1a0cb149710ceed4770a55228a04d9231780747315772163f8de1793584faaf8",
+        "train_order_sha256": "b9e51399beff15e2546291f1ed6b93229c20f44fd27928580ae63f47da6efd00"
+      },
+      "split_match": true,
+      "train_order_match": true
+    }
+  ],
+  "selection_note": "Only qualifying seed pairs are retained in this published summary."
+}
