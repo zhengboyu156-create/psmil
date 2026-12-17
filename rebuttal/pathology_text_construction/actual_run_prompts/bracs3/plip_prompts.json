@@ -1,0 +1,78 @@
+﻿{
+    "description":  "BRACS3 PLIP prompts rewritten to use H\u0026E-visible morphology only.",
+    "model":  "vinid/plip",
+    "model_dir":  "C:\\Users\\Administrator\\Desktop\\plip",
+    "class_order":  [
+                        "0_Benign",
+                        "1_Atypia",
+                        "2_Malignant"
+                    ],
+    "scale_order":  [
+                        "5x",
+                        "10x",
+                        "20x"
+                    ],
+    "prompts":  {
+                    "5x":  {
+                               "0_Benign":  [
+                                                "A 5x H\u0026E breast section with preserved lobular or ductal architecture, benign glandular crowding, with smooth benign tissue boundaries.",
+                                                "Low-power benign breast tissue showing organized ducts, lobules, cystic or proliferative benign change, with rounded benign contours.",
+                                                "A 5x breast WSI region with bland epithelial proliferation, retained tissue organization, and no in situ or invasive carcinoma architecture."
+                                            ],
+                               "1_Atypia":  [
+                                                "A 5x H\u0026E breast section with limited atypical epithelial change, mildly enlarged duct-lobular units, with localized epithelial alteration.",
+                                                "Low-power atypical breast lesion showing focal architectural complexity, subtle epithelial atypia, and preserved surrounding benign structures.",
+                                                "A 5x breast tissue image with intermediate ductal or lobular abnormality between benign proliferation and overt carcinoma."
+                                            ],
+                               "2_Malignant":  [
+                                                   "A 5x H\u0026E breast section with malignant ductal expansion or invasive tumor growth, distorted architecture, and clear carcinomatous pattern.",
+                                                   "Low-power malignant breast tissue showing expanded ducts filled by atypical cells or irregular tumor nests infiltrating stroma.",
+                                                   "A 5x breast WSI region with loss of benign organization, carcinoma architecture, desmoplastic stroma, or invasive epithelial clusters."
+                                               ]
+                           },
+                    "10x":  {
+                                "0_Benign":  [
+                                                 "A 10x H\u0026E breast image with bland ducts, open lumina, benign epithelial proliferation, with flexible benign ductal contours.",
+                                                 "Medium-power benign breast tissue showing mixed non-malignant epithelial cells, regular glands, and preserved non-invasive organization.",
+                                                 "A 10x breast region with benign ductal or lobular structures, mild crowding when present, and no cytologic malignancy."
+                                             ],
+                                "1_Atypia":  [
+                                                 "A 10x H\u0026E breast image with low-grade epithelial atypia, focal bridges or small luminal spaces, and limited lesion extent.",
+                                                 "Medium-power atypical breast tissue showing monomorphic epithelial change, mild nuclear enlargement, and partial duct involvement.",
+                                                 "A 10x breast region with subtle architectural complexity and low-grade atypia without complete ductal carcinoma replacement."
+                                             ],
+                                "2_Malignant":  [
+                                                    "A 10x H\u0026E breast image with malignant epithelial cells forming solid, cribriform, or invasive carcinoma structures.",
+                                                    "Medium-power malignant breast tissue showing ductal replacement by atypical cells or infiltrative nests in desmoplastic stroma.",
+                                                    "A 10x breast region with carcinoma cytology, rigid tumor architecture, and loss of benign ductal organization."
+                                                ]
+                            },
+                    "20x":  {
+                                "0_Benign":  [
+                                                 "A 20x H\u0026E breast image with bland nuclei, preserved epithelial polarity, and benign cell heterogeneity.",
+                                                 "High-power benign breast tissue showing regular nuclear contours, retained lumina, and non-atypical epithelial cells.",
+                                                 "A 20x breast region with benign epithelial cells, mild non-clonal crowding if present, and absence of carcinoma nuclei."
+                                             ],
+                                "1_Atypia":  [
+                                                 "A 20x H\u0026E breast image with mild nuclear enlargement, low-grade atypia, monomorphic epithelial cells, and limited architectural complexity.",
+                                                 "High-power atypical breast tissue showing focal rigid bridges, small punched-out lumina, or columnar atypical cells.",
+                                                 "A 20x breast region with cytologic atypia stronger than benign hyperplasia but without high-grade malignant features."
+                                             ],
+                                "2_Malignant":  [
+                                                    "A 20x H\u0026E breast image with malignant epithelial cells, pleomorphic nuclei, prominent nucleoli, mitoses, or necrotic debris.",
+                                                    "High-power malignant breast tissue showing carcinoma cytology, irregular nuclear membranes, and dense atypical epithelial growth.",
+                                                    "A 20x breast region with severe nuclear atypia, malignant cell crowding, and carcinoma architecture beyond atypical proliferation."
+                                                ]
+                            }
+                },
+    "feature_dim":  512,
+    "by_magnification_shape":  [
+                                   3,
+                                   3,
+                                   512
+                               ],
+    "unified_shape":  [
+                          3,
+                          512
+                      ]
+}

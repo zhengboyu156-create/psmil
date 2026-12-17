@@ -1,0 +1,131 @@
+﻿{
+    "description":  "BRACS7 PLIP prompts rewritten to use H\u0026E-visible morphology only.",
+    "class_order":  [
+                        "0_N",
+                        "1_PB",
+                        "2_UDH",
+                        "3_FEA",
+                        "4_ADH",
+                        "5_DCIS",
+                        "6_IC"
+                    ],
+    "scale_order":  [
+                        "5x",
+                        "10x",
+                        "20x"
+                    ],
+    "prompts_per_class_per_scale":  3,
+    "prompts":  {
+                    "5x":  {
+                               "0_N":  [
+                                           "A 5x H\u0026E breast section with preserved terminal duct lobular units, regular lobulocentric architecture, with evenly spaced bland epithelium.",
+                                           "Low-power normal breast tissue showing balanced ducts and acini, open lumina, sparse stroma, and intact lobular organization.",
+                                           "A 5x breast WSI region with normal duct-lobular distribution and no proliferative, atypical, or carcinomatous architecture."
+                                       ],
+                               "1_PB":  [
+                                            "A 5x H\u0026E breast section with benign proliferative glands, cystic ductal change, stromal remodeling, and preserved benign architecture.",
+                                            "Low-power proliferative benign breast tissue showing clustered glands, dilated ducts, and non-atypical epithelial expansion.",
+                                            "A 5x breast region with sclerosing or cystic benign change, mild epithelial crowding, and no atypical carcinoma pattern."
+                                        ],
+                               "2_UDH":  [
+                                             "A 5x H\u0026E breast section with usual ductal hyperplasia showing irregular intraductal epithelial proliferation and heterogeneous cell population.",
+                                             "Low-power UDH showing expanded ducts, slit-like spaces, mixed epithelial growth, with heterogeneous variable intraductal architecture.",
+                                             "A 5x breast region with haphazard duct-centered epithelial crowding and no rigid cribriform or complete duct-filling carcinoma pattern."
+                                         ],
+                               "3_FEA":  [
+                                             "A 5x H\u0026E breast section with mildly enlarged terminal duct lobular units, dilated acini, open lumina, and subtle epithelial lining change.",
+                                             "Low-power FEA showing enlarged lobular units with columnar epithelial lining with flat or mildly thickened epithelial lining.",
+                                             "A 5x breast region with open acinar spaces, mild columnar cell change, and limited architectural complexity."
+                                         ],
+                               "4_ADH":  [
+                                             "A 5x H\u0026E breast section with focal intraductal atypical proliferation, limited spatial extent, and partial architectural complexity.",
+                                             "Low-power atypical ductal hyperplasia showing localized low-grade epithelial atypia within ducts and residual benign architecture nearby.",
+                                             "A 5x breast region with borderline intraductal proliferation, focal atypical cells, and incomplete duct involvement."
+                                         ],
+                               "5_DCIS":  [
+                                              "A 5x H\u0026E breast section with expanded duct spaces filled by atypical epithelial cells and in situ carcinoma architecture.",
+                                              "Low-power DCIS showing multiple involved ducts with solid, cribriform, or micropapillary intraductal tumor growth.",
+                                              "A 5x breast region with extensive ductal involvement by malignant epithelial cells and preserved stromal confinement."
+                                          ],
+                               "6_IC":  [
+                                            "A 5x H\u0026E breast section with invasive carcinoma showing irregular epithelial nests, infiltrative cords, stromal distortion, and desmoplasia.",
+                                            "Low-power invasive breast carcinoma with tumor clusters infiltrating stroma and disrupting normal lobular architecture.",
+                                            "A 5x breast region with irregular malignant glands or nests extending beyond ductal boundaries into surrounding stroma."
+                                        ]
+                           },
+                    "10x":  {
+                                "0_N":  [
+                                            "A 10x H\u0026E breast image with normal ducts and acini, open lumina, bland epithelial lining, and preserved bilayer organization.",
+                                            "Medium-power normal breast tissue showing uniform epithelial cells, intact myoepithelial rim, and orderly ductal spacing.",
+                                            "A 10x breast region with regular acinar structures, bland nuclei, and no atypical epithelial proliferation."
+                                        ],
+                                "1_PB":  [
+                                             "A 10x H\u0026E breast image with crowded benign glands, cystically dilated ducts, luminal secretions, and bland nuclei.",
+                                             "Medium-power proliferative benign breast tissue showing apocrine or columnar lining, sclerosing stroma, and bland cytologic appearance.",
+                                             "A 10x breast region with benign epithelial expansion, glandular crowding, and preserved non-carcinomatous organization."
+                                         ],
+                                "2_UDH":  [
+                                              "A 10x H\u0026E breast image with UDH showing mixed epithelial and myoepithelial cells, irregular slit-like lumina, and variable nuclei.",
+                                              "Medium-power UDH with haphazard streaming epithelial proliferation, uneven nuclear spacing, and non-rigid fenestrations.",
+                                              "A 10x breast region with heterogeneous intraductal cells and no monotonous cribriform or complete duct replacement pattern."
+                                          ],
+                                "3_FEA":  [
+                                              "A 10x H\u0026E breast image with FEA showing dilated acini, monomorphic columnar lining, apical snouts, and open lumina.",
+                                              "Medium-power FEA with uniform low-grade columnar epithelial cells, mild nuclear enlargement, and limited stratification.",
+                                              "A 10x breast region with enlarged acini, subtle columnar cell atypia, and absence of complex intraductal growth."
+                                          ],
+                                "4_ADH":  [
+                                              "A 10x H\u0026E breast image with focal atypical ductal proliferation, uniform low-grade nuclei, and partial duct involvement.",
+                                              "Medium-power atypical ductal hyperplasia showing focal rigid bridges, small luminal spaces, and residual benign epithelium.",
+                                              "A 10x breast region with limited intraductal architectural complexity and monotonous atypical epithelial cells."
+                                          ],
+                                "5_DCIS":  [
+                                               "A 10x H\u0026E breast image with DCIS showing complete duct replacement by atypical epithelial cells and rigid intraductal architecture.",
+                                               "Medium-power in situ carcinoma with solid, cribriform, or micropapillary tumor growth filling ductal lumina.",
+                                               "A 10x breast region with malignant intraductal cells, uniform atypia, and extensive duct-space involvement without stromal invasion."
+                                           ],
+                                "6_IC":  [
+                                             "A 10x H\u0026E breast image with invasive carcinoma showing angulated glands, irregular nests, or cords infiltrating desmoplastic stroma.",
+                                             "Medium-power invasive breast carcinoma with tumor cells beyond ductal confinement and disrupted stromal architecture.",
+                                             "A 10x breast region with irregular malignant tubules or epithelial clusters infiltrating surrounding breast stroma."
+                                         ]
+                            },
+                    "20x":  {
+                                "0_N":  [
+                                            "A 20x H\u0026E breast image with normal epithelium showing small uniform nuclei, preserved polarity, and patent lumina.",
+                                            "High-power normal breast ductal epithelium with bland nuclei and continuous myoepithelial rim.",
+                                            "A 20x breast region with uniform round nuclei, intact luminal-basal organization, and no malignant cytology."
+                                        ],
+                                "1_PB":  [
+                                             "A 20x H\u0026E breast image with benign proliferative epithelium, bland nuclei, mild crowding, and preserved lumina.",
+                                             "High-power proliferative benign breast tissue showing apocrine or columnar cytoplasm and bland cytologic appearance.",
+                                             "A 20x breast region with regular nuclei, abundant cytoplasm when present, and retained benign epithelial organization."
+                                         ],
+                                "2_UDH":  [
+                                              "A 20x H\u0026E breast image with UDH showing mixed epithelial cells, variable nuclear size and shape, and haphazard arrangement.",
+                                              "High-power UDH with overlapping heterogeneous nuclei, streaming growth, and irregular slit-like lumina.",
+                                              "A 20x breast region with non-uniform intraductal cells and no clonal nuclear monotony or rigid carcinoma architecture."
+                                          ],
+                                "3_FEA":  [
+                                              "A 20x H\u0026E breast image with FEA showing monomorphic low-grade columnar cells, apical cytoplasmic snouts, and open lumina.",
+                                              "High-power FEA with mild nuclear enlargement, preserved polarity, with flat or mildly thickened epithelial lining.",
+                                              "A 20x breast region with uniform columnar epithelium, subtle atypia, and absence of complex intraductal growth."
+                                          ],
+                                "4_ADH":  [
+                                              "A 20x H\u0026E breast image with atypical ductal proliferation, uniform low-grade nuclei, focal rigid bridges, and small punched-out lumina.",
+                                              "High-power atypical ductal hyperplasia with clonal epithelial monotony, mild nuclear enlargement, and residual benign epithelial cells.",
+                                              "A 20x breast region with limited intraductal atypia, focal cribriform spaces, and incomplete duct involvement."
+                                          ],
+                                "5_DCIS":  [
+                                               "A 20x H\u0026E breast image with DCIS showing atypical malignant cells, enlarged pleomorphic nuclei, and rigid intraductal growth.",
+                                               "High-power in situ carcinoma with dense malignant epithelium, coarse chromatin, possible comedonecrosis, with complete malignant epithelial replacement.",
+                                               "A 20x breast region with malignant cytology and fully developed intraductal carcinoma architecture."
+                                           ],
+                                "6_IC":  [
+                                             "A 20x H\u0026E breast image with invasive carcinoma showing malignant epithelial cells, irregular glands or nests, and desmoplastic stroma.",
+                                             "High-power invasive breast carcinoma with nuclear atypia, prominent nucleoli, with invasion beyond smooth ductal contours.",
+                                             "A 20x breast region with pleomorphic tumor cells infiltrating stroma and lacking continuous myoepithelial boundary."
+                                         ]
+                            }
+                }
+}

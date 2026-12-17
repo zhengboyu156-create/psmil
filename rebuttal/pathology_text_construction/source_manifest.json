@@ -1,0 +1,47 @@
+{
+  "source_repository": "zhengboyu156-create/trail-back",
+  "source_commit": "a774206e9c48bf563279ec05d1a854aa45edff53",
+  "source_directory": "provenance/PSM_MIL_BSPC_PROMPTS/revisions_20260725",
+  "files": [
+    {
+      "file": "bracs7/conch_prompts.json",
+      "sha256": "144191a65fed5b19acc4d7e70112dd803bf8e16de772260dca645476077f2a0c",
+      "count": 63
+    },
+    {
+      "file": "bracs7/plip_prompts.json",
+      "sha256": "a39633ccad52ce24783545693b9a8e3fff5908b8e6c117ef73f62c463d5545af",
+      "count": 63
+    },
+    {
+      "file": "bracs3/conch_prompts.json",
+      "sha256": "c97b865b5d7bd78df52238943b009ccf6be63a0a9ce8d8323964476efbc192b5",
+      "count": 27
+    },
+    {
+      "file": "bracs3/plip_prompts.json",
+      "sha256": "109ba11e3caeffb2ecc3b456561ca55f6f711dbda060896b517e86b185f4c62d",
+      "count": 27
+    },
+    {
+      "file": "brca4/conch_prompts.json",
+      "sha256": "20abc8701e1acdd242caa15c3ee49d0aeca9fadb32554a30dba56a9b1d071c9f",
+      "count": 36
+    },
+    {
+      "file": "brca4/plip_prompts.json",
+      "sha256": "809f27d02d4509fc0d186605a47b6169dc087aa2bff64ad73a2a159fae8a8f4f",
+      "count": 36
+    },
+    {
+      "file": "tcgalung/conch_prompts.json",
+      "sha256": "ddf3b62de79fba029f147847d345ae18a0e1c4d44037a686c7184cbad28b4dc8",
+      "count": 18
+    },
+    {
+      "file": "tcgalung/plip_prompts.json",
+      "sha256": "902593850754ed165ecb7191caea9fc84717a12c45e7eaf773f051e81e56ea2d",
+      "count": 18
+    }
+  ]
+}

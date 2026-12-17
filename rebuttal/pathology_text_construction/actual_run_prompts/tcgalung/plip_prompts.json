@@ -1,0 +1,63 @@
+﻿{
+    "description":  "TCGA-Lung PLIP prompts rewritten to use H\u0026E-visible morphology only.",
+    "model":  "vinid/plip",
+    "model_dir":  "C:\\Users\\Administrator\\Desktop\\plip",
+    "source_prompt_json":  "D:\\bracs7\\text feature\\lung_prompts.json",
+    "class_order":  [
+                        "0_LUAD",
+                        "1_LUSC"
+                    ],
+    "scale_order":  [
+                        "5x",
+                        "10x",
+                        "20x"
+                    ],
+    "prompts":  {
+                    "5x":  {
+                               "0_LUAD":  [
+                                              "A 5x H\u0026E lung carcinoma field with glandular, acinar, papillary, mucinous, or lepidic growth with gland-dominant tumor architecture.",
+                                              "Low-power lung adenocarcinoma showing tumor cells along alveolar septa, irregular gland-forming regions, and peripheral glandular architecture.",
+                                              "A 5x lung tumor region with acinar or papillary structures, mucin-containing areas, and absence of keratin pearls or intercellular bridge pattern."
+                                          ],
+                               "1_LUSC":  [
+                                              "A 5x H\u0026E lung carcinoma field with broad solid non-glandular sheets, lobulated squamous nests, keratinization, and necrotic foci.",
+                                              "Low-power lung squamous carcinoma showing cohesive epithelial islands, central keratinizing areas when present, and solid squamous-pattern growth.",
+                                              "A 5x lung tumor region with solid basaloid or polygonal nests, comedo-like necrosis, dense epithelial sheets, and no mucinous gland formation."
+                                          ]
+                           },
+                    "10x":  {
+                                "0_LUAD":  [
+                                               "A 10x H\u0026E lung carcinoma image with atypical epithelial cells forming acini, glands, papillae, or lepidic lining.",
+                                               "Medium-power lung adenocarcinoma showing glandular lumina, papillary tufts, mucin-containing cells, and glandular differentiation.",
+                                               "A 10x lung tumor region with atypical cuboidal or columnar cells arranged in glandular or alveolar wall-lining patterns."
+                                           ],
+                                "1_LUSC":  [
+                                               "A 10x H\u0026E lung carcinoma image with polygonal tumor cells, abundant eosinophilic cytoplasm, solid nests, and squamous differentiation.",
+                                               "Medium-power lung squamous carcinoma showing cohesive nests, distinct cell borders, intercellular bridges when visible, and focal keratinization.",
+                                               "A 10x lung tumor region with dense sheets of malignant squamous cells, prickle-cell pattern, and no glandular lumina."
+                                           ]
+                            },
+                    "20x":  {
+                                "0_LUAD":  [
+                                               "A 20x H\u0026E lung carcinoma image with cuboidal or columnar malignant cells, vesicular nuclei, prominent nucleoli, and glandular polarity.",
+                                               "High-power lung adenocarcinoma showing tumor cells lining acinar spaces or alveolar septa, occasional mucin vacuoles, and glandular cell arrangement.",
+                                               "A 20x lung tumor region with gland-forming epithelial cells, open chromatin, apical cytoplasm, and absence of keratinization."
+                                           ],
+                                "1_LUSC":  [
+                                               "A 20x H\u0026E lung carcinoma image with polygonal malignant cells, dense eosinophilic cytoplasm, hyperchromatic nuclei, and intercellular bridges.",
+                                               "High-power lung squamous carcinoma showing coarse chromatin, sharp cell borders, dyskeratosis, and keratin pearl fragments when present.",
+                                               "A 20x lung tumor region with atypical squamous epithelial cells, glassy cytoplasm, prickle-cell contacts, and focal keratin globules."
+                                           ]
+                            }
+                },
+    "feature_dim":  512,
+    "by_magnification_shape":  [
+                                   3,
+                                   2,
+                                   512
+                               ],
+    "unified_shape":  [
+                          2,
+                          512
+                      ]
+}

@@ -1,0 +1,87 @@
+﻿{
+    "description":  "BRCA4 prompts rewritten to use H\u0026E-visible morphology only.",
+    "class_order":  [
+                        "0_LumA",
+                        "1_LumB",
+                        "2_Basal",
+                        "3_HER2"
+                    ],
+    "scale_order":  [
+                        "5x",
+                        "10x",
+                        "20x"
+                    ],
+    "prompts_per_class_per_scale":  3,
+    "prompts":  {
+                    "5x":  {
+                               "0_LumA":  [
+                                              "A 5x H\u0026E breast carcinoma field with well-formed glandular or tubular architecture, cohesive nests, and relatively preserved tissue organization.",
+                                              "Low-power breast carcinoma showing lower-grade morphology, open gland-like spaces, limited necrosis, and orderly invasive tumor arrangement.",
+                                              "A 5x breast cancer region with organized ductal carcinoma pattern, mild stromal reaction, and less solid sheet-like growth."
+                                          ],
+                               "1_LumB":  [
+                                              "A 5x H\u0026E breast carcinoma field with denser invasive tumor growth, reduced gland formation, and increased cellularity.",
+                                              "Low-power breast carcinoma showing crowded epithelial nests, less orderly architecture, stromal reaction, and intermediate to high-grade appearance.",
+                                              "A 5x breast cancer region with compact tumor areas, reduced tubule formation, and more heterogeneous architectural distortion."
+                                          ],
+                               "2_Basal":  [
+                                               "A 5x H\u0026E breast carcinoma field with high-grade solid sheets, pushing or infiltrative borders, necrosis, and lymphocyte-rich stroma.",
+                                               "Low-power breast carcinoma showing poorly differentiated solid growth, minimal gland formation, geographic necrosis, and dense inflammatory infiltrate.",
+                                               "A 5x breast cancer region with sheet-like tumor architecture, marked tissue destruction, necrotic foci, and prominent stromal lymphocytes."
+                                           ],
+                               "3_HER2":  [
+                                              "A 5x H\u0026E breast carcinoma field with high-grade ductal architecture, dense tumor sheets, central necrosis, and frequent intraductal component.",
+                                              "Low-power breast carcinoma showing aggressive ductal growth, solid or comedo-like areas, high cellularity, and necrotic duct spaces.",
+                                              "A 5x breast cancer region with pleomorphic ductal tumor pattern, extensive epithelial proliferation, and disrupted glandular organization."
+                                          ]
+                           },
+                    "10x":  {
+                                "0_LumA":  [
+                                               "A 10x H\u0026E breast carcinoma field with cohesive glands, open lumina, bland to mildly atypical nuclei, and preserved glandular polarity.",
+                                               "Medium-power breast carcinoma showing well-formed tubules, uniform epithelial nests, limited mitoses, and low-grade cytologic appearance.",
+                                               "A 10x breast cancer region with organized luminal-like glands, relatively uniform nuclei, and little necrotic debris."
+                                           ],
+                                "1_LumB":  [
+                                               "A 10x H\u0026E breast carcinoma field with crowded nests, reduced tubule formation, enlarged nuclei, and more frequent mitotic figures.",
+                                               "Medium-power breast carcinoma showing dense epithelial growth, moderate nuclear atypia, and less preserved glandular polarity.",
+                                               "A 10x breast cancer region with compact invasive tumor nests, increased cellularity, and intermediate to high-grade morphology."
+                                           ],
+                                "2_Basal":  [
+                                                "A 10x H\u0026E breast carcinoma field with poorly differentiated solid sheets, necrosis, apoptotic debris, and stromal lymphocytes.",
+                                                "Medium-power breast carcinoma showing high-grade tumor cells, syncytial growth, minimal tubule formation, and inflammatory infiltrate.",
+                                                "A 10x breast cancer region with solid basaloid-appearing nests, marked pleomorphism, necrotic areas, and brisk mitotic activity."
+                                            ],
+                                "3_HER2":  [
+                                               "A 10x H\u0026E breast carcinoma field with high-grade ductal morphology, dense epithelial proliferation, comedo-like necrosis, and prominent intraductal architecture.",
+                                               "Medium-power breast carcinoma showing solid or cribriform ductal tumor growth, pleomorphic epithelial nests, and necrotic duct spaces.",
+                                               "A 10x breast cancer region with aggressive ductal carcinoma pattern, large atypical cells, high cellularity, and central necrosis."
+                                           ]
+                            },
+                    "20x":  {
+                                "0_LumA":  [
+                                               "A 20x H\u0026E breast carcinoma field with small to moderately enlarged uniform nuclei, mild atypia, preserved polarity, and scarce mitoses.",
+                                               "High-power breast carcinoma showing cohesive glandular epithelial cells, relatively bland chromatin, and limited necrosis.",
+                                               "A 20x breast cancer region with organized tumor cells, mild nuclear irregularity, and well-formed luminal structures."
+                                           ],
+                                "1_LumB":  [
+                                               "A 20x H\u0026E breast carcinoma field with larger atypical nuclei, visible nucleoli, more mitotic figures, and crowded epithelial nests.",
+                                               "High-power breast carcinoma showing moderate to marked atypia, reduced polarity, dense tumor cells, and increased mitotic activity.",
+                                               "A 20x breast cancer region with proliferative-appearing epithelial crowding, enlarged nuclei, and less organized glandular structure."
+                                           ],
+                                "2_Basal":  [
+                                                "A 20x H\u0026E breast carcinoma field with severe nuclear atypia, sheet-like malignant cells, necrotic debris, and inflammatory infiltrate.",
+                                                "High-power breast carcinoma showing pleomorphic tumor cells, brisk mitoses, apoptosis, minimal gland formation, and lymphocyte-rich stroma.",
+                                                "A 20x breast cancer region with high-grade solid tumor cells, coarse chromatin, necrosis, and minimal glandular differentiation."
+                                            ],
+                                "3_HER2":  [
+                                               "A 20x H\u0026E breast carcinoma field with large pleomorphic epithelial cells, prominent nucleoli, high mitotic activity, and necrotic ductal spaces.",
+                                               "High-power breast carcinoma showing eosinophilic cytoplasm, coarse chromatin, high-grade ductal morphology, and intraductal or invasive tumor growth.",
+                                               "A 20x breast cancer region with aggressive ductal epithelial tumor cells, marked nuclear pleomorphism, and comedo-like necrotic debris."
+                                           ]
+                            }
+                },
+    "selection_report":  {
+                             "note":  "Original selection details are preserved in the pre-rewrite backup JSON.",
+                             "active_prompt_policy":  "H\u0026E-visible morphology only"
+                         }
+}
