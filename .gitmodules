@@ -1,0 +1,6 @@
+[submodule "third_party/ViLa-MIL"]
+	path = third_party/ViLa-MIL
+	url = https://github.com/Jiangbo-Shi/ViLa-MIL.git
+[submodule "third_party/MGPATH"]
+	path = third_party/MGPATH
+	url = https://github.com/HauschildLab/MGPATH.git
