@@ -2,6 +2,8 @@
 \documentclass[final,3p,times,twocolumn]{elsarticle}
 \usepackage{amssymb}
 \usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
@@ -444,6 +446,42 @@ p^{\mathrm{fuse}} =
 \widehat{y} = \arg\max_{c}p_{c}^{\mathrm{fuse}}.
 \label{eq:inference-prediction-class}
 \end{equation}
+
+The end-to-end training procedure is summarized in Algorithm~\ref{alg:psm-mil}.
+
+\begin{algorithm}[t]
+\caption{Training procedure of PSM-MIL}
+\label{alg:psm-mil}
+\begin{algorithmic}[1]
+\Require Training slides $\mathcal{D}$, fixed text features
+$\{p_c^m\}$, magnifications $\mathcal{M}$, epochs $E$, weight $\lambda$
+\Ensure Trained parameters
+\For{$\mathrm{epoch}=1,\ldots,E$}
+  \For{$(X,y)\in\mathcal{D}$}
+    \For{$m\in\mathcal{M}$}
+      \State $h_i^m\gets\operatorname{ReLU}(W_v^m x_i^m)$
+      \State $t_c^m\gets W_t^m p_c^m+b_t^m$
+      \State $\bar h^m\gets \frac{1}{N_m}\sum_{i=1}^{N_m}h_i^m$
+      \State $s_c^m\gets\exp(\gamma_m)\operatorname{cos}(t_c^m,\bar h^m)$
+      \State $\beta^m\gets\operatorname{softmax}_{c}(s^m)$
+      \State $q^m\gets\sum_{c=1}^{C}\beta_c^m t_c^m$
+      \State $g^m\gets\sigma(q^m)$
+      \State $\widetilde h_i^m\gets h_i^m\odot g^m$
+      \State $e_i^m\gets(w_a^m)^T[\operatorname{ReLU}(V^m\widetilde h_i^m)\odot\sigma(U^m\widetilde h_i^m)]$
+      \State $a^m\gets\operatorname{softmax}_{i}(e^m)$
+      \State $z^m\gets\sum_{i=1}^{N_m}a_i^m\widetilde h_i^m$
+      \State $l_c^m\gets\exp(\gamma_m)\operatorname{cos}(t_c^m,z^m)$
+    \EndFor
+    \State $\alpha\gets\operatorname{softmax}_{m}(\rho)$
+    \State $l^{\mathrm{fuse}}\gets\sum_{m\in\mathcal M}\alpha_m l^m$
+    \State $\mathcal L_{\mathrm{fuse}}\gets\operatorname{CE}(l^{\mathrm{fuse}},y)$
+    \State $\mathcal L_{\mathrm{aux}}\gets\sum_{m\in\mathcal M}\operatorname{CE}(l^m,y)$
+    \State $\mathcal L_{\mathrm{total}}\gets\mathcal L_{\mathrm{fuse}}+\lambda\mathcal L_{\mathrm{aux}}$
+    \State Update trainable parameters using $\mathcal L_{\mathrm{total}}$
+  \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
 
 \section{Experiments and Results}\label{sec:experiments}
 
