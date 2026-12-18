@@ -1,0 +1,22 @@
+{
+  "slides": 1016,
+  "coordinate_arrays": 2032,
+  "scale_counts": {
+    "20x": 98,
+    "10x": 1016,
+    "5x": 918
+  },
+  "feature_rows": {
+    "s": 4379932,
+    "l": 1132668
+  },
+  "directed_edges": {
+    "s": 16950090,
+    "l": 4270922
+  },
+  "remote_feature_source": "/mnt/a-3/plip/plip/image/tcga_lung",
+  "source_plip_cache_sha256_verified_sample": "TCGA-05-4244 sample matched local 5x/10x/20x tensor SHA256",
+  "fold_splits": "original PSM five fixed splits, validated disjoint/complete",
+  "max_epochs": 20,
+  "early_stopping": false
+}

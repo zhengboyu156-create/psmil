@@ -1,0 +1,84 @@
+{
+  "parent_psmil_commit": "60d77594e784a60dd4550aee1d2d9d1132da8de3",
+  "mgpath_source_commit": "ed703fd6e1ae200b4821d611ec895dd75ecf8219",
+  "PSM_slides": 1016,
+  "local_PLIP_feature_coverage": {
+    "5x": {
+      "h5_and_pt_present": 1016,
+      "missing": []
+    },
+    "10x": {
+      "h5_and_pt_present": 1016,
+      "missing": []
+    },
+    "20x": {
+      "h5_and_pt_present": 1016,
+      "missing": []
+    }
+  },
+  "GigaPath_release_coverage": "1007/1016; the other nine are present in local PLIP H5/PT caches and excluded only from the public GigaPath assets and mag table",
+  "magnification_source": {
+    "official_rows": 1043,
+    "inferred_40x_rows": 9,
+    "inferred_slide_ids": [
+      "TCGA-05-4384-01Z-00-DX1.CA68BF29-BBE3-4C8E-B48B-554431A9EE13",
+      "TCGA-05-4390-01Z-00-DX1.858E64DF-DD3E-4F43-B7C1-CE35B33F1C90",
+      "TCGA-05-4410-01Z-00-DX1.E5B66334-4949-4F45-9200-296B1A2F1AD5",
+      "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+      "TCGA-05-5420-01Z-00-DX1.8C253A99-44FD-48B6-AF31-D808CCB7DB1E",
+      "TCGA-05-5423-01Z-00-DX1.CCCF5FDB-ACAD-4D9D-80DF-556F0D6284AF",
+      "TCGA-05-5425-01Z-00-DX1.85865B2F-4888-43DD-A501-458BEFCF832B",
+      "TCGA-05-5429-01Z-00-DX1.20729065-FADA-4E43-98D7-AFA5FB4A0447",
+      "TCGA-05-5715-01Z-00-DX1.D3F0A1FA-2507-45FF-823F-F9981E62BB4C"
+    ]
+  },
+  "scale_mapping": "MGPATH 1024: local PLIP 10x for source 40x slides and 20x for source 20x slides; MGPATH 2048: local PLIP 5x for source 40x slides and 10x for source 20x slides",
+  "fold_sizes": {
+    "0": {
+      "train": 620,
+      "val": 192,
+      "test": 204
+    },
+    "1": {
+      "train": 616,
+      "val": 208,
+      "test": 192
+    },
+    "2": {
+      "train": 602,
+      "val": 206,
+      "test": 208
+    },
+    "3": {
+      "train": 604,
+      "val": 206,
+      "test": 206
+    },
+    "4": {
+      "train": 606,
+      "val": 204,
+      "test": 206
+    }
+  },
+  "feature_staging": {
+    "symlink": 2032
+  },
+  "graph_summary": {
+    "s": {
+      "slides": 1016,
+      "zero_edge_slides": 0,
+      "total_directed_edges": 16950090
+    },
+    "l": {
+      "slides": 1016,
+      "zero_edge_slides": 0,
+      "total_directed_edges": 4270922
+    }
+  },
+  "graph_construction": "MGPATH four-neighbor coordinate graph applied to same-slide local PLIP H5 features and coordinates. Neighbor spacing is selected from observed coordinate gaps nearest the MGPATH 1024/2048-scale patch size. Membership test correctly retains node index zero.",
+  "backbone": "MGPATH PLIP-only path with 512-d local PLIP image features and the pretrained PLIP text encoder",
+  "source_compatibility_adapter": "The pinned PLIP-only branch does not assign its image projector although forward uses it. External runner adds nn.Identity because inputs are already 512-d PLIP embeddings. Upstream files are unchanged.",
+  "augmentation": "Disabled in external runner because no augmented PLIP feature copies exist in the local cache",
+  "md5_column": "not_provided placeholder because PSM source has no MD5 and upstream drops null metadata; field is unused by model",
+  "status": "INPUTS_STAGED"
+}

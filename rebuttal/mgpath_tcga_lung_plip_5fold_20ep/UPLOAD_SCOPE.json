@@ -1,0 +1,10 @@
+{
+  "purpose": "Archive completed MGPATH-compatible PLIP five-fold TCGA lung run evidence",
+  "included": ["metrics", "per-slide predictions", "training logs", "input and run manifests", "magnification mapping", "run and summary scripts", "checksums", "README"],
+  "excluded": ["model weights", "raw slides", "feature tensors", "graph arrays", "third-party source archives", "remote credentials"],
+  "remote_run_state": "ALL_FOLDS_FINISHED",
+  "max_epochs": 20,
+  "early_stopping": false,
+  "test_slides_across_fixed_folds": 1016,
+  "note": "Five fixed cross-validation folds are not independent seed replicates. Nine slides had magnification inferred as 40x from coordinate metadata."
+}

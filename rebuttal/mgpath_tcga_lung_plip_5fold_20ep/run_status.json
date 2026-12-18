@@ -1,0 +1,9 @@
+{
+  "state": "ALL_FOLDS_FINISHED",
+  "updated": "2026-12-18T00:03:10+0800",
+  "folds": 5,
+  "slides": 1016,
+  "max_epochs": 20,
+  "early_stopping": false,
+  "results": "/root/autodl-tmp/mgpath_tcga_lung_plip_psm5fold_20ep/results"
+}

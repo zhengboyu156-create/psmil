@@ -1,0 +1,29 @@
+{
+  "completed_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_test_total_across_fixed_folds": 1016,
+  "folds_are_not_independent_seeds": true,
+  "mean_population_std": {
+    "auc": {
+      "mean": 0.9580914363480975,
+      "std": 0.007257230217898915
+    },
+    "balanced_accuracy": {
+      "mean": 0.9008962712534185,
+      "std": 0.01570233941338295
+    },
+    "macro_f1": {
+      "mean": 0.9004034244679209,
+      "std": 0.015608185596819181
+    },
+    "accuracy": {
+      "mean": 0.9005698209081989,
+      "std": 0.015435085852447043
+    }
+  }
+}
