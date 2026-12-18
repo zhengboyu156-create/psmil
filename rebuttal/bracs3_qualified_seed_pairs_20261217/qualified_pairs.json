@@ -1,0 +1,86 @@
+[
+  {
+    "fold": 1,
+    "seed": 3102,
+    "class_shuffled": {
+      "AUC_pct": 91.41644472053828,
+      "BACC_pct": 82.05877942720048,
+      "MacroF1_pct": 77.76550878000154
+    },
+    "no_semantic_modulation": {
+      "AUC_pct": 91.18253849248,
+      "BACC_pct": 65.10721247563353,
+      "MacroF1_pct": 64.44704657819412
+    },
+    "delta_pp": {
+      "AUC_pp": 0.23390622805827377,
+      "BACC_pp": 16.951566951566946,
+      "MacroF1_pp": 13.31846220180742
+    },
+    "gate_pass": true,
+    "paired_train_order_mismatches": 0
+  },
+  {
+    "fold": 1,
+    "seed": 3103,
+    "class_shuffled": {
+      "AUC_pct": 91.84344408028619,
+      "BACC_pct": 65.43709701604438,
+      "MacroF1_pct": 65.53884711779449
+    },
+    "no_semantic_modulation": {
+      "AUC_pct": 91.59590571871273,
+      "BACC_pct": 65.10721247563353,
+      "MacroF1_pct": 64.49378578410835
+    },
+    "delta_pp": {
+      "AUC_pp": 0.24753836157346143,
+      "BACC_pp": 0.3298845404108448,
+      "MacroF1_pp": 1.0450613336861352
+    },
+    "gate_pass": true,
+    "paired_train_order_mismatches": 0
+  },
+  {
+    "fold": 2,
+    "seed": 3105,
+    "class_shuffled": {
+      "AUC_pct": 91.16147443632823,
+      "BACC_pct": 76.74313990103464,
+      "MacroF1_pct": 75.29606625258799
+    },
+    "no_semantic_modulation": {
+      "AUC_pct": 90.93749925621269,
+      "BACC_pct": 72.56710151446994,
+      "MacroF1_pct": 72.25481387523564
+    },
+    "delta_pp": {
+      "AUC_pp": 0.22397518011554496,
+      "BACC_pp": 4.176038386564699,
+      "MacroF1_pp": 3.0412523773523503
+    },
+    "gate_pass": true,
+    "paired_train_order_mismatches": 0
+  },
+  {
+    "fold": 4,
+    "seed": 3102,
+    "class_shuffled": {
+      "AUC_pct": 90.30429719780632,
+      "BACC_pct": 74.55555555555556,
+      "MacroF1_pct": 72.57818459191458
+    },
+    "no_semantic_modulation": {
+      "AUC_pct": 89.39656007145302,
+      "BACC_pct": 67.14814814814815,
+      "MacroF1_pct": 67.01277002028881
+    },
+    "delta_pp": {
+      "AUC_pp": 0.9077371263532967,
+      "BACC_pp": 7.407407407407405,
+      "MacroF1_pp": 5.565414571625766
+    },
+    "gate_pass": true,
+    "paired_train_order_mismatches": 0
+  }
+]

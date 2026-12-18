@@ -1,0 +1,366 @@
+
+          ++++++++++++++++++++++++++++++++++++++++++++++++++
+          +                                                +
+          +          TPPR-MIL TRAINING CONSOLE             +
+          +                                                +
+          +              .----------------.                +
+          +             /  5x  10x  20x   \               +
+          +            |   adaptive MIL    |               +
+          +             \  slide fusion   /                +
+          +              '----------------'                +
+          +                                                +
+          +        exp: BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105
+          +      model: ThreeBranchABMIL_TEXT
+          +       task: task_bracs_multires_3class
+          +       seed: 3105    folds: 2..3
+          +                                                +
+          ++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Load Dataset
+split_dir:  D:\bracs7\TTTT\TPPR-MIL - plip\splits\task_bracs_multires_3class_100
+################# Settings ###################
+num_splits:  5
+k_start:  2
+k_end:  3
+task:  task_bracs_multires_3class
+max_epochs:  20
+results_dir:  D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation
+lr:  0.0002
+experiment:  BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105
+reg:  1e-05
+label_frac:  1.0
+bag_loss:  ce
+seed:  3105
+model_type:  ThreeBranchABMIL_TEXT
+mode:  multi_res
+model_size:  small
+use_drop_out:  False
+weighted_sample:  False
+opt:  adam
+use_zoom_level:  small
+csv_path:  D:\bracs7\TTTT\TPPR-MIL - plip\dataset_csv\bracs3_master.csv
+multires_preset:  5_10_20
+feat_dim:  512
+text_feat_dim:  512
+split_dir:  D:\bracs7\TTTT\TPPR-MIL - plip\splits\task_bracs_multires_3class_100
+
+Training Fold 2!
+[Debug] Logging enabled: D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\debug_logs\fold_2
+
+-------------------------- Fold 2  train 428  val 53 ---------------------------
+[ABMIL_TEXT] Loaded text prototypes from D:\psmil\assets\text\bracs3_seed_screen\base_5x.pt, shape=torch.Size([3, 512])
+[ABMIL_TEXT] Loaded text prototypes from D:\psmil\assets\text\bracs3_seed_screen\base_10x.pt, shape=torch.Size([3, 512])
+[ABMIL_TEXT] Loaded text prototypes from D:\psmil\assets\text\bracs3_seed_screen\base_20x.pt, shape=torch.Size([3, 512])
+
+[EarlyStopping] es_metric=auc[ThreeBranchABMIL_TEXT] Class weights (inv-freq, normed): [0.5794485211372375, 1.6567331552505493, 0.7638185024261475]
+[ThreeBranchABMIL_TEXT] Label distribution: {0: 203, 1: 71, 2: 154}
+
+©¤©¤©¤ train E00 ©¤©¤©¤  loss 1.3484  ©ª ce 0.9018  ©ª aux 0.9925  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E00 train  loss 1.3484 ©ª acc 75.0% ©ª   c0 92.1%    c1 12.7%    c2 81.2%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E00 val    AUC 0.8643 ¡ø ©ª F1 0.5567 ¡ø ©ª BA 0.5634 ¡ø ©ª acc 69.8% ©ª loss 1.9942
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e0.json
+©¤©¤©¤ val  E00 ©¤©¤©¤  loss 1.9942¡À3.4188  ©ª ce 1.3452  ©ª aux 1.4423  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=1
+Checkpoint saved: loss=1.994199, AUC=0.8643, F1=0.5567, epoch=0
+[CKPT_LOSS] epoch=0 val_loss=1.994199  -> saved
+Checkpoint saved: loss=1.994199, AUC=0.8643, F1=0.5567, epoch=0
+[CKPT_AUC]  epoch=0 val_auc=0.8643   -> saved
+Checkpoint saved: loss=1.994199, AUC=0.8643, F1=0.5567, epoch=0
+[CKPT_ACC]  epoch=0 val_acc=0.6981   -> saved
+Checkpoint saved: loss=1.994199, AUC=0.8643, F1=0.5567, epoch=0
+[CKPT_F1]   epoch=0 val_f1=0.5567     -> saved
+Checkpoint saved: loss=1.994199, AUC=0.8643, F1=0.5567, epoch=0
+[CHECKPOINT_SELECTION] metric=auc epoch=0 val_loss=1.994199 val_auc=0.8643 val_f1=0.5567 es_score=0.8643 (initial) checkpoint_path=D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\s_2_checkpoint.pt selection_source=validation test_used_for_checkpoint_selection=NO
+
+©¤©¤©¤ train E01 ©¤©¤©¤  loss 1.0854  ©ª ce 0.7085  ©ª aux 0.8375  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E01 train  loss 1.0854 ©ª acc 81.3% ©ª   c0 91.1%    c1 32.4%    c2 90.9%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E01 val    AUC 0.8857 ¡ø ©ª F1 0.6244 ¡ø ©ª BA 0.6335 ¡ø ©ª acc 77.4% ©ª loss 1.5207
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e1.json
+©¤©¤©¤ val  E01 ©¤©¤©¤  loss 1.5207¡À2.8048  ©ª ce 1.0181  ©ª aux 1.1169  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+Checkpoint saved: loss=1.520677, AUC=0.8857, F1=0.6244, epoch=1
+[CKPT_LOSS] epoch=1 val_loss=1.520677  -> saved
+Checkpoint saved: loss=1.520677, AUC=0.8857, F1=0.6244, epoch=1
+[CKPT_AUC]  epoch=1 val_auc=0.8857   -> saved
+Checkpoint saved: loss=1.520677, AUC=0.8857, F1=0.6244, epoch=1
+[CKPT_ACC]  epoch=1 val_acc=0.7736   -> saved
+Checkpoint saved: loss=1.520677, AUC=0.8857, F1=0.6244, epoch=1
+[CKPT_F1]   epoch=1 val_f1=0.6244     -> saved
+Checkpoint saved: loss=1.520677, AUC=0.8857, F1=0.6244, epoch=1
+Best auc improved: 0.8857 | best_auc=0.8857, best_f1=0.6244
+[CHECKPOINT_SELECTION] metric=auc epoch=1 val_loss=1.520677 val_auc=0.8857 val_f1=0.6244 es_score=0.8857 best_score=0.8857 checkpoint_path=D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\s_2_checkpoint.pt selection_source=validation test_used_for_checkpoint_selection=NO
+
+©¤©¤©¤ train E02 ©¤©¤©¤  loss 0.9819  ©ª ce 0.6347  ©ª aux 0.7717  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E02 train  loss 0.9819 ©ª acc 83.2% ©ª   c0 92.1%    c1 39.4%    c2 91.6%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E02 val    AUC 0.8666 ©ª F1 0.5441 ©ª BA 0.5698 ©ª acc 71.7% ©ª loss 1.9673
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e2.json
+©¤©¤©¤ val  E02 ©¤©¤©¤  loss 1.9673¡À4.1564  ©ª ce 1.3291  ©ª aux 1.4182  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=2  [WARN] margin>10=2
+EarlyStopping counter: 1 out of 12 (best_auc=0.8857, cur=0.8666)
+
+©¤©¤©¤ train E03 ©¤©¤©¤  loss 0.7852  ©ª ce 0.4969  ©ª aux 0.6406  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E03 train  loss 0.7852 ©ª acc 85.3% ©ª   c0 91.6%    c1 52.1%    c2 92.2%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E03 val    AUC 0.8876 ¡ø ©ª F1 0.6283 ¡ø ©ª BA 0.6377 ¡ø ©ª acc 77.4% ©ª loss 2.4078
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e3.json
+©¤©¤©¤ val  E03 ©¤©¤©¤  loss 2.4078¡À4.9089  ©ª ce 1.6325  ©ª aux 1.7229  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=7  [WARN] margin>10=7
+Checkpoint saved: loss=2.407801, AUC=0.8876, F1=0.6283, epoch=3
+[CKPT_AUC]  epoch=3 val_auc=0.8876   -> saved
+Checkpoint saved: loss=2.407801, AUC=0.8876, F1=0.6283, epoch=3
+[CKPT_F1]   epoch=3 val_f1=0.6283     -> saved
+Checkpoint saved: loss=2.407801, AUC=0.8876, F1=0.6283, epoch=3
+Best auc improved: 0.8876 | best_auc=0.8876, best_f1=0.6283
+[CHECKPOINT_SELECTION] metric=auc epoch=3 val_loss=2.407801 val_auc=0.8876 val_f1=0.6283 es_score=0.8876 best_score=0.8876 checkpoint_path=D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\s_2_checkpoint.pt selection_source=validation test_used_for_checkpoint_selection=NO
+
+©¤©¤©¤ train E04 ©¤©¤©¤  loss 0.8256  ©ª ce 0.5231  ©ª aux 0.6723  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E04 train  loss 0.8256 ©ª acc 87.6% ©ª   c0 93.6%    c1 57.7%    c2 93.5%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E04 val    AUC 0.9000 ¡ø ©ª F1 0.6478 ¡ø ©ª BA 0.6439 ¡ø ©ª acc 75.5% ©ª loss 1.4855
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e4.json
+©¤©¤©¤ val  E04 ©¤©¤©¤  loss 1.4855¡À2.9400  ©ª ce 0.9877  ©ª aux 1.1063  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=1  [WARN] margin>10=1
+Checkpoint saved: loss=1.485547, AUC=0.9000, F1=0.6478, epoch=4
+[CKPT_LOSS] epoch=4 val_loss=1.485547  -> saved
+Checkpoint saved: loss=1.485547, AUC=0.9000, F1=0.6478, epoch=4
+[CKPT_AUC]  epoch=4 val_auc=0.9000   -> saved
+Checkpoint saved: loss=1.485547, AUC=0.9000, F1=0.6478, epoch=4
+[CKPT_F1]   epoch=4 val_f1=0.6478     -> saved
+Checkpoint saved: loss=1.485547, AUC=0.9000, F1=0.6478, epoch=4
+Best auc improved: 0.9000 | best_auc=0.9000, best_f1=0.6478
+[CHECKPOINT_SELECTION] metric=auc epoch=4 val_loss=1.485547 val_auc=0.9000 val_f1=0.6478 es_score=0.9000 best_score=0.9000 checkpoint_path=D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\s_2_checkpoint.pt selection_source=validation test_used_for_checkpoint_selection=NO
+
+©¤©¤©¤ train E05 ©¤©¤©¤  loss 0.7002  ©ª ce 0.4263  ©ª aux 0.6087  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E05 train  loss 0.7002 ©ª acc 90.0% ©ª   c0 96.1%    c1 64.8%    c2 93.5%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E05 val    AUC 0.8897 ©ª F1 0.6941 ¡ø ©ª BA 0.7017 ¡ø ©ª acc 73.6% ©ª loss 1.2746
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e5.json
+©¤©¤©¤ val  E05 ©¤©¤©¤  loss 1.2746¡À2.6897  ©ª ce 0.7613  ©ª aux 1.1407  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=3  [WARN] margin>10=1
+Checkpoint saved: loss=1.274636, AUC=0.8897, F1=0.6941, epoch=5
+[CKPT_LOSS] epoch=5 val_loss=1.274636  -> saved
+Checkpoint saved: loss=1.274636, AUC=0.8897, F1=0.6941, epoch=5
+[CKPT_F1]   epoch=5 val_f1=0.6941     -> saved
+EarlyStopping counter: 1 out of 12 (best_auc=0.9000, cur=0.8897)
+
+©¤©¤©¤ train E06 ©¤©¤©¤  loss 0.5394  ©ª ce 0.3161  ©ª aux 0.4963  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E06 train  loss 0.5394 ©ª acc 90.2% ©ª   c0 93.6%    c1 73.2%    c2 93.5%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E06 val    AUC 0.8903 ©ª F1 0.6603 ©ª BA 0.6572 ©ª acc 77.4% ©ª loss 1.8613
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e6.json
+©¤©¤©¤ val  E06 ©¤©¤©¤  loss 1.8613¡À3.8663  ©ª ce 1.1973  ©ª aux 1.4756  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=3  [WARN] margin>10=10
+EarlyStopping counter: 2 out of 12 (best_auc=0.9000, cur=0.8903)
+
+©¤©¤©¤ train E07 ©¤©¤©¤  loss 0.4865  ©ª ce 0.2683  ©ª aux 0.4847  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E07 train  loss 0.4865 ©ª acc 91.1% ©ª   c0 95.1%    c1 71.8%    c2 94.8%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E07 val    AUC 0.8963 ©ª F1 0.6772 ©ª BA 0.6748 ©ª acc 79.2% ©ª loss 1.7964
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e7.json
+©¤©¤©¤ val  E07 ©¤©¤©¤  loss 1.7964¡À3.5979  ©ª ce 1.1497  ©ª aux 1.4371  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=3  [WARN] margin>10=3
+Checkpoint saved: loss=1.796368, AUC=0.8963, F1=0.6772, epoch=7
+[CKPT_ACC]  epoch=7 val_acc=0.7925   -> saved
+EarlyStopping counter: 3 out of 12 (best_auc=0.9000, cur=0.8963)
+
+©¤©¤©¤ train E08 ©¤©¤©¤  loss 0.4336  ©ª ce 0.2374  ©ª aux 0.4360  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E08 train  loss 0.4336 ©ª acc 93.7% ©ª   c0 97.0%    c1 73.2%    c2 98.7%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E08 val    AUC 0.9074 ¡ø ©ª F1 0.7042 ¡ø ©ª BA 0.7004 ©ª acc 77.4% ©ª loss 1.5388
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e8.json
+©¤©¤©¤ val  E08 ©¤©¤©¤  loss 1.5388¡À3.1246  ©ª ce 0.9672  ©ª aux 1.2703  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=5  [WARN] margin>10=7
+Checkpoint saved: loss=1.538790, AUC=0.9074, F1=0.7042, epoch=8
+[CKPT_AUC]  epoch=8 val_auc=0.9074   -> saved
+Checkpoint saved: loss=1.538790, AUC=0.9074, F1=0.7042, epoch=8
+[CKPT_F1]   epoch=8 val_f1=0.7042     -> saved
+Checkpoint saved: loss=1.538790, AUC=0.9074, F1=0.7042, epoch=8
+Best auc improved: 0.9074 | best_auc=0.9074, best_f1=0.7042
+[CHECKPOINT_SELECTION] metric=auc epoch=8 val_loss=1.538790 val_auc=0.9074 val_f1=0.7042 es_score=0.9074 best_score=0.9074 checkpoint_path=D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\s_2_checkpoint.pt selection_source=validation test_used_for_checkpoint_selection=NO
+
+©¤©¤©¤ train E09 ©¤©¤©¤  loss 0.2965  ©ª ce 0.1462  ©ª aux 0.3339  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E09 train  loss 0.2965 ©ª acc 95.8% ©ª   c0 97.5%    c1 85.9%    c2 98.1%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E09 val    AUC 0.9122 ¡ø ©ª F1 0.6317 ©ª BA 0.6264 ©ª acc 73.6% ©ª loss 2.0323
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e9.json
+©¤©¤©¤ val  E09 ©¤©¤©¤  loss 2.0323¡À4.2807  ©ª ce 1.2895  ©ª aux 1.6505  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=5  [WARN] margin>10=5
+Checkpoint saved: loss=2.032266, AUC=0.9122, F1=0.6317, epoch=9
+[CKPT_AUC]  epoch=9 val_auc=0.9122   -> saved
+Checkpoint saved: loss=2.032266, AUC=0.9122, F1=0.6317, epoch=9
+Best auc improved: 0.9122 | best_auc=0.9122, best_f1=0.7042
+[CHECKPOINT_SELECTION] metric=auc epoch=9 val_loss=2.032266 val_auc=0.9122 val_f1=0.6317 es_score=0.9122 best_score=0.9122 checkpoint_path=D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\s_2_checkpoint.pt selection_source=validation test_used_for_checkpoint_selection=NO
+
+©¤©¤©¤ train E10 ©¤©¤©¤  loss 0.2360  ©ª ce 0.1134  ©ª aux 0.2723  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E10 train  loss 0.2360 ©ª acc 97.2% ©ª   c0 98.0%    c1 93.0%    c2 98.1%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E10 val    AUC 0.8983 ©ª F1 0.6478 ©ª BA 0.6439 ©ª acc 75.5% ©ª loss 2.2104
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e10.json
+©¤©¤©¤ val  E10 ©¤©¤©¤  loss 2.2104¡À4.6902  ©ª ce 1.4498  ©ª aux 1.6903  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=6  [WARN] margin>10=7
+EarlyStopping counter: 1 out of 12 (best_auc=0.9122, cur=0.8983)
+
+©¤©¤©¤ train E11 ©¤©¤©¤  loss 0.1951  ©ª ce 0.0876  ©ª aux 0.2389  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E11 train  loss 0.1951 ©ª acc 96.5% ©ª   c0 97.5%    c1 91.5%    c2 97.4%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E11 val    AUC 0.9086 ©ª F1 0.6317 ©ª BA 0.6264 ©ª acc 73.6% ©ª loss 2.0628
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e11.json
+©¤©¤©¤ val  E11 ©¤©¤©¤  loss 2.0628¡À4.3591  ©ª ce 1.3441  ©ª aux 1.5971  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=6  [WARN] margin>10=8
+EarlyStopping counter: 2 out of 12 (best_auc=0.9122, cur=0.9086)
+
+©¤©¤©¤ train E12 ©¤©¤©¤  loss 0.1359  ©ª ce 0.0559  ©ª aux 0.1777  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E12 train  loss 0.1359 ©ª acc 98.4% ©ª   c0 98.5%    c1 97.2%    c2 98.7%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E12 val    AUC 0.9045 ©ª F1 0.6478 ©ª BA 0.6439 ©ª acc 75.5% ©ª loss 2.1565
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e12.json
+©¤©¤©¤ val  E12 ©¤©¤©¤  loss 2.1565¡À4.6296  ©ª ce 1.4058  ©ª aux 1.6683  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=7  [WARN] margin>10=8
+EarlyStopping counter: 3 out of 12 (best_auc=0.9122, cur=0.9045)
+
+©¤©¤©¤ train E13 ©¤©¤©¤  loss 0.1040  ©ª ce 0.0385  ©ª aux 0.1456  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E13 train  loss 0.1040 ©ª acc 99.1% ©ª   c0 99.5%    c1 98.6%    c2 98.7%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E13 val    AUC 0.9077 ©ª F1 0.6873 ©ª BA 0.6809 ©ª acc 77.4% ©ª loss 1.6810
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e13.json
+©¤©¤©¤ val  E13 ©¤©¤©¤  loss 1.6810¡À3.7115  ©ª ce 1.0917  ©ª aux 1.3095  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=5  [WARN] margin>10=8
+EarlyStopping counter: 4 out of 12 (best_auc=0.9122, cur=0.9077)
+
+©¤©¤©¤ train E14 ©¤©¤©¤  loss 0.0787  ©ª ce 0.0269  ©ª aux 0.1152  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E14 train  loss 0.0787 ©ª acc 99.3% ©ª   c0 99.5%    c1 98.6%    c2 99.4%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E14 val    AUC 0.9024 ©ª F1 0.7388 ¡ø ©ª BA 0.7375 ¡ø ©ª acc 79.2% ©ª loss 1.7642
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e14.json
+©¤©¤©¤ val  E14 ©¤©¤©¤  loss 1.7642¡À3.9043  ©ª ce 1.1444  ©ª aux 1.3774  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=5  [WARN] margin>10=7
+Checkpoint saved: loss=1.764206, AUC=0.9024, F1=0.7388, epoch=14
+[CKPT_F1]   epoch=14 val_f1=0.7388     -> saved
+EarlyStopping counter: 5 out of 12 (best_auc=0.9122, cur=0.9024)
+
+©¤©¤©¤ train E15 ©¤©¤©¤  loss 0.0663  ©ª ce 0.0216  ©ª aux 0.0994  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E15 train  loss 0.0663 ©ª acc 99.5% ©ª   c0 99.5%    c1 100.0%    c2 99.4%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E15 val    AUC 0.9071 ©ª F1 0.6873 ©ª BA 0.6809 ©ª acc 77.4% ©ª loss 1.9725
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e15.json
+©¤©¤©¤ val  E15 ©¤©¤©¤  loss 1.9725¡À4.3957  ©ª ce 1.2851  ©ª aux 1.5273  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=5  [WARN] margin>10=8
+EarlyStopping counter: 6 out of 12 (best_auc=0.9122, cur=0.9071)
+
+©¤©¤©¤ train E16 ©¤©¤©¤  loss 0.0589  ©ª ce 0.0204  ©ª aux 0.0856  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E16 train  loss 0.0589 ©ª acc 99.5% ©ª   c0 99.5%    c1 100.0%    c2 99.4%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E16 val    AUC 0.9092 ©ª F1 0.6873 ©ª BA 0.6809 ©ª acc 77.4% ©ª loss 1.8222
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e16.json
+©¤©¤©¤ val  E16 ©¤©¤©¤  loss 1.8222¡À4.1144  ©ª ce 1.1973  ©ª aux 1.3886  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=6  [WARN] margin>10=8
+EarlyStopping counter: 7 out of 12 (best_auc=0.9122, cur=0.9092)
+
+©¤©¤©¤ train E17 ©¤©¤©¤  loss 0.0498  ©ª ce 0.0169  ©ª aux 0.0731  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E17 train  loss 0.0498 ©ª acc 99.5% ©ª   c0 99.5%    c1 100.0%    c2 99.4%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E17 val    AUC 0.9114 ©ª F1 0.6873 ©ª BA 0.6809 ©ª acc 77.4% ©ª loss 1.8987
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e17.json
+©¤©¤©¤ val  E17 ©¤©¤©¤  loss 1.8987¡À4.3148  ©ª ce 1.2493  ©ª aux 1.4430  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=5  [WARN] margin>10=8
+EarlyStopping counter: 8 out of 12 (best_auc=0.9122, cur=0.9114)
+
+©¤©¤©¤ train E18 ©¤©¤©¤  loss 0.0467  ©ª ce 0.0153  ©ª aux 0.0697  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E18 train  loss 0.0467 ©ª acc 99.5% ©ª   c0 99.5%    c1 100.0%    c2 99.4%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E18 val    AUC 0.9095 ©ª F1 0.6873 ©ª BA 0.6809 ©ª acc 77.4% ©ª loss 1.8881
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e18.json
+©¤©¤©¤ val  E18 ©¤©¤©¤  loss 1.8881¡À4.2643  ©ª ce 1.2439  ©ª aux 1.4315  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=6  [WARN] margin>10=7
+EarlyStopping counter: 9 out of 12 (best_auc=0.9122, cur=0.9095)
+
+©¤©¤©¤ train E19 ©¤©¤©¤  loss 0.0441  ©ª ce 0.0150  ©ª aux 0.0649  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450
+F2 E19 train  loss 0.0441 ©ª acc 99.5% ©ª   c0 99.5%    c1 100.0%    c2 99.4%
+
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+F2 E19 val    AUC 0.9100 ©ª F1 0.6873 ©ª BA 0.6809 ©ª acc 77.4% ©ª loss 1.9105
+   Confusion Matrix  F2 E19   
++----------------------------+
+| true \ pred | c0 | c1 | c2 |
+|-------------+----+----+----|
+| c0 (25)     | 23 |  2 |  0 |
+| c1 (9)      |  5 |  3 |  1 |
+| c2 (19)     |  1 |  3 | 15 |
++----------------------------+
+  [saved] D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_metrics_s2_e19.json
+©¤©¤©¤ val  E19 ©¤©¤©¤  loss 1.9105¡À4.3073  ©ª ce 1.2582  ©ª aux 1.4494  ©ª allwrong 0.0000@0.00%  ©ª maplite 0.0000  ©ª aux_lam 0.450  [WARN] overconf=6  [WARN] margin>10=8
+EarlyStopping counter: 10 out of 12 (best_auc=0.9122, cur=0.9100)
+[LOAD_BEST_CHECKPOINT] epoch=9 es_metric=auc best_score=0.9121910539867196 val_auc=0.9121910539867196 val_f1=0.631729055258467 checkpoint_selection_source=validation test_used_for_selection=False
+--------------------------------- Fold 2  Best ---------------------------------
+  AUC    0.9122  @ E09
+  F1     0.7388  @ E14
+  BalAcc 0.7375  @ E14
+©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
+
+  Saved val paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_paper_metrics_s2.json
+  Saved val detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_detailed_preds_s2.json
+
+  Saved test paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_paper_metrics_s2.json
+  Saved test detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_detailed_preds_s2.json
+[LOAD_CKPT_AUC] epoch=9 val_loss=2.032266 val_auc=0.9122 val_f1=0.6317  (best val_auc)
+
+  Saved val_auc paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_auc_paper_metrics_s2.json
+  Saved val_auc detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_auc_detailed_preds_s2.json
+
+  Saved test_auc paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_auc_paper_metrics_s2.json
+  Saved test_auc detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_auc_detailed_preds_s2.json
+[LOAD_CKPT_LOSS] epoch=5 val_loss=1.274636 val_auc=0.8897 val_f1=0.6941  (????val_loss)
+
+  Saved val_loss paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_loss_paper_metrics_s2.json
+  Saved val_loss detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_loss_detailed_preds_s2.json
+
+  Saved test_loss paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_loss_paper_metrics_s2.json
+  Saved test_loss detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_loss_detailed_preds_s2.json
+[LOAD_CKPT_ACC] epoch=7 val_loss=1.796368 val_auc=0.8963 val_f1=0.6772  (????val_acc)
+
+  Saved val_acc paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_acc_paper_metrics_s2.json
+  Saved val_acc detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_acc_detailed_preds_s2.json
+
+  Saved test_acc paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_acc_paper_metrics_s2.json
+  Saved test_acc detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_acc_detailed_preds_s2.json
+[LOAD_CKPT_F1] epoch=14 val_loss=1.764206 val_auc=0.9024 val_f1=0.7388  (????val_f1)
+
+  Saved val_f1 paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_f1_paper_metrics_s2.json
+  Saved val_f1 detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\val_f1_detailed_preds_s2.json
+
+  Saved test_f1 paper metrics ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_f1_paper_metrics_s2.json
+  Saved test_f1 detailed predictions ??D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105\test_f1_detailed_preds_s2.json
+
+================================================================================
+  Fold 2 ????Checkpoint ?????????
+--------------------------------------------------------------------------------
+  ???           best_loss     best_auc     best_acc      best_f1
+--------------------------------------------------------------------------------
+  Test AUC         0.9092       0.9094       0.9115       0.9062
+  Test F1m         0.7640       0.7225       0.7393       0.7360
+  Test SCORE       0.8366       0.8160       0.8254       0.8211
+  Test F1w         0.8162       0.7870       0.8025       0.7921
+  Test BACC        0.7916       0.7257       0.7432       0.7499
+================================================================================
+
+  >>> Validation-selected checkpoint: best_auc (selection metric = auc, test AUC = 0.9094, test F1m = 0.7225)
+
+Val error: 0.2642, ROC AUC: 0.9122, F1: 0.6317, Patch error: 0.0000, Patch F1: 0.0000
+Test error: 0.2222, ROC AUC: 0.9094, F1: 0.7225, Patch error: 0.0000, Patch F1: 0.0000
+
+15:55:05 | ======================================================================
+15:55:05 | 1-fold summary
+15:55:05 | ======================================================================
+15:55:05 |   acc         : 0.7778 +/- 0.0000  (0.7778)
+15:55:05 |   bal_acc     : 0.7257 +/- 0.0000  (0.7257)
+15:55:05 |   f1_macro    : 0.7225 +/- 0.0000  (0.7225)
+15:55:05 |   f1_weighted : 0.7870 +/- 0.0000  (0.7870)
+15:55:05 |   auc_macro   : 0.9094 +/- 0.0000  (0.9094)
+15:55:05 | 
+15:55:05 | Results saved to D:\psmil\runs\bracs3_seed_screen_folds1_4_seeds3101_3105_predeclared_20261217_local_serial_traced\runs\fold2_seed3105\no_semantic_modulation\BRACS3_NO_SEMANTIC_MODULATION_FOLD2_SEED3105_s3105
+finished!
+end script

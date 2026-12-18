@@ -1,0 +1,129 @@
+{
+  "created_utc": "2026-12-17T06:54:10+00:00",
+  "dataset": "BRACS3 CONCH",
+  "master_rows": 535,
+  "folds": [
+    {
+      "fold": 1,
+      "counts": {
+        "train": 428,
+        "val": 53,
+        "test": 54
+      },
+      "union_n": 535,
+      "split_sha256": "c1ab7116bbfba59ccbb3eb4c12696f65f512aa7280cb58904204bfab2d697b8a"
+    },
+    {
+      "fold": 2,
+      "counts": {
+        "train": 428,
+        "val": 53,
+        "test": 54
+      },
+      "union_n": 535,
+      "split_sha256": "332731d898c3aabbc8260ef18cd13258919ec7a0fe6f2251486e75db2eaa6c54"
+    },
+    {
+      "fold": 3,
+      "counts": {
+        "train": 428,
+        "val": 53,
+        "test": 54
+      },
+      "union_n": 535,
+      "split_sha256": "e0d19e9328a5184b1b7482a7dae12e93bd7081a1a5a9f0c4f8b40de4a9c5af98"
+    },
+    {
+      "fold": 4,
+      "counts": {
+        "train": 428,
+        "val": 53,
+        "test": 54
+      },
+      "union_n": 535,
+      "split_sha256": "b9c6730b77cbd3fcb10101dd79e451b87b27fab3463e4628822c00cb64efd2c3"
+    }
+  ],
+  "tensors": [
+    {
+      "path": "D:\\psmil\\assets\\text\\bracs3_seed_screen\\base_5x.pt",
+      "bytes": 20227,
+      "sha256": "02e672886962bf8bd2517559d4aa13f85bdd68e0f34101d112128d6628608db0"
+    },
+    {
+      "path": "D:\\psmil\\assets\\text\\bracs3_seed_screen\\base_10x.pt",
+      "bytes": 20234,
+      "sha256": "5708cb41fc523cb17def05a81202e3c0a3158f24720f45e94c056562e4bfcdcc"
+    },
+    {
+      "path": "D:\\psmil\\assets\\text\\bracs3_seed_screen\\base_20x.pt",
+      "bytes": 20234,
+      "sha256": "c6e30643b008f6a9e7d4a9f7c787237768e781c35ea9ed93cd8bb3defd51a9ab"
+    },
+    {
+      "path": "D:\\psmil\\assets\\text\\bracs3_seed_screen\\class_shuffled_5x.pt",
+      "bytes": 7721,
+      "sha256": "3ab161ea3c0f868b81b47e653b79a8fd493f2d4f552bf82db18534fdb18c404e"
+    },
+    {
+      "path": "D:\\psmil\\assets\\text\\bracs3_seed_screen\\class_shuffled_10x.pt",
+      "bytes": 7721,
+      "sha256": "222f849f3bcfa852cec9f45307d67c50939a5ea5e12c827b171c32605e2f8ebe"
+    },
+    {
+      "path": "D:\\psmil\\assets\\text\\bracs3_seed_screen\\class_shuffled_20x.pt",
+      "bytes": 7721,
+      "sha256": "715fed6185743328b6c392d414bcbed4279418a421ff58867e1830c95a925501"
+    }
+  ],
+  "source_main_sha256": "452c751871919560a71512d0025e63f2e9a501532da0e15301a4a2c15b2242eb",
+  "source_core_utils_sha256": "1d2854ff857b8f2ec9de2310825a655ce5f033bd722dd345f09800e72971a88d",
+  "source_utils_sha256": "f22dc8f01e2fe2580f34ca21ffed08a0a495601575ba7fa88a272a0e8c727071",
+  "source_model_sha256": "589609838b8fcb48f94f76f84d8c9bc37c0343c099d99bcd2c9aa70f06ca9058",
+  "train_order_trace": "RandomSampler indices hashed per epoch by a wrapper that yields the same indices unchanged",
+  "python": "D:\\psmil\\.venv\\Scripts\\python.exe",
+  "python_version": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+  "torch_cuda": "2.7.1+cu128 True NVIDIA GeForce RTX 5070 Ti",
+  "full_ceiling_pct": {
+    "AUC": 94.14,
+    "BACC": 83.53,
+    "Macro-F1": 81.46
+  },
+  "seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105
+  ],
+  "conditions": [
+    "Class-shuffled Semantic",
+    "No Semantic Modulation"
+  ],
+  "selection_metric": "validation AUC",
+  "max_epochs": 20,
+  "early_stopping": true,
+  "config_ignored_fields": [],
+  "checks": [
+    {
+      "path": "D:\\psmil\\source\\TPPR-MIL11\\main.py",
+      "exists": true
+    },
+    {
+      "path": "D:\\psmil\\.venv\\Scripts\\python.exe",
+      "exists": true
+    },
+    {
+      "path": "D:\\bracs7\\TTTT\\TPPR-MIL - plip\\dataset_csv\\bracs3_master.csv",
+      "exists": true
+    },
+    {
+      "path": "D:\\bracs7\\TTTT\\TPPR-MIL - plip\\splits\\task_bracs_multires_3class_100",
+      "exists": true
+    },
+    {
+      "path": "D:\\数据---------------------------------------------------------------------\\bracs\\bracs-conch",
+      "exists": true
+    }
+  ]
+}
