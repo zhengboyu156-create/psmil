@@ -43,3 +43,7 @@ This is a MGPATH-compatible PLIP baseline using a pinned code branch and documen
 - `UPLOAD_SCOPE.json`: file inclusion and exclusion record.
 
 No model weights, raw slides, feature tensors, graph arrays, or third-party source archives are included.
+
+## Storage migration
+
+After training completed, the full remote run directory was moved to `/mnt/b-2/mgpath_tcga_lung_plip_psm5fold_20ep` at the user's request. The source under `/root/autodl-tmp` was removed after rsync returned exit code 0 and five key result and provenance files matched byte-for-byte. Transfer details are recorded in `MIGRATION_RECORD.md`. The original `run_status.json` retains the training-time result path.
