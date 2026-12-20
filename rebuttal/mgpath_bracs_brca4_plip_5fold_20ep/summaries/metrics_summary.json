@@ -1,0 +1,77 @@
+{
+  "aggregation_note": "Fold mean and sample SD are descriptive across the supplied fixed folds; not independent-seed uncertainty.",
+  "metric_definitions": {
+    "accuracy": "top-1 accuracy",
+    "balanced_accuracy": "macro recall",
+    "macro_f1": "unweighted macro F1",
+    "macro_auc_ovr": "unweighted one-vs-rest macro ROC AUC"
+  },
+  "datasets": {
+    "BRACS3": {
+      "n_folds": 5,
+      "fold_sizes": [
+        54,
+        54,
+        54,
+        54,
+        54
+      ],
+      "mean": {
+        "accuracy": 0.674074074074074,
+        "balanced_accuracy": 0.5734631878842406,
+        "macro_f1": 0.5636221604229814,
+        "macro_auc_ovr": 0.8182954424860881
+      },
+      "sample_sd": {
+        "accuracy": 0.053351334410696026,
+        "balanced_accuracy": 0.05335206060173773,
+        "macro_f1": 0.07711013814132917,
+        "macro_auc_ovr": 0.018027613138272152
+      }
+    },
+    "BRACS7": {
+      "n_folds": 5,
+      "fold_sizes": [
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "mean": {
+        "accuracy": 0.4,
+        "balanced_accuracy": 0.31812630089027605,
+        "macro_f1": 0.27392458084682214,
+        "macro_auc_ovr": 0.7646091036973303
+      },
+      "sample_sd": {
+        "accuracy": 0.03196753528315341,
+        "balanced_accuracy": 0.02454805091238123,
+        "macro_f1": 0.0251041859545048,
+        "macro_auc_ovr": 0.014359998096683011
+      }
+    },
+    "BRCA4": {
+      "n_folds": 5,
+      "fold_sizes": [
+        107,
+        103,
+        105,
+        102,
+        100
+      ],
+      "mean": {
+        "accuracy": 0.5229865169550262,
+        "balanced_accuracy": 0.4129239315628624,
+        "macro_f1": 0.39705890634069185,
+        "macro_auc_ovr": 0.7495562167289649
+      },
+      "sample_sd": {
+        "accuracy": 0.06600488975504303,
+        "balanced_accuracy": 0.06477712734963037,
+        "macro_f1": 0.07715878389822943,
+        "macro_auc_ovr": 0.0374816192668487
+      }
+    }
+  }
+}

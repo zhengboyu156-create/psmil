@@ -1,0 +1,35 @@
+{
+  "run_root": "/mnt/b-2/mgpath_bracs_plip_5fold_20ep",
+  "source_commit": "ed703fd6e1ae200b4821d611ec895dd75ecf8219",
+  "plip_dim": 512,
+  "feature_scales": {
+    "small": "10x",
+    "large": "5x"
+  },
+  "seed": 2023,
+  "optimizer": "Adam",
+  "learning_rate": 0.0009,
+  "dropout": true,
+  "typeGNN": "gat_conv",
+  "ratio_graph": 0.2,
+  "max_epochs": 20,
+  "early_stopping": false,
+  "tasks": {
+    "BRACS7": {
+      "slides": 535,
+      "classes": 7
+    },
+    "BRACS3": {
+      "slides": 535,
+      "classes": 3
+    },
+    "BRCA4": {
+      "slides": 517,
+      "classes": 4
+    }
+  },
+  "multiclass_ot_adapter": true,
+  "validation_auc_fallback": "one-vs-rest macro over present classes when a validation split omits a class",
+  "brca4_5x_grid_fallback_slides": 102,
+  "output_root": "/mnt/b-2/mgpath_bracs_plip_5fold_20ep/results"
+}

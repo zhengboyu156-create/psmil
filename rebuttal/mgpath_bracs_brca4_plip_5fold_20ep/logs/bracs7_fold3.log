@@ -1,0 +1,443 @@
+
+Load Dataset
+label column: label
+label dictionary: {'N': 0, 'PB': 1, 'UDH': 2, 'FEA': 3, 'ADH': 4, 'DCIS': 5, 'IC': 6}
+number of classes: 7
+slide-level counts:  
+ label
+4     48
+3     41
+0     39
+1    145
+2     70
+5     61
+6    131
+Name: count, dtype: int64
+Patient-LVL; Number of samples registered in class 0: 39
+Slide-LVL; Number of samples registered in class 0: 39
+Patient-LVL; Number of samples registered in class 1: 145
+Slide-LVL; Number of samples registered in class 1: 145
+Patient-LVL; Number of samples registered in class 2: 70
+Slide-LVL; Number of samples registered in class 2: 70
+Patient-LVL; Number of samples registered in class 3: 41
+Slide-LVL; Number of samples registered in class 3: 41
+Patient-LVL; Number of samples registered in class 4: 48
+Slide-LVL; Number of samples registered in class 4: 48
+Patient-LVL; Number of samples registered in class 5: 61
+Slide-LVL; Number of samples registered in class 5: 61
+Patient-LVL; Number of samples registered in class 6: 131
+Slide-LVL; Number of samples registered in class 6: 131
+split_dir:  splits/task_bracs7_100
+################# Settings ###################
+num_splits:  5
+k_start:  3
+k_end:  4
+task:  task_bracs7
+max_epochs:  20
+results_dir:  /mnt/b-2/mgpath_bracs_plip_5fold_20ep/results/BRACS7
+lr:  0.0009
+experiment:  BRACS7_MGPATH_PLIP_20EP_retryIO1
+seed:  2023
+use_drop_out:  True
+weighted_sample:  False
+opt:  adam
+split_dir:  splits/task_bracs7_100
+===================Training fold: 3========================================
+splits:  splits/task_bracs7_100/splits_3.csv
+
+Training Fold 3!
+
+Init train/val/test splits... 
+Done!
+Training on 375 samples
+Validating on 53 samples
+Testing on 107 samples
+
+Init loss function... Done!
+
+Init Model... use PLIP_only Projector
+/root/miniconda3/envs/reg/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+use PLIP Text Encoder
+
+Freeze text encoder...
+Done!
+
+Init optimizer ... Done!
+
+Init Loaders... Done!
+
+Setup EarlyStopping... Done!
+Total number of parameters: 38422017
+Total number of trainable parameters: 592385
+Epoch: 0, train_loss: 1.9228, train_error: 0.6587
+class 0: acc 0.1613, correct 5/31
+class 1: acc 0.5253, correct 52/99
+class 2: acc 0.1667, correct 8/48
+class 3: acc 0.0370, correct 1/27
+class 4: acc 0.1143, correct 4/35
+class 5: acc 0.0870, correct 4/46
+class 6: acc 0.6067, correct 54/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.6842, val_error: 0.6226, auc: 0.7995, f1:  0.2096
+class 0: acc nan, correct 0/0
+class 1: acc 0.8000, correct 8/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.7500, correct 3/4
+class 5: acc 0.0000, correct 0/8
+class 6: acc 0.6429, correct 9/14
+Epoch: 1, train_loss: 1.6692, train_error: 0.5893
+class 0: acc 0.2258, correct 7/31
+class 1: acc 0.6162, correct 61/99
+class 2: acc 0.0000, correct 0/48
+class 3: acc 0.0370, correct 1/27
+class 4: acc 0.0571, correct 2/35
+class 5: acc 0.1739, correct 8/46
+class 6: acc 0.8427, correct 75/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.5994, val_error: 0.6792, auc: 0.7779, f1:  0.1857
+class 0: acc nan, correct 0/0
+class 1: acc 0.4000, correct 4/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.7500, correct 3/4
+class 5: acc 0.0000, correct 0/8
+class 6: acc 0.7143, correct 10/14
+Epoch: 2, train_loss: 1.5257, train_error: 0.5440
+class 0: acc 0.3548, correct 11/31
+class 1: acc 0.7778, correct 77/99
+class 2: acc 0.1458, correct 7/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0286, correct 1/35
+class 5: acc 0.0652, correct 3/46
+class 6: acc 0.8090, correct 72/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.6000, val_error: 0.6226, auc: 0.7283, f1:  0.2335
+class 0: acc nan, correct 0/0
+class 1: acc 0.2000, correct 2/10
+class 2: acc 0.8889, correct 8/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.0000, correct 0/8
+class 6: acc 0.7143, correct 10/14
+Epoch: 3, train_loss: 1.5396, train_error: 0.5520
+class 0: acc 0.3226, correct 10/31
+class 1: acc 0.6566, correct 65/99
+class 2: acc 0.1875, correct 9/48
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.0000, correct 0/35
+class 5: acc 0.1957, correct 9/46
+class 6: acc 0.8202, correct 73/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.6975, val_error: 0.7736, auc: 0.7904, f1:  0.0902
+class 0: acc nan, correct 0/0
+class 1: acc 0.0000, correct 0/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.0000, correct 0/8
+class 6: acc 0.8571, correct 12/14
+Epoch: 4, train_loss: 1.5192, train_error: 0.5573
+class 0: acc 0.3871, correct 12/31
+class 1: acc 0.6869, correct 68/99
+class 2: acc 0.1042, correct 5/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0286, correct 1/35
+class 5: acc 0.1087, correct 5/46
+class 6: acc 0.8427, correct 75/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.5471, val_error: 0.6226, auc: 0.7842, f1:  0.2159
+class 0: acc nan, correct 0/0
+class 1: acc 0.5000, correct 5/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.5000, correct 4/8
+class 6: acc 0.7857, correct 11/14
+Epoch: 5, train_loss: 1.5036, train_error: 0.5493
+class 0: acc 0.4516, correct 14/31
+class 1: acc 0.7172, correct 71/99
+class 2: acc 0.0833, correct 4/48
+class 3: acc 0.0370, correct 1/27
+class 4: acc 0.1714, correct 6/35
+class 5: acc 0.0870, correct 4/46
+class 6: acc 0.7753, correct 69/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.4842, val_error: 0.6038, auc: 0.7841, f1:  0.2504
+class 0: acc nan, correct 0/0
+class 1: acc 0.4000, correct 4/10
+class 2: acc 0.4444, correct 4/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.2500, correct 2/8
+class 6: acc 0.7857, correct 11/14
+Epoch: 6, train_loss: 1.4230, train_error: 0.4987
+class 0: acc 0.4194, correct 13/31
+class 1: acc 0.8283, correct 82/99
+class 2: acc 0.0833, correct 4/48
+class 3: acc 0.0370, correct 1/27
+class 4: acc 0.0857, correct 3/35
+class 5: acc 0.2174, correct 10/46
+class 6: acc 0.8427, correct 75/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.5248, val_error: 0.6415, auc: 0.7971, f1:  0.2252
+class 0: acc nan, correct 0/0
+class 1: acc 0.3000, correct 3/10
+class 2: acc 0.7778, correct 7/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.0000, correct 0/8
+class 6: acc 0.6429, correct 9/14
+Epoch: 7, train_loss: 1.4190, train_error: 0.5333
+class 0: acc 0.3226, correct 10/31
+class 1: acc 0.6869, correct 68/99
+class 2: acc 0.1667, correct 8/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0571, correct 2/35
+class 5: acc 0.2609, correct 12/46
+class 6: acc 0.8427, correct 75/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.8420, val_error: 0.6038, auc: 0.7895, f1:  0.1614
+class 0: acc nan, correct 0/0
+class 1: acc 0.7000, correct 7/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.0000, correct 0/8
+class 6: acc 1.0000, correct 14/14
+Epoch: 8, train_loss: 1.4038, train_error: 0.5173
+class 0: acc 0.5484, correct 17/31
+class 1: acc 0.7172, correct 71/99
+class 2: acc 0.0625, correct 3/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0000, correct 0/35
+class 5: acc 0.2826, correct 13/46
+class 6: acc 0.8652, correct 77/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.3954, val_error: 0.5660, auc: 0.7959, f1:  0.2708
+class 0: acc nan, correct 0/0
+class 1: acc 0.8000, correct 8/10
+class 2: acc 0.2222, correct 2/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.3750, correct 3/8
+class 6: acc 0.7143, correct 10/14
+Epoch: 9, train_loss: 1.4138, train_error: 0.5280
+class 0: acc 0.4839, correct 15/31
+class 1: acc 0.6970, correct 69/99
+class 2: acc 0.0625, correct 3/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0857, correct 3/35
+class 5: acc 0.2826, correct 13/46
+class 6: acc 0.8315, correct 74/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.4211, val_error: 0.6226, auc: 0.8276, f1:  0.2155
+class 0: acc nan, correct 0/0
+class 1: acc 0.6000, correct 6/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.6250, correct 5/8
+class 6: acc 0.6429, correct 9/14
+Epoch: 10, train_loss: 1.3669, train_error: 0.4907
+class 0: acc 0.5484, correct 17/31
+class 1: acc 0.7980, correct 79/99
+class 2: acc 0.0625, correct 3/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.2000, correct 7/35
+class 5: acc 0.1739, correct 8/46
+class 6: acc 0.8652, correct 77/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.7208, val_error: 0.5283, auc: 0.7783, f1:  0.2875
+class 0: acc nan, correct 0/0
+class 1: acc 0.9000, correct 9/10
+class 2: acc 0.1111, correct 1/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.6250, correct 5/8
+class 6: acc 0.7143, correct 10/14
+Epoch: 11, train_loss: 1.4075, train_error: 0.5200
+class 0: acc 0.5484, correct 17/31
+class 1: acc 0.7273, correct 72/99
+class 2: acc 0.0625, correct 3/48
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.0286, correct 1/35
+class 5: acc 0.3043, correct 14/46
+class 6: acc 0.7978, correct 71/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.5239, val_error: 0.6038, auc: 0.7728, f1:  0.2359
+class 0: acc nan, correct 0/0
+class 1: acc 0.8000, correct 8/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.5000, correct 2/4
+class 5: acc 0.0000, correct 0/8
+class 6: acc 0.7857, correct 11/14
+Epoch: 12, train_loss: 1.3360, train_error: 0.4827
+class 0: acc 0.6129, correct 19/31
+class 1: acc 0.7374, correct 73/99
+class 2: acc 0.1458, correct 7/48
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.0571, correct 2/35
+class 5: acc 0.3043, correct 14/46
+class 6: acc 0.8652, correct 77/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.5462, val_error: 0.6981, auc: 0.8034, f1:  0.2232
+class 0: acc nan, correct 0/0
+class 1: acc 0.1000, correct 1/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.2500, correct 1/4
+class 5: acc 0.2500, correct 2/8
+class 6: acc 0.8571, correct 12/14
+Epoch: 13, train_loss: 1.3670, train_error: 0.4880
+class 0: acc 0.5806, correct 18/31
+class 1: acc 0.7273, correct 72/99
+class 2: acc 0.1250, correct 6/48
+class 3: acc 0.0370, correct 1/27
+class 4: acc 0.1143, correct 4/35
+class 5: acc 0.3261, correct 15/46
+class 6: acc 0.8539, correct 76/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.4194, val_error: 0.5472, auc: 0.8083, f1:  0.2508
+class 0: acc nan, correct 0/0
+class 1: acc 0.8000, correct 8/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.6250, correct 5/8
+class 6: acc 0.7857, correct 11/14
+Epoch: 14, train_loss: 1.3360, train_error: 0.5013
+class 0: acc 0.5161, correct 16/31
+class 1: acc 0.7071, correct 70/99
+class 2: acc 0.1875, correct 9/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0857, correct 3/35
+class 5: acc 0.3043, correct 14/46
+class 6: acc 0.8427, correct 75/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.4287, val_error: 0.5472, auc: 0.8163, f1:  0.2410
+class 0: acc nan, correct 0/0
+class 1: acc 0.7000, correct 7/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.5000, correct 4/8
+class 6: acc 0.9286, correct 13/14
+Epoch: 15, train_loss: 1.3488, train_error: 0.5200
+class 0: acc 0.3871, correct 12/31
+class 1: acc 0.7879, correct 78/99
+class 2: acc 0.0625, correct 3/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0000, correct 0/35
+class 5: acc 0.2609, correct 12/46
+class 6: acc 0.8427, correct 75/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.4476, val_error: 0.6415, auc: 0.8111, f1:  0.1837
+class 0: acc nan, correct 0/0
+class 1: acc 0.8000, correct 8/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.1250, correct 1/8
+class 6: acc 0.7143, correct 10/14
+Epoch: 16, train_loss: 1.3236, train_error: 0.4827
+class 0: acc 0.4839, correct 15/31
+class 1: acc 0.7273, correct 72/99
+class 2: acc 0.1250, correct 6/48
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.2000, correct 7/35
+class 5: acc 0.3696, correct 17/46
+class 6: acc 0.8427, correct 75/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.3944, val_error: 0.5283, auc: 0.7985, f1:  0.2788
+class 0: acc nan, correct 0/0
+class 1: acc 0.7000, correct 7/10
+class 2: acc 0.1111, correct 1/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.5000, correct 4/8
+class 6: acc 0.9286, correct 13/14
+Epoch: 17, train_loss: 1.3343, train_error: 0.4800
+class 0: acc 0.4194, correct 13/31
+class 1: acc 0.8182, correct 81/99
+class 2: acc 0.1042, correct 5/48
+class 3: acc 0.0370, correct 1/27
+class 4: acc 0.0571, correct 2/35
+class 5: acc 0.3696, correct 17/46
+class 6: acc 0.8539, correct 76/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.4979, val_error: 0.6226, auc: 0.8239, f1:  0.2829
+class 0: acc nan, correct 0/0
+class 1: acc 0.4000, correct 4/10
+class 2: acc 0.2222, correct 2/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 1.0000, correct 4/4
+class 5: acc 0.2500, correct 2/8
+class 6: acc 0.5714, correct 8/14
+Epoch: 18, train_loss: 1.2944, train_error: 0.4613
+class 0: acc 0.5806, correct 18/31
+class 1: acc 0.7576, correct 75/99
+class 2: acc 0.2292, correct 11/48
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.1143, correct 4/35
+class 5: acc 0.4565, correct 21/46
+class 6: acc 0.8202, correct 73/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.3685, val_error: 0.5472, auc: 0.8145, f1:  0.2764
+class 0: acc nan, correct 0/0
+class 1: acc 0.5000, correct 5/10
+class 2: acc 0.2222, correct 2/9
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/4
+class 5: acc 0.5000, correct 4/8
+class 6: acc 0.9286, correct 13/14
+Epoch: 19, train_loss: 1.2794, train_error: 0.4853
+class 0: acc 0.4516, correct 14/31
+class 1: acc 0.7172, correct 71/99
+class 2: acc 0.1667, correct 8/48
+class 3: acc 0.1852, correct 5/27
+class 4: acc 0.0571, correct 2/35
+class 5: acc 0.3696, correct 17/46
+class 6: acc 0.8539, correct 76/89
+[AUC fallback] averaging one-vs-rest AUC over represented classes; omitted absent classes=[0]
+
+Val Set, val_loss: 1.3393, val_error: 0.5849, auc: 0.8208, f1:  0.3135
+class 0: acc nan, correct 0/0
+class 1: acc 0.3000, correct 3/10
+class 2: acc 0.0000, correct 0/9
+class 3: acc 0.5000, correct 4/8
+class 4: acc 0.2500, correct 1/4
+class 5: acc 0.5000, correct 4/8
+class 6: acc 0.7143, correct 10/14
+Val error: 0.5849, ROC AUC: 0.8208, F1: 0.3135
+Test error: 0.5888, ROC AUC: 0.7631, F1: 0.2926
+class 0: acc 0.2500, correct 2/8
+class 1: acc 0.5278, correct 19/36
+class 2: acc 0.0000, correct 0/13
+class 3: acc 0.3333, correct 2/6
+class 4: acc 0.2222, correct 2/9
+class 5: acc 0.1429, correct 1/7
+class 6: acc 0.6429, correct 18/28
+finished!
+end script

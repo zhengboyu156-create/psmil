@@ -1,0 +1,9 @@
+{
+  "state": "ALL_FOLDS_FINISHED",
+  "dataset": "BRACS7",
+  "updated": "2026-12-20T21:37:08+0800",
+  "max_epochs": 20,
+  "early_stopping": false,
+  "folds": 5,
+  "results": "/mnt/b-2/mgpath_bracs_plip_5fold_20ep/results/BRACS7"
+}

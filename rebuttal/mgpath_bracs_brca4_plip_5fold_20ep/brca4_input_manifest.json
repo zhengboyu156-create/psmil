@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-20T17:28:31+0800",
+  "feature_scales": {
+    "small": "10x",
+    "large": "5x"
+  },
+  "max_epochs": 20,
+  "early_stopping": false,
+  "seed": 2023,
+  "datasets": {
+    "BRCA4": {
+      "slides": 517,
+      "classes": 4,
+      "split_sizes": [
+        {
+          "train": 357,
+          "val": 53,
+          "test": 107
+        },
+        {
+          "train": 361,
+          "val": 53,
+          "test": 103
+        },
+        {
+          "train": 361,
+          "val": 51,
+          "test": 105
+        },
+        {
+          "train": 361,
+          "val": 54,
+          "test": 102
+        },
+        {
+          "train": 363,
+          "val": 54,
+          "test": 100
+        }
+      ],
+      "prompt_order": [
+        "0_LumA",
+        "1_LumB",
+        "2_Basal",
+        "3_HER2"
+      ],
+      "prompt_source": "existing BRCA4-PLIP stage4 prompt JSON",
+      "feature_graphs": {
+        "s_1024": {
+          "slides": 517,
+          "nodes": 1682351,
+          "directed_edges": 6328092,
+          "spacing_counts": {
+            "1024": 421,
+            "-1": 96
+          }
+        },
+        "l_2048": {
+          "slides": 517,
+          "nodes": 434627,
+          "directed_edges": 1607272,
+          "spacing_counts": {
+            "2048": 415,
+            "-1": 102
+          }
+        }
+      }
+    }
+  }
+}
