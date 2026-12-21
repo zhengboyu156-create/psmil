@@ -8,7 +8,7 @@ The official PathDB API returned 654 image records across seven populated pages 
 
 The local PAM50 crosswalk yielded 382 four-class slide candidates: Basal-like 123, HER2-enriched 39, Luminal A 176, and Luminal B 44 across 115 matched subjects. These counts agree with the published CPTAC-BRCA WSI counts in [Tafavvoghi et al. (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11667687/). Thirteen Normal-like slides were excluded. Another 259 PathDB records across 79 subjects have no PAM50 match in the currently available clinical table and remain unresolved. Two PAM50-labelled target cases do not currently have a matched PathDB subject record. The primary Krug et al. Table S1A cross-check remains pending.
 
-BRCA4 class indices were read from the local `D:\psmil\runs\mgpath_conch_bracs_local_20261221\run_mgpath_conch_adapter.py` mapping: LumA 0, LumB 1, Basal 2, HER2 3.
+BRCA4 class indices were verified from the local `BRCA_Molecular_PAM50_4class.csv` used by the BRCA4/CONCH data split: LumA 0, LumB 1, Basal 2, HER2 3. The 517-row source file contains 234 LumA, 129 LumB, 98 Basal, and 56 HER2 slides.
 
 ## Download verification
 
