@@ -1,5 +1,59 @@
 # 本地 Codex 任务：CPTAC-BRCA 外部验证数据下载（2026-12-21）
 
+## 2026-12-22 最新执行要求：固定 E:\cptac，优先改走 PathDB HTTPS
+
+**此更新优先于下面的旧版 Aspera 下载安排。** 用户指定所有下载均保存到 `E:\cptac`。保留已经存在的工具、标签表、日志和可用索引，不要从头重复下载或删除已有文件。建议子目录：`E:\cptac\metadata`、`E:\cptac\svs`、`E:\cptac\logs`。不得把数据写到 C 盘或上传 Git。先检查 E 盘可用空间。
+
+已收到本地报告：Aspera CLI 4.29.1 已准备；cBioPortal 原表 122 个样本，其中 117 个目标 PAM50 亚型、5 个 Normal-like；仅一页 25 条中的 13 项已匹配；Aspera TLS EOF，未开始 SVS 下载。上述为本地报告，不是下载成功证明。继续任务，不重复安装 Aspera、不重复已完成的标签下载。
+
+### A. 诊断并切换下载通道
+198.18.0.21 属于 IANA 的 198.18.0.0/15 测试专用地址范围，不是全球可路由的公网地址。这提示本地 DNS/代理可能参与解析，但不能仅凭此确认原因。先在 PowerShell 有限次测试：
+
+```powershell
+Set-Location E:\cptac
+Get-PSDrive E
+Resolve-DnsName faspex.cancerimagingarchive.net
+Resolve-DnsName pathdb.cancerimagingarchive.net
+curl.exe --head --connect-timeout 15 --max-time 40 "https://faspex.cancerimagingarchive.net/"
+curl.exe --head --connect-timeout 15 --max-time 40 "https://pathdb.cancerimagingarchive.net/"
+```
+
+无需改变系统 TLS 设置、关闭证书校验、改 hosts 或关闭防火墙。使用现有获准网络设置，若必须调整代理或更换网络则让用户决定。不要持续死循环重试失败的 Faspex 通道。
+
+### B. 使用官方 PathDB API 完整列出 SVS
+
+TCIA 的官方 notebook 提供无法使用 Aspera 时通过 PathDB 下载原始病理图像的替代方法：https://github.com/kirbyju/TCIA_Notebooks/blob/main/TCIA_PathDB_Queries.ipynb
+已核实 Python 实现：https://github.com/kirbyju/tcia_utils/blob/master/src/tcia_utils/pathdb.py （若默认分支有变化，打开仓库当前源文件）；其中 getCollections / getImages / downloadImages 的定义可用于核对实际已安装版本。
+
+先在独立 Python 环境进行一次有界 API 探测，**不必依赖 Aspera**：
+- 官方 collection list: `GET https://pathdb.cancerimagingarchive.net/collections?_format=json`，从 name/value 精确匹配 CPTAC-BRCA，获取 tid/value（collectionId）。
+- 官方分页: `GET https://pathdb.cancerimagingarchive.net/listofimages/<实际collectionId>?_format=json&page=0`；page 逐一递增，直到返回 HTTP 200 的有效空 JSON 数组。不要猜 ID，不要把非 JSON、截断 HTML、超时或 HTTP 错误作为空页。每页保存原始 JSON，重试失败页（连接/读取分别 20/120 秒，指数退避至多 3 次）。缓存仅使用可完整解析且属于同一 collection 的成功页；发现重复页、重复 slideId 或字段异常，记录并停止核查。全部完成后原子生成 pathdb_inventory.csv，再报告切片数、患者数，比较 TCIA 官方版本计数，解释差异。
+- 从返回记录实际字段取 subjectId = clinicaltrialsubjectid[0].value、imageId = imageid[0].value、slideId = nid[0].value、collectionId = field_collection[0].target_id、imageUrl = field_wsiimage[0].url；仅保留已验证的官方下载 URL。记录 physical pixel size 等可用信息。
+- 可参考官方简写 `from tcia_utils import pathdb; pathdb.getImages(query="CPTAC-BRCA", format="df")`。但其实现可能在请求错误后返回部分列表，且不带显式超时，因此本次优先自行按上述已核实端点逐页读取、记录终止空页，不把部分结果误作完整清单。不要重新查询已校验的分页文件。
+
+### C. 匹配已下载 PAM50 标签并实际下载
+
+将完整 PathDB 索引与已有 cBioPortal CPTAC-BRCA 样本表/原始 Table S1A 按官方编号精确匹配，不能直接把截断的一页当作全部。核查肿瘤组织及 H&E、FFPE 等与原 BRCA4 预处理一致的纳入条件，保存完整匹配/排除原因和四类数量。117 是候选样本数，不是 WSI 数。只纳入符合事先定义规则的切片；患者级标签不能随意给正常组织切片赋肿瘤亚型。
+
+使用 PathDB 实际返回的 imageUrl（官方示例为直链原始 SVS）。若是 HTTP 链接，先尝试相同官方主机和路径的 HTTPS；必须确认响应有效且是 SVS，不可猜构造 URL 或关闭 TLS 校验。选择一个已匹配、标签明确的合格 SVS 做下载预检。PowerShell 示例（变量来自实际 manifest）：
+
+```powershell
+New-Item -ItemType Directory -Force E:\cptac\svs | Out-Null
+# 从已核验清单读取 $Url 和 $SlideFile；文件名必须唯一、安全。
+$Part = Join-Path 'E:\cptac\svs' ($SlideFile + '.part')
+curl.exe --fail --location --retry 3 --retry-delay 5 --connect-timeout 20 --continue-at - --output "$Part" "$Url"
+if ($LASTEXITCODE -ne 0) { throw "SVS transfer failed; keep partial file for retry" }
+```
+
+仅支持 Range 的服务器才能直接断点续传；若 Range 被拒绝，应保留已有部分文件并使用新的临时文件重新开始该条，不能无检查地拼接。检查返回状态、实际长度/Content-Length 或 Content-Range（可用时）、TIFF/SVS 标识、OpenSlide 可读取性和尺寸，验证后再把 .part 改为正式 .svs 文件。注意已存在 *.svs 也要校验，不能只凭名称跳过（官方 downloadImages 函数仅按文件名检查存在性，不足以保证完整性）。记录 SHA-256、失败原因，最多 2-3 并发，避免大量请求。
+
+首张成功后自动下载全部纳入清单中的有效 SVS，按文件状态恢复，不再等用户逐张批准。若 PathDB HTTPS 也不通，实际记录 DNS/HTTP/TLS 错误；尝试官方 IDC DICOM 备用路线的元数据探测（`idc-index`；https://learn.canceridc.dev/data/downloading-data/downloading-data）。IDC 的 DICOM 与原始 SVS 不同，若需要更换格式，应先确认 WSI 读取、MPP、倍率、坐标和预处理能一致；不要未经验证启动全量 DICOM 下载或推理。不得宣称“下载完成”，直到切片下载验证成功。
+
+### D. 最终反馈及 Git 留痕
+本地直接执行以上操作，下载目录固定 E:\cptac；输出真实取得的分页数、完整索引数、已匹配类别及患者/WSI 计数、实际已验证 SVS 数/字节、失败清单和剩余进度。上传下载脚本和脱敏汇总到 psmil/main，禁止提交原始标签表、逐例 ID、WSI、权重、URL token 等内容。若仍有网络问题，汇报错误和必要的用户操作；不要声称完成轮次、训练或推理。此次仍仅准备外部验证数据。
+
+---
+
 ## 目标与范围
 为 PSM-MIL 的 BRCA4 → CPTAC-BRCA 独立外部验证准备公开数据。此次仅完成标签、数据清单、下载、文件检查与记录；不要启动训练/微调，不要修改论文或已有模型配置。先检查当前 checkout 的 remote 是否为 `zhengboyu156-create/psmil`，保留其他未提交修改。
 
