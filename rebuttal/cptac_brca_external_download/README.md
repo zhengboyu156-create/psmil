@@ -2,36 +2,40 @@
 
 ## Current state
 
-All local data and temporary files remain under `E:\cptac`. No model training, inference, or DICOM download was started.
+Image data, patient-level metadata, private manifests, temporary fragments, and diagnostic outputs remain under `E:\cptac`. Git contains only this aggregate audit and the transport benchmark.
 
-The official PathDB API returned 654 image records across seven populated pages and one empty terminal page. Each record had a unique slide ID, image ID, and direct HTTPS URL ending in `.svs`. The current TCIA landing page lists 642 SVS, while a 2025 study reports 653 CPTAC-BRCA WSIs, including 382 subtype-labelled and 271 excluded WSIs. The PathDB inventory is therefore 12 above the landing-page count and one above the study count. Its four-class counts match the study exactly, but the remaining one-record discrepancy is unresolved.
+The PathDB inventory contains 654 records across seven non-empty pages and one terminal empty page. The TCIA collection page lists 642 original SVS files. The 12-record difference remains unresolved. The four-class candidate counts are Basal-like 123, HER2-enriched 39, Luminal A 176, and Luminal B 44 across 115 matched subjects. These counts agree with the published WSI cohort. Thirteen Normal-like slides were excluded. Another 259 records remain unmatched to the available clinical table. The primary Krug et al. Table S1A cross-check is still pending.
 
-The local PAM50 crosswalk yielded 382 four-class slide candidates: Basal-like 123, HER2-enriched 39, Luminal A 176, and Luminal B 44 across 115 matched subjects. These counts agree with the published CPTAC-BRCA WSI counts in [Tafavvoghi et al. (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11667687/). Thirteen Normal-like slides were excluded. Another 259 PathDB records across 79 subjects have no PAM50 match in the currently available clinical table and remain unresolved, one more than the 258 unlabeled slides implied by the 2025 study's table. Two PAM50-labelled target cases do not currently have a matched PathDB subject record. The primary Krug et al. Table S1A cross-check remains pending.
+An exact crosswalk from the PathDB image identifier to IDC `ContainerIdentifier`, with a `PatientID` cross-check, matched 382 labelled candidates to IDC series metadata. This count describes the candidate set and does not resolve the separate 654-versus-642 inventory discrepancy.
 
-BRCA4 class indices were verified from the local `BRCA_Molecular_PAM50_4class.csv` used by the BRCA4/CONCH data split: LumA 0, LumB 1, Basal 2, HER2 3. The 517-row source file contains 234 LumA, 129 LumB, 98 Basal, and 56 HER2 slides.
+## Transport and preflight results
 
-## Download verification
+The detailed local-network measurements and limitations are in [transport_benchmark.md](transport_benchmark.md).
 
-The PathDB HTTPS endpoint returned HTTP 206 and advertised byte-range support for a selected SVS with a total size of 253,687,139 bytes. A partial transfer stopped at 167,311 bytes. A separate 1 MiB range request received 32,168 bytes and then timed out after 90 seconds. The partial file has a TIFF header but is not a complete or OpenSlide-validated SVS. No file is counted as successfully downloaded. Bulk download has not started because the single-file preflight did not pass.
+IDC AWS and GCS listed the same objects and sizes for a matched series. Two 16 MiB HTTP Range requests succeeded from GCS in 2.42 and 2.94 seconds. AWS took about 78 seconds and 86.28 seconds for the same range. Two PathDB Range tests timed out at 90 seconds after receiving 89,454 and 40,350 bytes. The Aspera CLI public-package browse returned exit code 6, which the installed CLI documents as a network or TLS failure. No Aspera transfer succeeded and no system network setting was changed.
 
-The direct URL and the partial file are kept only in the local manifest and `E:\cptac\validation`. Do not upload either.
+Two complete IDC DICOM series were downloaded to the local preflight area. The first had seven files totaling 260,836,486 bytes. Its DICOM headers were consistent, but OpenSlide 4.0.1 rejected the VOLUME images because they use `YBR_FULL_422` with JPEG2000 transfer syntax `.91`. The series is retained as a documented failed reader preflight.
 
-IDC metadata was checked as a backup only. IDC lists CPTAC-BRCA as collection `cptac_brca` with Slide Microscopy modality and 198 subjects. IDC harmonizes images to DICOM, so this route does not provide the original SVS representation. No IDC images were downloaded.
+The second series had six files totaling 47,538,554 bytes. All listed bytes were received and the six DICOM instances belonged to one series. OpenSlide 4.0.1 opened the VOLUME pyramid and reported 20× objective power and 0.4942 µm/pixel. A small 256×256 RGB read-and-resample check succeeded at 20×, 10×, and 5× physical scales. This validates the WSI reader and patch-scale path for this sample. The CONCH encoder was not run, so embedding generation has not been verified.
 
-## Reproduction
+No batch download, CONCH feature extraction, model inference, or training was started. The original TCIA SVS preflight remains incomplete because the Aspera transfer path failed. The DICOM preflight used the official IDC representation and should be described as such.
 
-The local inventory and manifest contain patient identifiers and direct image URLs and must not be committed. The downloader accepts that local manifest and resumes incomplete `.part` files using HTTP Range requests:
+## Local-only data and reproduction
+
+The local inventory and manifest contain patient identifiers and direct image URLs. They must not be committed. The PathDB downloader accepts the private manifest and resumes incomplete `.part` files using HTTP Range requests:
 
 ```powershell
 python .\download_pathdb_svs.py --manifest E:\cptac\cptac_brca_manifest.csv --output E:\cptac\svs
 ```
 
-The default performs a one-file preflight. Run `--all` only after the preflight file is complete, readable through OpenSlide, and consistent with its manifest. The script limits concurrency to three workers and writes only a sanitized status CSV in its output directory.
+The default performs a one-file preflight. Use `--all` only after a full file passes size and reader checks. Do not upload the manifests, URLs, DICOM/SVS data, patches, or patient-level identifiers.
 
 ## Sources
 
 - [TCIA CPTAC-BRCA collection](https://www.cancerimagingarchive.net/collection/cptac-brca/)
 - [TCIA PathDB API tutorial](https://github.com/kirbyju/TCIA_Notebooks/blob/main/TCIA_PathDB_Queries.ipynb)
-- [tcia_utils PathDB implementation](https://github.com/kirbyju/tcia_utils/blob/main/src/tcia_utils/pathdb.py)
-- [cBioPortal CPTAC-BRCA clinical table](https://github.com/cBioPortal/datahub/tree/master/public/brca_cptac_2020)
+- [IDC s5cmd download documentation](https://learn.canceridc.dev/data/downloading-data/downloading-data-with-s5cmd)
+- [IDC cohort manifests](https://learn.canceridc.dev/portal/cohort-manifests)
+- [OpenSlide DICOM support](https://openslide.org/formats/dicom/)
 - [IDC CPTAC-BRCA collection metadata](https://portal.imaging.datacommons.cancer.gov/collections/cptac_brca/)
+- [Tafavvoghi et al. (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11667687/)
