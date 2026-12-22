@@ -1,5 +1,27 @@
 # 本地 Codex 任务：CPTAC-BRCA 外部验证数据下载（2026-12-21）
 
+## 2026-12-22 优先任务：只测速，暂缓全量下载（用户最新要求）
+
+当前只比较本机实际下载速度，不启动批量下载/特征提取/推理。使用同一台 Windows 电脑、同一网络、E:\cptac\speedtest 独立目录。现有的完整 654 条 PathDB 元数据、382 张候选和已有 .part 保留，不重复匹配或下载。选择一个已有 PAM50 标签并在 PathDB 和 IDC 中确认同一玻片的样本；若无法确认同一张，记录差异，只比较传输通道速度。不要把云端测试当成用户电脑的速度。
+
+测试串行进行，单路单连接，先 2 次，每次 90 秒（达到 16 MiB 数据即结束亦可）。各次使用新的临时文件，避免缓存或旧文件影响统计。记录开始时间、首次收到正文耗时、实际成功接收的字节数、实际耗时、平均 MiB/s、返回状态、是否超时；失败也记录，不能只报告成功次数。测速非完整切片验证，不将测试文件命名为正式 .svs/.dcm。
+
+1. PathDB HTTPS（SVS）：用已有 manifest 中真实官方 URL 测试范围请求。PowerShell 示例：
+```powershell
+New-Item -ItemType Directory -Force E:\cptac\speedtest | Out-Null
+# $Url 是已验证的本地 manifest 中的同一张 SVS 下载 URL
+curl.exe --location --fail --connect-timeout 15 --max-time 90 --range 0-16777215 --output 'E:\cptac\speedtest\pathdb_run1.part' --write-out 'http=%{http_code} bytes=%{size_download} elapsed=%{time_total} first_byte=%{time_starttransfer} Bps=%{speed_download}\n' "$Url"
+```
+核对响应为 206，Content-Range 起始为 0，计算实际检测字节；若服务器忽略 Range，停止该样本且不按完整文件处理。第二次使用不同的测速文件名。已有结果（90 秒仅 32168 字节）作为历史参考，不代替新结果。
+
+2. IDC AWS 与 IDC GCS（DICOM）：从官方 idc-index 元数据/清单获得同一 series 的真实数据对象定位与大小。优先选择含 VOLUME 的同一大型 DICOM 实例，在两官方存储源对相同字节范围 0-16777215 各做上述相同时长的 Range GET（只用官方工具索引给出的 URL/下载命令，不猜地址）。若只能通过 IDC 下载整张 series，使用同一实际 UID、官方 idc/index API（source_bucket_location='aws' 或 'gcs'，先查已安装版本帮助），限定单路 90 秒，记录新增实际文件字节与时间；超时只安全停止当前测速进程/其子进程、保留临时文件、不要停其他进程。如果一张 series 能在 90 秒内完整下载，记录总大小、用时及完整性；注明这是一张 series 整体传输与其他范围测试的不同口径。不要下载整个 IDC collection。
+
+3. TCIA Aspera：已报告 TLS EOF，先在同网络下做一次限时连接与 package browse；若能正常 browse，再按实际包内同一 SVS 做单文件限时传输 90 秒，使用新目录并按新增有效字节测速度。若 TLS 仍失败直接记连接失败（无正文、速度 0），不要无休止重试。禁止关 TLS 验证、改 hosts/防火墙、替换代理配置。
+
+4. 结果汇总：在 rebuttal/cptac_brca_external_download/transport_benchmark.md 写明每路两次实际耗时、正文/有效传输字节、MiB/s、成功或失败、来源格式、测试时间和限制，以及中位速度；不上传 URL、患者 ID 或图像。若存在速度足够且稳定的通道，报告最快可用方式与按已核实文件总字节计算的粗略预计时间，说明不代表全量保证；如 IDC 更快仍须做后续一张完整 DICOM 读图/多倍率预检。没有通过验证的方式不要标为最快可用。提交并推送 main，先反馈测速结果，等用户选择后再批量下载。本节优先于下面所有“预检后自动批量下载”的旧指令。
+
+---
+
 ## 最新接续任务：PathDB 已有完整索引，优先验证 IDC 整张 WSI 下载
 
 本地报告已经取得 654 条唯一 PathDB 记录，完成 7 个数据页和空终止页；382 张四分类候选、115 位受试者（Basal 123/HER2 39/LumA 176/LumB 44）与已发表研究一致。保留 E:\cptac 的标签、索引、日志和 .part；不要重复抓取已完成清单。原始 Table S1A、正式纳入条件和 654/653/642 计数差异仍需核对。原 SVS 单文件 253687139 B；90 秒约 32168 B 的 range 测试（约 357 B/s）不能用于预计全量正常下载。该速度若持续，单文件约 8.2 天，所以不要仅增加超时或盲目开启高并发。尚无完整 SVS；未启动正式推理。
