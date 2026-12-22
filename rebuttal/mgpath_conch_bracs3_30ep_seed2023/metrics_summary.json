@@ -1,25 +1,39 @@
 {
-  "seed": 2023,
+  "dataset": "BRACS3",
+  "backbone": "CONCH",
   "model": "MGPATH-CONCH local adapter",
-  "aggregation_note": "sd_population matches the upstream np.std(ddof=0) writer; sd_sample is also provided for reference.",
-  "max_epochs": 30,
+  "seed": 2023,
   "folds": 5,
+  "max_epochs": 30,
+  "early_stopping": false,
   "metrics": {
-    "test_f1": {
-      "sd_sample": 0.0101985835,
-      "mean": 0.7144838014,
-      "sd_population": 0.0091218904
+    "auc_ovr_macro": {
+      "mean": 0.9067377627089144,
+      "sd_population": 0.02538556209260817,
+      "sd_sample": 0.028381921243056843
     },
-    "test_auc": {
-      "sd_sample": 0.0283819212,
-      "mean": 0.9067377627,
-      "sd_population": 0.0253855621
+    "bacc": {
+      "mean": 0.7246216824111561,
+      "sd_population": 0.012963492664948015,
+      "sd_sample": 0.014493625412321834
     },
-    "test_acc": {
-      "sd_sample": 0.0360992383,
-      "mean": 0.7666666667,
-      "sd_population": 0.0322881403
+    "f1_macro": {
+      "mean": 0.7144838014048436,
+      "sd_population": 0.009121890431817896,
+      "sd_sample": 0.010198583544424863
+    },
+    "accuracy": {
+      "mean": 0.7666666666666666,
+      "sd_population": 0.03228814032252351,
+      "sd_sample": 0.03609923831410727
     }
   },
-  "dataset": "BRACS3"
+  "metric_definitions": {
+    "auc_ovr_macro": "Macro-average one-vs-rest ROC AUC",
+    "bacc": "Macro-average class recall",
+    "f1_macro": "Macro-F1",
+    "accuracy": "Overall accuracy"
+  },
+  "aggregation_note": "Five fixed cross-validation folds under one seed. SD values summarize fold-to-fold variation and are not independent-seed estimates.",
+  "provenance_note": "Recomputed from archived per-slide labels and probabilities; AUC and Macro-F1 agree with archived fold summaries."
 }

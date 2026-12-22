@@ -8,11 +8,12 @@ Values are mean ± population standard deviation across the five fixed folds. Th
 
 | Metric | Mean ± population SD |
 | --- | ---: |
-| AUC | 0.906738 ± 0.025386 |
+| AUC (macro OvR) | 0.906738 ± 0.025386 |
+| BAcc | 0.724622 ± 0.012963 |
 | Macro-F1 | 0.714484 ± 0.009122 |
 | Accuracy | 0.766667 ± 0.032288 |
 
-The per-fold measurements are in `metrics_per_fold.csv` and the untouched upstream fold table is in `summary.csv`. In the upstream `result.csv`, the second row is labeled `var`, although the writer computes `numpy.std`, so those entries are standard deviations rather than variances.
+BAcc was recomputed from each fold’s saved per-slide labels and probabilities using argmax predictions. The per-fold measurements are in `metrics_per_fold.csv` and the untouched upstream fold table is in `summary.csv`. In the upstream `result.csv`, the second row is labeled `var`, although the writer computes `numpy.std`, so those entries are standard deviations rather than variances.
 
 ## Run configuration
 

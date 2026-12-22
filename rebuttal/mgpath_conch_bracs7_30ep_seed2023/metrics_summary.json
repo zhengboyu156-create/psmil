@@ -1,0 +1,39 @@
+{
+  "dataset": "BRACS7",
+  "backbone": "CONCH",
+  "model": "MGPATH-CONCH local adapter",
+  "seed": 2023,
+  "folds": 5,
+  "max_epochs": 30,
+  "early_stopping": false,
+  "metrics": {
+    "auc_ovr_macro": {
+      "mean": 0.833615670624764,
+      "sd_population": 0.023016247302384402,
+      "sd_sample": 0.025732946777538842
+    },
+    "bacc": {
+      "mean": 0.4441877317614626,
+      "sd_population": 0.059220390808711956,
+      "sd_sample": 0.06621040975119184
+    },
+    "f1_macro": {
+      "mean": 0.42924725912552225,
+      "sd_population": 0.06634110019704458,
+      "sd_sample": 0.0741716048713582
+    },
+    "accuracy": {
+      "mean": 0.5457943925233646,
+      "sd_population": 0.05306568062272294,
+      "sd_sample": 0.05932923457235093
+    }
+  },
+  "metric_definitions": {
+    "auc_ovr_macro": "Macro-average one-vs-rest ROC AUC",
+    "bacc": "Macro-average class recall",
+    "f1_macro": "Macro-F1",
+    "accuracy": "Overall accuracy"
+  },
+  "aggregation_note": "Five fixed cross-validation folds under one seed. SD values summarize fold-to-fold variation and are not independent-seed estimates.",
+  "provenance_note": "Recomputed from completed fold predictions. Fold 0 predates continuation; folds 1-4 were completed later under the same fixed splits and hyperparameters."
+}

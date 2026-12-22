@@ -1,0 +1,72 @@
+{
+  "created_at": "2026-12-22T11:56:30+08:00",
+  "dataset": "BRCA4",
+  "slides": 517,
+  "feature_backbone": "CONCH ViT-B-16",
+  "feature_root": "Local BRCA4 CONCH feature archive. Source feature files are not included in Git.",
+  "text_feature_source": "existing CONCH v7_her2_focused_prompt_search vectors",
+  "prompt_order": [
+    "0_LumA",
+    "1_LumB",
+    "2_Basal",
+    "3_HER2"
+  ],
+  "split_sizes": [
+    {
+      "train": 357,
+      "val": 53,
+      "test": 107
+    },
+    {
+      "train": 361,
+      "val": 53,
+      "test": 103
+    },
+    {
+      "train": 361,
+      "val": 51,
+      "test": 105
+    },
+    {
+      "train": 361,
+      "val": 54,
+      "test": 102
+    },
+    {
+      "train": 363,
+      "val": 54,
+      "test": 100
+    }
+  ],
+  "training": {
+    "seed": 2023,
+    "max_epochs": 30,
+    "early_stopping": false,
+    "lr": 0.0009,
+    "optimizer": "Adam",
+    "drop_out": true,
+    "typeGNN": "gat_conv",
+    "ratio_graph": 0.2
+  },
+  "scales": {
+    "10x": {
+      "slide_count": 517,
+      "feature_dim": 512,
+      "h5_count": 517,
+      "graph_count": 517,
+      "total_nodes": 1682351
+    },
+    "5x": {
+      "slide_count": 517,
+      "feature_dim": 512,
+      "h5_count": 517,
+      "graph_count": 517,
+      "total_nodes": 434627
+    }
+  },
+  "model_input_size": 512,
+  "adapter_note": "CONCH embeddings are 512D; adapter explicitly sets the MGPATH GNN input dimension to 512.",
+  "code_source_path": "C:\\Users\\Administrator\\Desktop\\\u5b9e\u9a8c\u7ed3\u679c\u6c47\u603b\\brca4-conch\\mgpath_conch_30ep_local_20261222\\third_party\\MGPATH\\src",
+  "runtime_python_target": "C:\\Users\\Administrator\\AppData\\Local\\Python\\bin\\python.exe",
+  "code_source": "Local C-drive MGPATH source copy. Source is not duplicated in this result archive."
+}

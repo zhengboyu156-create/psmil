@@ -1,0 +1,73 @@
+{
+  "dataset": "BRACS7",
+  "feature_backbone": "CONCH ViT-B-16",
+  "model": "MGPATH-CONCH local adapter",
+  "seed": 2023,
+  "folds": 5,
+  "max_epochs": 30,
+  "early_stopping": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.0009,
+  "drop_out": true,
+  "weighted_sample": false,
+  "typeGNN": "gat_conv",
+  "ratio_graph": 0.2,
+  "split_dir": "task_bracs7_100",
+  "scales": [
+    "5x",
+    "10x"
+  ],
+  "feature_dimension": 512,
+  "test_split_sizes": [
+    107,
+    107,
+    107,
+    107,
+    107
+  ],
+  "dataset_counts": {
+    "N": 39,
+    "PB": 145,
+    "UDH": 70,
+    "FEA": 41,
+    "ADH": 48,
+    "DCIS": 61,
+    "IC": 131
+  },
+  "completed_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "continuation_note": "Fold 0 was retained. Folds 1-4 were run in order. Fold 1 first failed before training due to an adapter dimension mismatch (1024 configured versus 512D CONCH features), then completed after correction to 512D.",
+  "input_inventory": {
+    "slides": 535,
+    "scales": {
+      "10x": {
+        "slides": 535,
+        "nodes": 1344924,
+        "directed_edges": 5018582,
+        "spacing_counts": {
+          "1020": 414,
+          "1024": 121
+        }
+      },
+      "5x": {
+        "slides": 535,
+        "nodes": 362718,
+        "directed_edges": 1291612,
+        "spacing_counts": {
+          "2044": 413,
+          "2040": 1,
+          "2048": 121
+        }
+      }
+    },
+    "folds": 5,
+    "local_feature_root": "D:\\bracs7\\bracs_conch_link",
+    "no_remote_assets_copied": true,
+    "text_features": "local precomputed CONCH per-scale class vectors, 512D"
+  }
+}
