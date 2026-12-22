@@ -1,0 +1,22 @@
+{
+  "weights_uploaded": false,
+  "seed": 2023,
+  "task": "task_bracs3",
+  "max_epochs": 30,
+  "model_method": "The included adapter uses precomputed CONCH text vectors with a learnable feature-space context residual. It does not instantiate the original token-level PLIP prompt encoder.",
+  "input_source": "Local precomputed CONCH features. WSI and feature tensors are excluded from this archive.",
+  "split_dir": "splits/task_bracs3_100",
+  "optimizer": "adam",
+  "dropout": true,
+  "weighted_sampling": false,
+  "source_adapter_sha256": "FC6DCF3007F4B0B2AA2B9A65AF020A4CB2830FA959153235822D3B7FD7AB420B",
+  "class_counts": {
+    "Malignant": 192,
+    "Benign": 254,
+    "Atypia": 89
+  },
+  "learning_rate": 0.0009,
+  "fold_count": 5,
+  "dataset": "BRACS3",
+  "slides": 535
+}

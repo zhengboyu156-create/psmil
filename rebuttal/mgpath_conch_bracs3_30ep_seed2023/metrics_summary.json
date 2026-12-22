@@ -1,0 +1,25 @@
+{
+  "seed": 2023,
+  "model": "MGPATH-CONCH local adapter",
+  "aggregation_note": "sd_population matches the upstream np.std(ddof=0) writer; sd_sample is also provided for reference.",
+  "max_epochs": 30,
+  "folds": 5,
+  "metrics": {
+    "test_f1": {
+      "sd_sample": 0.0101985835,
+      "mean": 0.7144838014,
+      "sd_population": 0.0091218904
+    },
+    "test_auc": {
+      "sd_sample": 0.0283819212,
+      "mean": 0.9067377627,
+      "sd_population": 0.0253855621
+    },
+    "test_acc": {
+      "sd_sample": 0.0360992383,
+      "mean": 0.7666666667,
+      "sd_population": 0.0322881403
+    }
+  },
+  "dataset": "BRACS3"
+}
