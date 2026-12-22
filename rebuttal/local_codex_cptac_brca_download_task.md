@@ -1,5 +1,59 @@
 # 本地 Codex 任务：CPTAC-BRCA 外部验证数据下载（2026-12-21）
 
+## 2026-12-22 补充：官方高速下载途径与实际操作（当前优先）
+
+用户要求按官方推荐的下载方式直接由本地 Codex 实施，目标目录仍为 E:\cptac。沿用下面的限时测速和已完成清单，勿重复抓取标签。**先实测 AWS、Google Cloud 和 Aspera；有可用渠道后用最快的候选渠道完成一张完整合格 WSI 的下载和读图预检，再反馈用户选择后续批量下载方式。** 不需要继续搜索未经证实的网盘链接。
+
+### A. 优先执行 IDC 官方 s5cmd 云存储方案
+
+官方 CPTAC-BRCA 页面：https://portal.imaging.datacommons.cancer.gov/collections/cptac_brca/
+官方下载文档：https://learn.canceridc.dev/data/downloading-data/downloading-data-with-s5cmd
+IDC 同时提供 AWS S3 与 Google Cloud Storage 的公开 DICOM WSI。两者无需账号/数据出站流量费；不要开通付费云主机或 BigQuery 付费项目。IDC 集合页的完整下载提示超过 1 TB，禁止使用整库 idc download cptac_brca 命令。
+
+1. 复用已有 idc-index 索引、PathDB→IDC 一对一玻片匹配结果，选择同一合格 series 的同一个实际 VOLUME DICOM 实例测速。通过 IDC Portal cohort manifest（https://learn.canceridc.dev/portal/cohort-manifests）、公开元数据或现有索引取得两源真实对象地址及大小。若已有索引仅提供 AWS 地址，用官方 GCS 清单/官方 API 取得 GCS 对应地址，不凭名字猜桶或对象。保证两源对应同一 SOP InstanceUID；无法核实时记录，勿假装同一对象。
+2. 用下节的 90 秒有界 HTTP Range 测速分别测试对应云端对象（如官方可验证的 HTTPS 地址）；之后完整文件/series 预检或正式批量下载使用 s5cmd。安装在独立工具环境，不更改论文训练环境。执行之前核对版本与帮助。
+
+PowerShell：
+```powershell
+Set-Location E:\cptac
+Get-PSDrive E
+New-Item -ItemType Directory -Force E:\cptac\speedtest\aws,E:\cptac\speedtest\gcs,E:\cptac\idc_preflight | Out-Null
+# 首选已有 s5cmd。没有时：在独立 Python 环境执行
+python -m pip install --upgrade s5cmd
+s5cmd version
+s5cmd --help
+# 以下 $AwsObject 和 $GcsObject 必须由同一真实对象的官方清单取得（s3://... 形式）。
+# 仅在完成限时测速且有足够磁盘空间后，用单文件验证；由本地脚本限制进程时间并记录退出码。
+s5cmd --no-sign-request --endpoint-url=https://s3.amazonaws.com cp "$AwsObject" 'E:\cptac\speedtest\aws\'
+s5cmd --no-sign-request --endpoint-url=https://storage.googleapis.com cp "$GcsObject" 'E:\cptac\speedtest\gcs\'
+```
+
+上面 GCS 命令使用官方文档中的 GCS S3 兼容接口；若 GCS 清单使用 gs://，按 IDC 文档/导出工具生成 s5cmd 兼容地址，确认实际桶和对象路径，不猜造。若只能取得 idc-index series 下载入口，则按照已安装版本文档使用对应 source_bucket_location 选项。单文件测速优先用较小的范围请求，不将完整下载的不同大小当作相同测试。
+
+完整 series 预检：先从选定的最快可用渠道导出**仅该 series**的逐对象 manifest，在本地 manifest 内用 cp 命令指定 E:\cptac\idc_preflight 下同一个独立 series 子目录，确保同一 WSI 全部金字塔文件齐全。保留对象大小清单，运行：
+```powershell
+# 仅选择实测更快的那个渠道；manifest 是已校验的 s5cmd 命令清单，不是普通 CSV
+s5cmd --no-sign-request --endpoint-url=https://s3.amazonaws.com run 'E:\cptac\aws_one_series_manifest.txt'
+# 或
+s5cmd --no-sign-request --endpoint-url=https://storage.googleapis.com run 'E:\cptac\gcs_one_series_manifest.txt'
+```
+
+检查每个文件的完整长度、DICOM UID 和级别，按下文做 OpenSlide/5x、10x、20x 兼容性预检。不要把 .dcm 改名为 .svs。若选择 SVS，则使用已验证的原始 SVS 读图流程。
+
+### B. TCIA 原始 SVS：Aspera Connect 官方诊断
+
+官方数据页：https://www.cancerimagingarchive.net/collection/cptac-brca/ （Tissue Slide Images 的 Download）。
+IBM 诊断入口：https://test-connect.asperasoft.com/
+IBM Windows 连通性文档：https://www.ibm.com/docs/en/aspera-on-cloud?topic=troubleshooting-windows-os-connectivity-issues
+
+上次 TLS EOF 仅说明连接失败，尚不能判定是防火墙、代理还是服务端。先使用已安装的 CLI 进行一次有界 TLS/Faspex browse 检查；如果可用则用官网实际包内路径下载单张 SVS。若 CLI 因 TLS 问题失败而官方浏览器连接可用，可尝试官方 Aspera Connect 插件并将下载目录设置到 E:\cptac\svs。按 IBM 诊断说明核查 TCP/UDP 33001（默认端口，服务器可能另配）；不得自动修改代理、系统防火墙、DNS、hosts 或关闭证书验证。需要人工连接诊断时反馈用户。90 秒无正文记失败，不盲目重试。
+
+### C. 结果与留痕
+
+历史 TCIA 页面曾提及 Box 分批下载（15 GB 限额），但目前未核实有效链接；不把历史 Box、百度网盘或第三方未验证分享作为可用渠道。PathDB 保留为备用，不重复尝试已记录长时间低速的同一任务，除非网络条件变化。报告每个渠道的实际 MiB/s、耗时、格式、失败原因、完整 WSI 数、预计目标数据量与耗时，**不要用连接成功代替下载成功**。等测速及完整 WSI 预检完成后提交脱敏记录到 psmil/main（transport_benchmark.md），注明选择建议并核验远端。保留数据本地，不上传 WSI、患者级 ID、下载 URL/token、权重。当前不启动论文训练或全量推理。
+
+---
+
 ## 2026-12-22 优先任务：只测速，暂缓全量下载（用户最新要求）
 
 当前只比较本机实际下载速度，不启动批量下载/特征提取/推理。使用同一台 Windows 电脑、同一网络、E:\cptac\speedtest 独立目录。现有的完整 654 条 PathDB 元数据、382 张候选和已有 .part 保留，不重复匹配或下载。选择一个已有 PAM50 标签并在 PathDB 和 IDC 中确认同一玻片的样本；若无法确认同一张，记录差异，只比较传输通道速度。不要把云端测试当成用户电脑的速度。
