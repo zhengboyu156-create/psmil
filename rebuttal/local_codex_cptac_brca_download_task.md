@@ -1,5 +1,47 @@
 # 本地 Codex 任务：CPTAC-BRCA 外部验证数据下载（2026-12-21）
 
+## 最新接续任务：PathDB 已有完整索引，优先验证 IDC 整张 WSI 下载
+
+本地报告已经取得 654 条唯一 PathDB 记录，完成 7 个数据页和空终止页；382 张四分类候选、115 位受试者（Basal 123/HER2 39/LumA 176/LumB 44）与已发表研究一致。保留 E:\cptac 的标签、索引、日志和 .part；不要重复抓取已完成清单。原始 Table S1A、正式纳入条件和 654/653/642 计数差异仍需核对。原 SVS 单文件 253687139 B；90 秒约 32168 B 的 range 测试（约 357 B/s）不能用于预计全量正常下载。该速度若持续，单文件约 8.2 天，所以不要仅增加超时或盲目开启高并发。尚无完整 SVS；未启动正式推理。
+
+### 1. 直接用已有元数据做官方 IDC 下载预检
+
+原始 SVS 不是模型的数学输入，模型读取的是 WSI 解码得到的多倍率 RGB patches。OpenSlide 官方 DICOM 后端支持 DICOM Slide Microscopy（https://openslide.org/formats/dicom/），包括多文件同 SeriesInstanceUID 组成的金字塔、MPP 和 objective-power 元数据。允许在独立目录 E:\cptac\idc_preflight 中下载一张已匹配的 IDC DICOM WSI，并验证读取，不必把 DICOM 改名为 SVS，不进行损失性重编码。不要改动原训练环境；若需要 OpenSlide 4.x／openslide-bin，使用隔离环境，记录版本。若现有下载预检仍有未结束进程，先确认状态，不要并发重复任务。
+
+使用已有 idc-index 安装和已下载的索引缓存（不要重复安装或全量下载集合）。官方 index 的 sm_index 每个 SeriesInstanceUID 一行，包含 ContainerIdentifier 等玻片元数据；使用下列 Python 示例确认字段实际存在，并在本地导出索引，禁止上传逐例 ID：
+```python
+from idc_index import IDCClient
+c = IDCClient()
+c.fetch_index('sm_index')
+q = '''SELECT i.PatientID, i.StudyInstanceUID, i.SeriesInstanceUID,
+             i.series_size_MB, i.SeriesDescription, s.ContainerIdentifier
+      FROM index i JOIN sm_index s ON i.SeriesInstanceUID=s.SeriesInstanceUID
+      WHERE i.collection_id='cptac_brca' AND i.Modality='SM' '''
+df = c.sql_query(q)
+df.to_csv(r'E:\cptac\idc_inventory_local.csv', index=False)
+```
+索引 schema/CLI 参考：https://idc-index.readthedocs.io/en/latest/indices_reference.html 和 https://idc-index.readthedocs.io/en/stable/cli_tools.html 。IDC 转换代码 https://github.com/ImagingDataCommons/idc-wsi-conversion/blob/main/cptacsvstodcm.sh 记录原始 slide_id → ContainerIdentifier，case_id → PatientID，specimen_id → SpecimenIdentifier 的对应关系，并含组织类型字段。按官方映射和实际元数据匹配 _同一张玻片_，不能仅按患者匹配来替换多张不同切片。记录一对一/歧义/未匹配数量、患者/WSI 四类计数；核实肿瘤 H&E 条件，不能把同患者的正常组织或 IHC 切片按 PAM50 归为肿瘤亚型。对候选进行一致、预定义的纳入规则筛选，不用后续模型表现来选择。先选一张确认同一玻片的完整 series（优先文件量较小但满足完整金字塔，尽量与 SVS 已索引的目标切片匹配）。
+
+Windows PowerShell（实际 Series UID 由已核验的本地匹配表取得，不使用示例 UID）：
+```powershell
+Set-Location E:\cptac
+$SeriesUid = '<实际核验后的 SeriesInstanceUID>'
+idc download $SeriesUid --download-dir 'E:\cptac\idc_preflight'
+```
+执行前检查 `idc download --help`，确认本地版本的选项。记录开始/结束时间、预计/实际字节、退出状态。如果 AWS 通道连接失败，使用官方 idc-index API 文档中当前版本支持的 source_bucket_location='gcs' 选项试同一 series 的 GCS 源；只使用官方索引地址，不更改 TLS 校验或系统安全配置。避免把 198 位 IDC 受试者的全量数据下载下来。
+
+### 2. 验证 DICOM 可以复用原有 WSI pipeline
+
+下载成功后，保持同一 series 的全部 DICOM 文件在同一个目录；用 pydicom 检查 SeriesInstanceUID、SOP InstanceUID、ImageType 的 VOLUME、ContainerIdentifier、SpecimenIdentifier / tissue/stain、分辨率属性、拼接和文件完整性；与官方索引的实例数核对。使用 OpenSlide 4.x 实际打开一个 VOLUME .dcm，OpenSlide 会检索同目录的同 series 文件并构建金字塔。只用此 series，不混合不同切片。读取 level_dimensions / level_downsamples / openslide.mpp-x / openslide.mpp-y / openslide.objective-power，抽样读取覆盖实质组织的视野，并与 PathDB 对应玻片尺寸与物理分辨率的元数据比较。若原 BRCA4 切块代码过滤 .svs 或依赖 Aperio 属性，则建立单独外部验证 adapter，不修改训练 baseline，按实际 MPP 和原有预处理规格提取 5x/10x/20x RGB patches；验证各倍率 patch shape、组织遮罩、物理视野、坐标转换和 CONCH 输入尺寸/归一化与原方案一致。无需重训练，不要启动全量特征提取或推理。原 SVS 未完整下载，所以不能声称已做逐像素 SVS/DICOM 一致性对照；明确这是官方转换版本的外部验证输入。
+
+### 3. 放行条件与交付
+
+只有实际下载完整 series 且能用原配置的 WSI 读取和 3 个倍率预处理进行小规模测试后，才可按已冻结、已审计的一对一匹配清单批量下载匹配的 IDC series 至 E:\cptac\dicom。若格式预检失败，保留文件并报告原因，请用户决定是否改用可正常访问 TCIA 原始 SVS 的网络/机器。继续核对原始 PAM50 标签及纳入规则；报告实际匹配计数，不强求 382，也不要将不同访问版本的文件合并成假定相同的 cohort。路径、患者映射、URL和实际 DICOM 数据仅留本地；提交及推送至 psmil/main 的是脚本、版本、脱敏计数、完整性/读图/多倍率预检日志、下载速度和事实限制。更新 rebuttal/cptac_brca_external_download/README.md。若成功下载一张也必须如实区分一张预检和全量下载。
+
+补充：原 PathDB downloader 使用 1 MiB iter_content chunk，慢链路中可能因没有收足一块导致本次未写入缓冲的数据丢失，可在原 SVS 备用通道中用 64 KiB 或更小数据块配合有界读超时，记录实际进度并校验 Range；这只改善续传进度，不是带宽问题的根治方案。验证后才允许批量下载。继续使用原 BRCA4/CONCH 训练权重及源文本，禁止基于外部测试标签调参。
+
+---
+
 ## 2026-12-22 最新执行要求：固定 E:\cptac，优先改走 PathDB HTTPS
 
 **此更新优先于下面的旧版 Aspera 下载安排。** 用户指定所有下载均保存到 `E:\cptac`。保留已经存在的工具、标签表、日志和可用索引，不要从头重复下载或删除已有文件。建议子目录：`E:\cptac\metadata`、`E:\cptac\svs`、`E:\cptac\logs`。不得把数据写到 C 盘或上传 Git。先检查 E 盘可用空间。
