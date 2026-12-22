@@ -30,7 +30,15 @@ The installed Aspera CLI was 4.29.1. Browsing the official public package return
 | Initial matched series | 7 | 260,836,486 | 28.8 s | Failed. VOLUME images use `YBR_FULL_422` with JPEG2000 transfer syntax `.91`, a combination OpenSlide 4.0.1 reports as unsupported |
 | Format-compatible matched series | 6 | 47,538,554 | 12.51 s | Passed. One DICOM series opened with three VOLUME levels |
 
-Both downloads were made with s5cmd 2.3.0 and the official GCS endpoint. Every downloaded file length matched the GCS object listing. The second series reported 20× objective power, 0.4942 µm/pixel, and level downsamples near 1×, 4×, and 8×. A small tissue-region test read a 256×256 RGB patch at 20×, 10×, and 5× physical scales. The 10× crop was downsampled from a 512×512 level-0 read. No CONCH embedding was computed. One series failed its reader preflight and a second format-compatible series was therefore used to complete the multi-scale read check. Neither sample was selected by model performance.
+Both downloads were made with s5cmd 2.3.0 and the official GCS endpoint. Every downloaded file length matched the GCS object listing. The second series reported 20× objective power, 0.4942 µm/pixel, and level downsamples near 1×, 4×, and 8×. A small tissue-region test read a 256×256 RGB patch at 20×, 10×, and 5× physical scales. The 10× crop was downsampled from a 512×512 level-0 read. No CONCH embedding was computed during this original reader-only check. One series failed its reader preflight and a second format-compatible series was therefore used to complete the multi-scale read check. Neither sample was selected by model performance.
+
+## Follow-up run with the established CONCH extractor
+
+After the reader preflight, the previous CODMIL-DYNREFER `extract_features_multi_resolution.py` pipeline was run against the second DICOM VOLUME sample. It used `conch_v1`, the explicitly selected local CONCH checkpoint, 5×/10×/20× target resolutions, 256-pixel physical patch windows, 224-pixel encoder inputs, cascade maps, and CUDA FP16 inference. The exact local checkpoint remains under D drive and was not uploaded. Its SHA-256 was `40a9644b9ba0e83a74576e0a5e5f7313599fa9c9cdaf3c20f8a3e271b0e9ae7c`.
+
+The script exited successfully and reported 26.7 seconds for the slide. It saved finite 512-dimensional feature matrices with 51 rows at 5×, 162 at 10×, and 599 at 20×. The matching HDF5 feature and coordinate arrays had consistent row counts. Four directional cross-scale mapping tensors and the map metadata were also produced. There were no error or traceback lines in the run log. The local outputs and full log remain in `E:\cptac\conch_preflight_codmil` and were not uploaded.
+
+This is a successful end-to-end CONCH extraction check for one IDC DICOM VOLUME. The first sample's transfer syntax failure remains unresolved, and one passing sample cannot establish compatibility for the full cohort. No batch feature extraction or batch WSI download was started. Original TCIA SVS feature extraction also remains untested.
 
 ## Cohort estimate and limits
 
