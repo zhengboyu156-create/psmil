@@ -1,0 +1,32 @@
+{
+  "dataset": "BRCA4",
+  "backbone": "CONCH",
+  "model": "MGPATH-CONCH local adapter",
+  "seed": 2023,
+  "folds": 5,
+  "max_epochs": 30,
+  "early_stopping": false,
+  "metrics": {
+    "auc_ovr_macro": {
+      "mean": 0.8047057264540054,
+      "sd_population": 0.03187640466695629,
+      "sd_sample": 0.035638903856802906
+    },
+    "bacc": {
+      "mean": 0.562732727145941,
+      "sd_population": 0.06711321865111623,
+      "sd_sample": 0.07503485954635132
+    },
+    "f1_macro": {
+      "mean": 0.5638292218308235,
+      "sd_population": 0.060631578197491286,
+      "sd_sample": 0.06778816521634234
+    }
+  },
+  "metric_definitions": {
+    "auc_ovr_macro": "Macro-average one-vs-rest ROC AUC",
+    "bacc": "Macro-average recall across classes",
+    "f1_macro": "Macro-F1"
+  },
+  "source": "Per-slide labels and probabilities in the completed local run; probabilities converted to predicted classes by argmax for BAcc and F1m."
+}
