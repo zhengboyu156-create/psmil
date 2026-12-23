@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/mnt/a-3/mgpath_conch_tcga_30ep/code/run_tcga_conch_five_folds.py", line 43, in <module>
+    raise RuntimeError(f'Fold {fold} failed with {proc.returncode}')
+RuntimeError: Fold 2 failed with 1

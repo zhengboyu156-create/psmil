@@ -1,0 +1,16 @@
+{
+  "state": "ALL_FOLDS_FINISHED",
+  "updated": "2026-12-23T12:14:11+0800",
+  "max_epochs": 30,
+  "early_stopping": false,
+  "seed": 2023,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "slides": 1016,
+  "results": "/mnt/a-3/mgpath_conch_tcga_30ep/results"
+}
