@@ -1,0 +1,68 @@
+
+Load Dataset
+label column: label
+label dictionary: {'LUAD': 0, 'LUSC': 1}
+number of classes: 2
+slide-level counts:
+ label
+0    520
+1    496
+Name: count, dtype: int64
+Patient-LVL; Number of samples registered in class 0: 459
+Slide-LVL; Number of samples registered in class 0: 520
+Patient-LVL; Number of samples registered in class 1: 462
+Slide-LVL; Number of samples registered in class 1: 496
+split_dir:  splits/task_tcga_lung_plip_100
+################# Settings ###################
+num_splits:  5
+k_start:  0
+k_end:  1
+task:  task_tcga_lung_plip
+max_epochs:  30
+results_dir:  /mnt/a-3/mgpath_plip_tcga_30ep/results
+lr:  0.0009
+experiment:  MGPATH_PLIP_TCGA_LUNG_PSM5FOLD_FIXED30_S2023
+seed:  2023
+use_drop_out:  True
+weighted_sample:  False
+opt:  adam
+split_dir:  splits/task_tcga_lung_plip_100
+===================Training fold: 0========================================
+splits:  splits/task_tcga_lung_plip_100/splits_0.csv
+
+Training Fold 0!
+
+Init train/val/test splits...
+Done!
+Training on 620 samples
+Validating on 192 samples
+Testing on 204 samples
+
+Init loss function... Done!
+
+Init Model... Done!
+
+Init optimizer ... Done!
+
+Init Loaders... Done!
+
+Setup EarlyStopping... Done!
+Total number of parameters: 299521
+Total number of trainable parameters: 299521
+Epoch: 0, train_loss: 0.5469, train_error: 0.2742
+class 0: acc 0.7460, correct 235/315
+class 1: acc 0.7049, correct 215/305
+
+Val Set, val_loss: 0.6731, val_error: 0.3698, auc: 0.9014, f1:  0.6044
+class 0: acc 0.3495, correct 36/103
+class 1: acc 0.9551, correct 85/89
+Epoch: 1, train_loss: 0.4447, train_error: 0.1887
+class 0: acc 0.8286, correct 261/315
+class 1: acc 0.7934, correct 242/305
+
+Val Set, val_loss: 0.3581, val_error: 0.1250, auc: 0.9365, f1:  0.8723
+class 0: acc 0.9515, correct 98/103
+class 1: acc 0.7865, correct 70/89
+Epoch: 2, train_loss: 0.3767, train_error: 0.1581
+class 0: acc 0.8381, correct 264/315
+class 1: acc 0.8459, correct 258/305

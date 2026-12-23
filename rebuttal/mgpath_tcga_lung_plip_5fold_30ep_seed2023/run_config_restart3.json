@@ -1,0 +1,13 @@
+{
+  "dataset": "TCGA-Lung PSM 1,016",
+  "backbone": "PLIP image features, 512-d; PLIP text features mean over 5x/10x/20x",
+  "splits": "same five fixed PSM folds as MGPATH-CONCH run",
+  "seed": 2023,
+  "max_epochs": 30,
+  "early_stopping": false,
+  "lr": 0.0009,
+  "drop_out": true,
+  "typeGNN": "gat_conv",
+  "ratio_graph": 0.2,
+  "method_note": "Matched MGPATH graph/attention/OT adapter using cached PLIP prototypes with a learnable feature-space context residual; no PLIP encoder is trained during MIL."
+}

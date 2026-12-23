@@ -1,0 +1,27 @@
+{
+  "dataset": "TCGA-Lung PSM fixed 5-fold",
+  "slides": 1016,
+  "seed": 2023,
+  "max_epochs": 30,
+  "early_stopping": false,
+  "folds_completed": 5,
+  "sample_sd_descriptive_only": true,
+  "metrics": {
+    "AUC": {
+      "mean": 0.960094127948708,
+      "sample_sd": 0.016316418417272754
+    },
+    "BACC": {
+      "mean": 0.9001171446784916,
+      "sample_sd": 0.027708307242790896
+    },
+    "Macro_F1": {
+      "mean": 0.900087119917569,
+      "sample_sd": 0.027390772529146096
+    },
+    "Accuracy": {
+      "mean": 0.900810571614755,
+      "sample_sd": 0.0263693661657994
+    }
+  }
+}

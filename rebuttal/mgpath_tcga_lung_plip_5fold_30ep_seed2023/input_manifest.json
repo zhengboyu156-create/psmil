@@ -1,0 +1,64 @@
+{
+  "dataset": "TCGA-Lung PSM 1016",
+  "slides": 1016,
+  "labels": {
+    "0": "LUAD",
+    "1": "LUSC"
+  },
+  "feature_source": "remote existing PLIP 512-d feature caches under /mnt/a-3/plip/plip/image/tcga_lung",
+  "feature_coverage": {
+    "5x": 1016,
+    "10x": 1016,
+    "20x": 1016
+  },
+  "scale_mapping": "MGPATH 1024 level uses 10x for source 40x and 20x for source 20x; MGPATH 2048 level uses 5x for source 40x and 10x for source 20x, following the existing PSM TCGA PLIP comparison mapping",
+  "magnification_map_sha256": "28cbdb09b4a27da0573a627afd1a47b1b1b13dafba6a49211c66026e06ebe43d",
+  "graph_construction": "four-neighbor coordinate graph using same-slide MGPATH patch_attrs patch_size and downsample; graph pickle stores edge index only and loader reuses the feature tensor as graph nodes",
+  "storage_policy": "input feature paths are symlinks to existing remote .pt files; no dense PLIP features or WSI were copied",
+  "text_features": "classwise normalized mean of the existing remote 5x, 10x and 20x lung PLIP text features, used identically at both model branches",
+  "splits": {
+    "0": {
+      "train": 620,
+      "val": 192,
+      "test": 204
+    },
+    "1": {
+      "train": 616,
+      "val": 208,
+      "test": 192
+    },
+    "2": {
+      "train": 602,
+      "val": 206,
+      "test": 208
+    },
+    "3": {
+      "train": 604,
+      "val": 206,
+      "test": 206
+    },
+    "4": {
+      "train": 606,
+      "val": 204,
+      "test": 206
+    }
+  },
+  "selected_scale_counts": {
+    "20x": 98,
+    "10x": 1016,
+    "5x": 918
+  },
+  "graph_stats": {
+    "s": {
+      "slides": 1016,
+      "nodes_total": 4379932,
+      "edges_total": 16950090
+    },
+    "l": {
+      "slides": 1016,
+      "nodes_total": 1132668,
+      "edges_total": 4270826
+    }
+  },
+  "status": "INPUTS_STAGED"
+}

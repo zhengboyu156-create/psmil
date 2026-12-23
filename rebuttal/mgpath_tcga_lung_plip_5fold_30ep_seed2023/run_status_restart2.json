@@ -1,0 +1,10 @@
+{
+  "state": "TRAINING",
+  "updated": "2026-12-23T16:09:50+0800",
+  "max_epochs": 30,
+  "early_stopping": false,
+  "seed": 2023,
+  "fold": 3,
+  "total_folds": 5,
+  "log": "/mnt/a-3/mgpath_plip_tcga_30ep/logs/restart2/fold3.log"
+}
