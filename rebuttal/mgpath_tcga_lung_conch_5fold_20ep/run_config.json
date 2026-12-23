@@ -1,0 +1,34 @@
+{
+  "dataset": "TCGA-Lung PSM 1,016",
+  "splits": "five fixed PSM folds at input/splits/task_tcga_lung_conch_100",
+  "features": "remote existing CONCH 512-d PT embeddings, same 1,016 slides",
+  "text": "per-class normalized mean of remote CONCH 5x/10x/20x text vectors used at both branches",
+  "model": "MGPATH-CONCH adapter with 512-d input and direct feature-cache loader",
+  "seed": 2023,
+  "max_epochs": 20,
+  "early_stopping": false,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "lr": 0.0009,
+  "dropout": true,
+  "typeGNN": "gat_conv",
+  "ratio_graph": 0.2,
+  "differences_from_archived_MGPATH_PLIP_TCGA": "max epochs changed from 50 to 20 and early stopping disabled as requested; CONCH text prototypes replace PLIP text encoder; remote CONCH features are read through symlinks without copying",
+  "mgpath_source_commit": "ed703fd6e1ae200b4821d611ec895dd75ecf8219",
+  "sha256": {
+    "magnification_mapping.csv": "28cbdb09b4a27da0573a627afd1a47b1b1b13dafba6a49211c66026e06ebe43d",
+    "lung_conch_text_features_mean_5_10_20x.pt": "481d7990ba4fac256ef1b8c8a1d9311bba3a2adf24f9bcfe247a67d1972dbf8a",
+    "run_mgpath_conch_tcga_adapter.py": "76f8d19dfe9a1f54b03a125bf42a22cb74228a9bc3a443da3cc5a7314d87d849",
+    "prepare_tcga_conch_inputs.py": "ceae0b2a14198d8a9f28365b6b49616d780311078ec74f863c32baf6ea597d14",
+    "run_tcga_conch_five_folds.py": "621dac10fdaf10bb31f2d49214ecccdd0132dd9365f7345da2148f8d045d3447"
+  },
+  "started_at": "2026-12-23T08:18:32+0800",
+  "mgpath_core_file_sha256": "e97b56c2e1a7d482718a79c5e850db388455e3dd22451bfc6caa15fcbf7dfd08",
+  "result_root": "/mnt/a-3/mgpath_conch_tcga_20ep/results/MGPATH_CONCH_TCGA_LUNG_PSM5FOLD_FIXED20_S2023_s2023",
+  "mgpath_source_commit_verification": "verified against pinned local third_party/MGPATH submodule by matching src/models/mgpath.py SHA-256"
+}

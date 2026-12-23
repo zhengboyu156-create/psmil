@@ -1,0 +1,21 @@
+{
+  "included": [
+    "README and metrics",
+    "per-slide held-out predictions",
+    "five fold logs",
+    "fixed split membership CSVs",
+    "input and run manifests",
+    "magnification mapping",
+    "run and analysis scripts",
+    "upstream per-fold prediction pickle outputs"
+  ],
+  "excluded": [
+    "trained model checkpoints and weights",
+    "raw WSI",
+    "image feature tensors",
+    "text feature tensors",
+    "third-party source archives",
+    "temporary smoke-test logs and outputs"
+  ],
+  "reason": "Archive experiment evidence and reproducible metadata while excluding large or sensitive model/data artifacts."
+}
