@@ -1,0 +1,72 @@
+{
+  "method": "recomputed from per-slide probabilities in split_*_results.pkl",
+  "prediction_coverage": "each of 1016 target slides appears exactly once as held-out test data",
+  "fold_metrics": [
+    {
+      "fold": 0,
+      "n_test": 204,
+      "test_auc": 0.971837754709727,
+      "test_bacc": 0.9362745098039216,
+      "test_macro_f1": 0.9362607253587136,
+      "test_accuracy": 0.9362745098039216
+    },
+    {
+      "fold": 1,
+      "n_test": 192,
+      "test_auc": 0.9871277408094251,
+      "test_bacc": 0.9284935093269335,
+      "test_macro_f1": 0.9313059033989266,
+      "test_accuracy": 0.9322916666666666
+    },
+    {
+      "fold": 2,
+      "n_test": 208,
+      "test_auc": 0.9877947295423024,
+      "test_bacc": 0.9709662505779011,
+      "test_macro_f1": 0.9711298232627001,
+      "test_accuracy": 0.9711538461538461
+    },
+    {
+      "fold": 3,
+      "n_test": 206,
+      "test_auc": 0.9769042232277527,
+      "test_bacc": 0.9370286576168929,
+      "test_macro_f1": 0.9368917167432544,
+      "test_accuracy": 0.9368932038834952
+    },
+    {
+      "fold": 4,
+      "n_test": 206,
+      "test_auc": 0.9700943396226415,
+      "test_bacc": 0.9161320754716982,
+      "test_macro_f1": 0.9170358437374144,
+      "test_accuracy": 0.9174757281553398
+    }
+  ],
+  "mean_std_population": {
+    "test_auc": {
+      "mean": 0.9787517575823698,
+      "std": 0.0074578836345423
+    },
+    "test_bacc": {
+      "mean": 0.9377790005594695,
+      "std": 0.018215541627610073
+    },
+    "test_macro_f1": {
+      "mean": 0.9385248025002019,
+      "std": 0.01780319210848588
+    },
+    "test_accuracy": {
+      "mean": 0.938817790932654,
+      "std": 0.017628764692986697
+    }
+  },
+  "pooled_metrics": {
+    "n_test": 1016,
+    "auc": 0.9734006668734492,
+    "bacc": 0.9385700992555832,
+    "macro_f1": 0.9388816443119722,
+    "accuracy": 0.9389763779527559
+  },
+  "note": "The original ViLa summary() implementation appended test labels/predictions after the loop, so its printed and CSV Macro-F1 was based on only the final sample. The raw upstream CSVs were preserved with *_raw_upstream.csv names. Corrected CSVs replace them."
+}

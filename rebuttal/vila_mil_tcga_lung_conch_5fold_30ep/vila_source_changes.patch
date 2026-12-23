@@ -1,0 +1,322 @@
+diff --git a/datasets/dataset_generic.py b/datasets/dataset_generic.py
+index c9de781..c156834 100644
+--- a/datasets/dataset_generic.py
++++ b/datasets/dataset_generic.py
+@@ -335,6 +335,16 @@ class Generic_MIL_Dataset(Generic_WSI_Classification_Dataset):
+ 		if not self.use_h5:
+ 			if self.data_dir_s and self.data_dir_l:
+ 				if(self.mode == 'transformer'):
++					# CONCH features are stored as one tensor per slide on the remote host.
++					# Read the original tensors and their matched multiscale coordinates directly.
++					if os.path.basename(data_dir_s).startswith('pt_files_') and os.path.basename(data_dir_l).startswith('pt_files_'):
++						features_s = torch.load(os.path.join(data_dir_s, '{}.pt'.format(slide_id)), map_location='cpu', weights_only=True)
++						features_l = torch.load(os.path.join(data_dir_l, '{}.pt'.format(slide_id)), map_location='cpu', weights_only=True)
++						map_path = os.path.join(os.path.dirname(data_dir_s), 'multi_zoom_map', '{}_map_info.pt'.format(slide_id))
++						map_info = torch.load(map_path, map_location='cpu', weights_only=False)
++						coords_s = torch.from_numpy(np.asarray(map_info['coords'][10]).copy())
++						coords_l = torch.from_numpy(np.asarray(map_info['coords'][20]).copy())
++						return features_s, coords_s, features_l, coords_l, label
+ 					scale_s = h5py.File(os.path.join(data_dir_s, '{}.h5'.format(slide_id)), 'r')
+ 					scale_l = h5py.File(os.path.join(data_dir_l, '{}.h5'.format(slide_id)), 'r')
+ 					features_s = torch.from_numpy(np.array(scale_s['features']))
+@@ -369,4 +379,4 @@ class Generic_Split(Generic_MIL_Dataset):
+ 			self.slide_cls_ids[i] = np.where(self.slide_data['label'] == i)[0]
+ 
+ 	def __len__(self):
+-		return len(self.slide_data)
+\ No newline at end of file
++		return len(self.slide_data)
+diff --git a/main.py b/main.py
+index 8366518..690af8f 100644
+--- a/main.py
++++ b/main.py
+@@ -28,7 +28,7 @@ parser.add_argument('--split_dir', type=str, default=None)
+ parser.add_argument('--log_data', action='store_true', default=False, help='log data using tensorboard')
+ parser.add_argument('--testing', action='store_true', default=False, help='debugging tool')
+ parser.add_argument('--early_stopping', action='store_true', default=False, help='enable early stopping')
+-parser.add_argument('--opt', type=str, choices = ['adam', 'sgd'], default='adam')
++parser.add_argument('--opt', type=str, choices = ['adam', 'adamw', 'sgd'], default='adam')
+ parser.add_argument('--drop_out', action='store_true', default=False, help='enabel dropout (p=0.25)')
+ parser.add_argument('--model_type', type=str, choices=['ViLa_MIL'], default='ViLa_MIL', help='type of model')
+ parser.add_argument('--mode', type=str, choices=['transformer'], default='transformer')
+@@ -39,10 +39,16 @@ parser.add_argument('--bag_loss', type=str, choices=['svm', 'ce', 'focal'], defa
+ parser.add_argument('--task', type=str)
+ parser.add_argument("--text_prompt", type=str, default=None)
+ parser.add_argument("--text_prompt_path", type=str, default=None)
++parser.add_argument('--input_dim', type=int, default=1024, help='per-scale image/text embedding size')
++parser.add_argument('--external_text_features_s', type=str, default=None, help='precomputed text feature tensor for the low-scale branch')
++parser.add_argument('--external_text_features_l', type=str, default=None, help='precomputed text feature tensor for the high-scale branch')
+ parser.add_argument("--prototype_number", type=int, default=None)
+ 
+ args = parser.parse_args()
+-args.text_prompt = np.array(pd.read_csv(args.text_prompt_path, header=None)).squeeze()
++if args.text_prompt_path:
++    args.text_prompt = np.array(pd.read_csv(args.text_prompt_path, header=None)).squeeze()
++else:
++    args.text_prompt = None
+ 
+ def seed_torch(seed=7):
+     import random
+@@ -72,7 +78,11 @@ settings = {'num_splits': args.k,
+             'mode': args.mode,
+             "use_drop_out": args.drop_out,
+             'weighted_sample': args.weighted_sample,
+-            'opt': args.opt}
++            'opt': args.opt,
++            'reg': args.reg,
++            'input_dim': args.input_dim,
++            'external_text_features_s': args.external_text_features_s,
++            'external_text_features_l': args.external_text_features_l}
+ 
+ print('\nLoad Dataset')
+ 
+diff --git a/models/model_ViLa_MIL.py b/models/model_ViLa_MIL.py
+index 6247a0d..98d9656 100644
+--- a/models/model_ViLa_MIL.py
++++ b/models/model_ViLa_MIL.py
+@@ -9,9 +9,16 @@ logger = logging.getLogger(__name__)
+ import torch
+ import torch.nn as nn
+ from torch.nn import functional as F
+-import clip
+-from clip.simple_tokenizer import SimpleTokenizer as _Tokenizer
+-_tokenizer = _Tokenizer()
++try:
++    import clip
++    from clip.simple_tokenizer import SimpleTokenizer as _Tokenizer
++    _tokenizer = _Tokenizer()
++except ImportError:
++    # CONCH-feature mode uses precomputed text embeddings and does not need
++    # OpenAI CLIP's tokenizer or checkpoint at runtime.
++    clip = None
++    _Tokenizer = None
++    _tokenizer = None
+ 
+ 
+ class TextEncoder(nn.Module):
+@@ -36,6 +43,8 @@ class TextEncoder(nn.Module):
+ class PromptLearner(nn.Module):
+     def __init__(self, classnames, clip_model):
+         super().__init__()
++        if clip is None or _tokenizer is None:
++            raise ImportError('The original CLIP prompt path requires the OpenAI clip package')
+         n_cls = len(classnames)
+         n_ctx = 16
+         ctx_init = ""
+@@ -175,9 +184,33 @@ class ViLa_MIL_Model(nn.Module):
+         self.attention_U = nn.Sequential(nn.Linear(self.L, self.D), nn.Sigmoid())
+         self.attention_weights = nn.Linear(self.D, self.K)
+ 
+-        clip_model, _ = clip.load("RN50", device="cpu")
+-        self.prompt_learner = PromptLearner(config.text_prompt, clip_model.float())
+-        self.text_encoder = TextEncoder(clip_model.float())
++        text_path_s = getattr(config, 'external_text_features_s', None)
++        text_path_l = getattr(config, 'external_text_features_l', None)
++        if bool(text_path_s) != bool(text_path_l):
++            raise ValueError('Provide both external text feature paths or neither')
++        self.use_external_text_features = bool(text_path_s and text_path_l)
++        if self.use_external_text_features:
++            text_s = torch.load(text_path_s, map_location='cpu', weights_only=True)
++            text_l = torch.load(text_path_l, map_location='cpu', weights_only=True)
++            text_s = torch.as_tensor(text_s, dtype=torch.float32)
++            text_l = torch.as_tensor(text_l, dtype=torch.float32)
++            expected_shape = (num_classes, config.input_size)
++            if tuple(text_s.shape) != expected_shape or tuple(text_l.shape) != expected_shape:
++                raise ValueError(
++                    f'CONCH text vectors must each have shape {expected_shape}, '
++                    f'got {tuple(text_s.shape)} and {tuple(text_l.shape)}'
++                )
++            self.register_buffer('text_features_s', text_s)
++            self.register_buffer('text_features_l', text_l)
++        else:
++            if clip is None:
++                raise ImportError(
++                    'Original ViLa mode requires the OpenAI clip package. '
++                    'For external-text mode, provide both external_text_features_s and external_text_features_l.'
++                )
++            clip_model, _ = clip.load("RN50", device="cpu")
++            self.prompt_learner = PromptLearner(config.text_prompt, clip_model.float())
++            self.text_encoder = TextEncoder(clip_model.float())
+ 
+         self.norm = nn.LayerNorm(config.input_size)
+         self.cross_attention_1 = MultiheadAttention(embed_dim=config.input_size, num_heads=1)
+@@ -187,9 +220,15 @@ class ViLa_MIL_Model(nn.Module):
+         trunc_normal_(self.learnable_image_center, std=.02)
+ 
+     def forward(self, x_s, coord_s, x_l, coords_l, label):
+-        prompts = self.prompt_learner()
+-        tokenized_prompts = self.prompt_learner.tokenized_prompts
+-        text_features = self.text_encoder(prompts, tokenized_prompts)
++        if self.use_external_text_features:
++            text_features_low = self.text_features_s
++            text_features_high = self.text_features_l
++        else:
++            prompts = self.prompt_learner()
++            tokenized_prompts = self.prompt_learner.tokenized_prompts
++            text_features = self.text_encoder(prompts, tokenized_prompts)
++            text_features_low = text_features[:self.num_classes]
++            text_features_high = text_features[self.num_classes:]
+ 
+         M = x_s.float()
+         compents, _ = self.cross_attention_1(self.learnable_image_center, M, M) 
+@@ -215,18 +254,16 @@ class ViLa_MIL_Model(nn.Module):
+         A_high = F.softmax(A_high, dim=1)  
+         image_features_high = torch.mm(A_high, H_high)  
+ 
+-        text_features_low = text_features[:self.num_classes]
+         image_context = torch.cat((compents.squeeze(), M), dim=0)
+         text_context_features, _ = self.cross_attention_2(text_features_low.unsqueeze(1), image_context, image_context)
+         text_features_low = text_context_features.squeeze() + text_features_low
+ 
+-        text_features_high = text_features[self.num_classes:]
+         image_context_high = torch.cat((compents_high.squeeze(), M_high), dim=0)
+         text_context_features_high, _ = self.cross_attention_2(text_features_high.unsqueeze(1), image_context_high, image_context_high)
+         text_features_high = text_context_features_high.squeeze() + text_features_high
+ 
+-        logits_low = image_features_low @ text_features_low.T.cuda()
+-        logits_high = image_features_high @ text_features_high.T.cuda()
++        logits_low = image_features_low @ text_features_low.T.to(image_features_low.device)
++        logits_high = image_features_high @ text_features_high.T.to(image_features_high.device)
+         logits = logits_low + logits_high
+ 
+         loss = self.loss_ce(logits, label)
+diff --git a/models/model_utils.py b/models/model_utils.py
+index 2cebb95..8207049 100644
+--- a/models/model_utils.py
++++ b/models/model_utils.py
+@@ -375,7 +375,12 @@ def multi_head_attention_forward(
+ 
+ import torch
+ from torch import Tensor
+-from torch.nn.modules.linear import _LinearWithBias
++try:
++    # _LinearWithBias was removed from recent PyTorch releases. nn.Linear has
++    # the same constructor and parameter layout used by this upstream code.
++    from torch.nn.modules.linear import _LinearWithBias
++except ImportError:
++    from torch.nn import Linear as _LinearWithBias
+ from torch.nn.init import xavier_uniform_
+ from torch.nn.init import constant_
+ from torch.nn.init import xavier_normal_
+@@ -533,7 +538,12 @@ class MultiheadAttention(Module):
+ 
+ 
+ # for graph construction
+-import nmslib
++try:
++    import nmslib
++except ImportError:
++    # The ViLa training path does not use Hnsw/pt2graph. Keep the module
++    # importable on systems without the optional graph-construction package.
++    nmslib = None
+ import math
+ class Hnsw:
+     def __init__(self, space='cosinesimil', index_params=None,
+@@ -544,6 +554,8 @@ class Hnsw:
+         self.print_progress = print_progress
+ 
+     def fit(self, X):
++        if nmslib is None:
++            raise ImportError('nmslib is required only for Hnsw/pt2graph operations')
+         index_params = self.index_params
+         if index_params is None:
+             index_params = {'M': 16, 'post': 0, 'efConstruction': 400}
+diff --git a/utils/core_utils.py b/utils/core_utils.py
+index 4b46ecc..6fd3049 100644
+--- a/utils/core_utils.py
++++ b/utils/core_utils.py
+@@ -128,12 +128,20 @@ def train(datasets, cur, args):
+     model_dict = {"dropout": args.drop_out, 'n_classes': args.n_classes}
+ 
+     if args.model_type == 'ViLa_MIL':
+-        import ml_collections
++        try:
++            import ml_collections
++            config = ml_collections.ConfigDict()
++        except ImportError:
++            # This configuration only stores attributes, so SimpleNamespace
++            # is sufficient when ml-collections is absent from the runtime.
++            from types import SimpleNamespace
++            config = SimpleNamespace()
+         from models.model_ViLa_MIL import ViLa_MIL_Model
+-        config = ml_collections.ConfigDict()
+-        config.input_size = 1024
++        config.input_size = getattr(args, 'input_dim', 1024)
+         config.hidden_size = 192
+         config.text_prompt = args.text_prompt
++        config.external_text_features_s = getattr(args, 'external_text_features_s', None)
++        config.external_text_features_l = getattr(args, 'external_text_features_l', None)
+         config.prototype_number = args.prototype_number
+         model_dict = {'config': config, 'num_classes':args.n_classes}
+         model = ViLa_MIL_Model(**model_dict)
+@@ -156,7 +164,7 @@ def train(datasets, cur, args):
+     optimizer = get_optim(model, args)
+     print('Done!')
+ 
+-    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, 'min', factor=0.1, patience=10, verbose=True)
++    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, 'min', factor=0.1, patience=10)
+ 
+     print('\nInit Loaders...', end=' ')
+     train_loader = get_split_loader(train_split, training=True, testing = args.testing, weighted = args.weighted_sample, mode=args.mode)
+@@ -269,8 +277,8 @@ def validate(cur, epoch, model, loader, n_classes, early_stopping = None, writer
+             val_loss += loss.item()
+             error = calculate_error(Y_hat, label)
+             val_error += error
+-            all_pred.append(Y_hat.cpu())
+-            all_label.append(label.cpu())
++            all_pred.append(int(Y_hat.detach().cpu().item()))
++            all_label.append(int(label.detach().cpu().item()))
+ 
+     val_error /= len(loader)
+     val_loss /= len(loader)
+@@ -333,9 +341,8 @@ def summary(mode, model, loader, n_classes):
+             patient_results.update({slide_id: {'slide_id': np.array(slide_id), 'prob': probs, 'label': label.item()}})
+             error = calculate_error(Y_hat, label)
+             test_error += error
+-
+-            all_pred.append(Y_hat.cpu())
+-            all_label.append(label.cpu())
++            all_pred.append(int(Y_hat.detach().cpu().item()))
++            all_label.append(int(label.detach().cpu().item()))
+ 
+         test_error /= len(loader)
+         test_f1 = f1_score(all_label, all_pred, average='macro')
+diff --git a/utils/eval_utils.py b/utils/eval_utils.py
+index 5926d28..faee8e8 100644
+--- a/utils/eval_utils.py
++++ b/utils/eval_utils.py
+@@ -16,12 +16,18 @@ def initiate_model(args, ckpt_path):
+         model_dict.update({"size_arg": args.model_size})
+     
+     if args.model_type == 'ViLa_MIL':
+-        import ml_collections
++        try:
++            import ml_collections
++            config = ml_collections.ConfigDict()
++        except ImportError:
++            from types import SimpleNamespace
++            config = SimpleNamespace()
+         from models.model_ViLa_MIL import ViLa_MIL_Model
+-        config = ml_collections.ConfigDict()
+-        config.input_size = 1024
++        config.input_size = getattr(args, 'input_dim', 1024)
+         config.hidden_size = 192
+         config.text_prompt = args.text_prompt
++        config.external_text_features_s = getattr(args, 'external_text_features_s', None)
++        config.external_text_features_l = getattr(args, 'external_text_features_l', None)
+         model_dict = {'config': config, 'num_classes':args.n_classes}
+         model = ViLa_MIL_Model(**model_dict)
+ 
+diff --git a/utils/utils.py b/utils/utils.py
+index 5414f7f..25c950e 100644
+--- a/utils/utils.py
++++ b/utils/utils.py
+@@ -73,6 +73,8 @@ def get_split_loader(split_dataset, training = False, testing = False, weighted
+ def get_optim(model, args):
+ 	if args.opt == "adam":
+ 		optimizer = optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=args.lr, weight_decay=args.reg)
++	elif args.opt == "adamw":
++		optimizer = optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=args.lr, weight_decay=args.reg)
+ 	elif args.opt == 'sgd':
+ 		optimizer = optim.SGD(filter(lambda p: p.requires_grad, model.parameters()), lr=args.lr, momentum=0.9, weight_decay=args.reg)
+ 	else:

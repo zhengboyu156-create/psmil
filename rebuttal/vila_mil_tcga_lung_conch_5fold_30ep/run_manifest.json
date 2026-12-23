@@ -1,0 +1,56 @@
+{
+  "method": "ViLa-MIL architecture with CONCH image/text features",
+  "dataset": "TCGA-Lung, 1016 slides, labels LUAD=520 and LUSC=496",
+  "features": "remote original 10x/20x CONCH .pt tensors and matching multi_zoom_map coordinates at /mnt/a-3/1/pt",
+  "splits": "five shared fixed folds, verified membership matches local prepared split sets",
+  "training": {
+    "folds": 5,
+    "seed": 2023,
+    "max_epochs": 30,
+    "early_stopping": false,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 1e-05,
+    "batch_size": 1,
+    "mode": "transformer",
+    "input_dim": 512,
+    "prototype_number": 16,
+    "scheduler": "ReduceLROnPlateau factor=0.1 patience=10"
+  },
+  "environment": {
+    "host": "10.136.12.2:57817",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "torch": "2.1.2+cu118",
+    "cuda": "11.8"
+  },
+  "code_source_commit": "68a11cf0d5cf092dd980f0da1cb38ccac8747a82",
+  "local_code_sha256": {
+    "main.py": "7f3cc605cf4b6ec29e11669f67eb622e9ed93755dd7e445f58e52417903f9423",
+    "models/model_ViLa_MIL.py": "53c8c1afea14bec465bf40c84d4e49c8a01cd1d1a3ad34f50ec1a35e1fff9b47",
+    "models/model_utils.py": "8a0a91de348d81629d7b0c11d4e4c43b4f76cd35339ce7fb04c96fc66a001fe3",
+    "utils/core_utils.py": "a6895ed25f8b4693834a40ba915bcb7d2d6e59391b6db5fb7aa86826e4eeff06",
+    "utils/eval_utils.py": "a23dbffc2fe9945bb382ab53859a4163fd9dc96ab2d1ab883c2d059bb39c512e",
+    "utils/utils.py": "be78ccad58fc49fdafe47f014b2bf878bd1cf750cf3233620d13ac67bceb2647",
+    "datasets/dataset_generic.py": "d4cd8ca7f4b69ff2ba4e6851afce3f394ce325d0f9a0288ab39b4c2ba19ec48c"
+  },
+  "notes": [
+    "Task name argument was added to the remote launch command.",
+    "The adapter reads original .pt tensors directly to avoid a duplicate H5 conversion.",
+    "A SimpleNamespace fallback replaces the optional ml_collections config container when that package is unavailable.",
+    "Validation and test Macro-F1 labels are flattened to integer scalars for sklearn compatibility.",
+    "The initial preflight training attempt ended before epoch training because ml_collections was absent. A subsequent attempt trained one epoch but validation failed on label shapes. Both logs are retained. The current attempt has passed validation for its first two epochs.",
+    "An earlier H5 conversion test was stopped after 80 files. These partial files are unused by the active run."
+  ],
+  "local_code_sha256_final": {
+    "main.py": "7f3cc605cf4b6ec29e11669f67eb622e9ed93755dd7e445f58e52417903f9423",
+    "models/model_ViLa_MIL.py": "53c8c1afea14bec465bf40c84d4e49c8a01cd1d1a3ad34f50ec1a35e1fff9b47",
+    "models/model_utils.py": "8a0a91de348d81629d7b0c11d4e4c43b4f76cd35339ce7fb04c96fc66a001fe3",
+    "utils/core_utils.py": "6636e28458fa2c9e3ccd1c66a54332db7e24dabfe55ef547f8bf19c1f82deb17",
+    "utils/eval_utils.py": "a23dbffc2fe9945bb382ab53859a4163fd9dc96ab2d1ab883c2d059bb39c512e",
+    "utils/utils.py": "be78ccad58fc49fdafe47f014b2bf878bd1cf750cf3233620d13ac67bceb2647",
+    "datasets/dataset_generic.py": "d4cd8ca7f4b69ff2ba4e6851afce3f394ce325d0f9a0288ab39b4c2ba19ec48c"
+  },
+  "completed_result_metrics_file": "results/TCGA_LUNG_VILA_CONCH_10X20_30EP_s2023/metrics_recomputed.json",
+  "test_summary_correction": "The in-process upstream summary had a test Macro-F1 collection indentation bug. Per-fold test Macro-F1 and the corrected CSVs were recomputed from all per-slide probabilities after training, with exact fold-to-test split coverage verification.",
+  "final_archiving": "No checkpoints or model weights are included in the repository archive."
+}

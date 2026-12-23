@@ -1,0 +1,47 @@
+{
+  "state": "completed",
+  "completed_at_utc": "2026-12-23 13:06:48 UTC",
+  "pid": 30315,
+  "folds_completed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs_each": 30,
+  "training_config": {
+    "seed": 2023,
+    "early_stopping": false,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 1e-05,
+    "batch_size": 1
+  },
+  "predictions": "results/TCGA_LUNG_VILA_CONCH_10X20_30EP_s2023/predictions_all_folds.csv",
+  "metrics": "results/TCGA_LUNG_VILA_CONCH_10X20_30EP_s2023/metrics_recomputed.json",
+  "metrics_csv": "results/TCGA_LUNG_VILA_CONCH_10X20_30EP_s2023/summary.csv and result.csv",
+  "test_metrics_mean_std_population": {
+    "auc": [
+      0.9787517575823698,
+      0.0074578836345423
+    ],
+    "bacc": [
+      0.9377790005594695,
+      0.018215541627610073
+    ],
+    "macro_f1": [
+      0.9385248025002019,
+      0.01780319210848588
+    ],
+    "accuracy": [
+      0.938817790932654,
+      0.017628764692986697
+    ]
+  },
+  "test_predictions_verified": {
+    "unique_slides": 1016,
+    "each_fold_matches_fixed_test_split": true
+  },
+  "note": "Original upstream summary CSVs were retained as *_raw_upstream.csv. Corrected summary/result CSVs use full per-slide prediction arrays. Unused partial H5 conversion outputs were deleted after the completed direct-PT run."
+}
