@@ -1,0 +1,13 @@
+{
+  "state": "ALL_FOLDS_FINISHED",
+  "dataset": "BRCA4",
+  "updated": "2026-12-24T05:01:48+0800",
+  "max_epochs": 30,
+  "seed": 2023,
+  "early_stopping": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.0009,
+  "dropout": true,
+  "folds": 5,
+  "results": "/mnt/b-2/mgpath_bracs_plip_5fold_30ep/results/BRCA4/BRCA4_MGPATH_PLIP_30EP_s2023"
+}

@@ -1,0 +1,23 @@
+{
+  "purpose": "MGPATH-PLIP 30-epoch runs for unfinished non-TCGA datasets",
+  "datasets": [
+    "BRACS3",
+    "BRACS7",
+    "BRCA4"
+  ],
+  "completed_excluded": [
+    "TCGA-Lung"
+  ],
+  "folds": 5,
+  "seed": 2023,
+  "max_epochs": 30,
+  "early_stopping": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.0009,
+  "dropout": true,
+  "typeGNN": "gat_conv",
+  "ratio_graph": 0.2,
+  "features": "existing verified local-to-remote input symlink to 20-epoch archive; PLIP 512D 10x/5x; no feature copies",
+  "protocol": "same MGPATH-PLIP code, fixed splits, text prompts, graph inputs and evaluation adapter as corresponding 20-epoch runs; only epoch budget and experiment code differ",
+  "created_utc": "2026-12-23T13:40:48Z"
+}

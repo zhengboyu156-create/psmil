@@ -1,0 +1,8 @@
+{
+  "remote_input_root": "/mnt/b-2/mgpath_bracs_plip_5fold_20ep/input",
+  "reuse_mode": "symlink from the new 30-epoch results root; no duplicate feature copy",
+  "datasets": {"BRACS3": 535, "BRACS7": 535, "BRCA4": 517},
+  "feature_dimensions": 512,
+  "magnifications": {"small": "10x", "large": "5x"},
+  "preflight": "passed on remote before launch; feature and graph coverage complete, five split files and expected prompt row counts validated"
+}
