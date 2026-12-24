@@ -1,0 +1,673 @@
+
+Load Dataset
+label column: label
+label dictionary: {'class_0': 0, 'class_1': 1, 'class_2': 2, 'class_3': 3, 'class_4': 4, 'class_5': 5, 'class_6': 6}
+number of classes: 7
+slide-level counts:  
+ label
+4     48
+3     41
+0     39
+1    145
+2     70
+5     61
+6    131
+Name: count, dtype: int64
+Patient-LVL; Number of samples registered in class 0: 39
+Slide-LVL; Number of samples registered in class 0: 39
+Patient-LVL; Number of samples registered in class 1: 145
+Slide-LVL; Number of samples registered in class 1: 145
+Patient-LVL; Number of samples registered in class 2: 70
+Slide-LVL; Number of samples registered in class 2: 70
+Patient-LVL; Number of samples registered in class 3: 41
+Slide-LVL; Number of samples registered in class 3: 41
+Patient-LVL; Number of samples registered in class 4: 48
+Slide-LVL; Number of samples registered in class 4: 48
+Patient-LVL; Number of samples registered in class 5: 61
+Slide-LVL; Number of samples registered in class 5: 61
+Patient-LVL; Number of samples registered in class 6: 131
+Slide-LVL; Number of samples registered in class 6: 131
+split_dir:  splits/bracs7
+################# Settings ###################
+num_splits:  5
+k_start:  0
+k_end:  1
+task:  task_custom_bracs7
+max_epochs:  30
+results_dir:  /mnt/b-2/vila_plip_four_datasets_30ep_20261224/results
+lr:  0.0002
+experiment:  BRACS7_VILA_PLIP_10X20_30EP
+label_frac:  1.0
+seed:  2023
+model_type:  ViLa_MIL
+mode:  transformer
+use_drop_out:  False
+weighted_sample:  False
+opt:  adamw
+reg:  1e-05
+input_dim:  512
+external_text_features_s:  /mnt/a-3/plip/plip/text/bracs/bracs7_plip_text_features_10x.pt
+external_text_features_l:  /mnt/a-3/plip/plip/text/bracs/bracs7_plip_text_features_20x.pt
+split_dir:  splits/bracs7
+
+Training Fold 0!
+
+Init train/val/test splits... 
+Done!
+Training on 375 samples
+Validating on 53 samples
+Testing on 107 samples
+
+Init loss function... Done!
+
+Init Model... /root/miniconda3/envs/reg/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Done!
+ViLa_MIL_Model(
+  (loss_ce): CrossEntropyLoss()
+  (attention_V): Sequential(
+    (0): Linear(in_features=512, out_features=192, bias=True)
+    (1): Tanh()
+  )
+  (attention_U): Sequential(
+    (0): Linear(in_features=512, out_features=192, bias=True)
+    (1): Sigmoid()
+  )
+  (attention_weights): Linear(in_features=192, out_features=1, bias=True)
+  (norm): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+  (cross_attention_1): MultiheadAttention(
+    (out_proj): Linear(in_features=512, out_features=512, bias=True)
+  )
+  (cross_attention_2): MultiheadAttention(
+    (out_proj): Linear(in_features=512, out_features=512, bias=True)
+  )
+)
+Total number of parameters: 2307649
+Total number of trainable parameters: 2307649
+
+Init optimizer ... Done!
+
+Init Loaders... Done!
+
+Setup EarlyStopping... Done!
+
+
+Epoch: 0, train_loss: 2.0172, train_error: 0.7013
+class 0: acc 0.0690, correct 2/29
+class 1: acc 0.3838, correct 38/99
+class 2: acc 0.2037, correct 11/54
+class 3: acc 0.1481, correct 4/27
+class 4: acc 0.0000, correct 0/29
+class 5: acc 0.0833, correct 4/48
+class 6: acc 0.5955, correct 53/89
+
+Val Set, val_loss: 1.6088, val_error: 0.5283, auc: 0.7393, f1:  0.1857
+class 0: acc 0.0000, correct 0/4
+class 1: acc 1.0000, correct 13/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.0000, correct 0/2
+class 6: acc 0.7500, correct 12/16
+
+
+Epoch: 1, train_loss: 1.6508, train_error: 0.6000
+class 0: acc 0.1379, correct 4/29
+class 1: acc 0.5960, correct 59/99
+class 2: acc 0.2037, correct 11/54
+class 3: acc 0.1111, correct 3/27
+class 4: acc 0.0000, correct 0/29
+class 5: acc 0.0417, correct 2/48
+class 6: acc 0.7978, correct 71/89
+
+Val Set, val_loss: 1.4897, val_error: 0.5472, auc: 0.7652, f1:  0.2587
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.5385, correct 7/13
+class 2: acc 0.7500, correct 3/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.1667, correct 1/6
+class 5: acc 0.0000, correct 0/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 2, train_loss: 1.5885, train_error: 0.6000
+class 0: acc 0.2759, correct 8/29
+class 1: acc 0.5657, correct 56/99
+class 2: acc 0.1296, correct 7/54
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.0000, correct 0/29
+class 5: acc 0.1250, correct 6/48
+class 6: acc 0.7978, correct 71/89
+
+Val Set, val_loss: 1.5526, val_error: 0.6415, auc: 0.7777, f1:  0.2181
+class 0: acc 0.2500, correct 1/4
+class 1: acc 0.2308, correct 3/13
+class 2: acc 0.5000, correct 2/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.0000, correct 0/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 3, train_loss: 1.4886, train_error: 0.5947
+class 0: acc 0.2069, correct 6/29
+class 1: acc 0.5556, correct 55/99
+class 2: acc 0.2407, correct 13/54
+class 3: acc 0.0370, correct 1/27
+class 4: acc 0.1034, correct 3/29
+class 5: acc 0.0625, correct 3/48
+class 6: acc 0.7978, correct 71/89
+
+Val Set, val_loss: 1.5627, val_error: 0.6792, auc: 0.7794, f1:  0.1470
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.0000, correct 0/13
+class 2: acc 1.0000, correct 4/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.0000, correct 0/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 4, train_loss: 1.4066, train_error: 0.5467
+class 0: acc 0.4483, correct 13/29
+class 1: acc 0.6263, correct 62/99
+class 2: acc 0.1667, correct 9/54
+class 3: acc 0.1111, correct 3/27
+class 4: acc 0.1034, correct 3/29
+class 5: acc 0.1458, correct 7/48
+class 6: acc 0.8202, correct 73/89
+
+Val Set, val_loss: 1.5000, val_error: 0.5094, auc: 0.8041, f1:  0.2794
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.5385, correct 7/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 1.0000, correct 16/16
+
+
+Epoch: 5, train_loss: 1.3817, train_error: 0.5253
+class 0: acc 0.4828, correct 14/29
+class 1: acc 0.6263, correct 62/99
+class 2: acc 0.2593, correct 14/54
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.1034, correct 3/29
+class 5: acc 0.2292, correct 11/48
+class 6: acc 0.8315, correct 74/89
+
+Val Set, val_loss: 1.3957, val_error: 0.6415, auc: 0.8110, f1:  0.1696
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.1538, correct 2/13
+class 2: acc 0.5000, correct 2/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.0000, correct 0/2
+class 6: acc 0.9375, correct 15/16
+
+
+Epoch: 6, train_loss: 1.3176, train_error: 0.4613
+class 0: acc 0.4828, correct 14/29
+class 1: acc 0.6970, correct 69/99
+class 2: acc 0.3333, correct 18/54
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.1379, correct 4/29
+class 5: acc 0.3542, correct 17/48
+class 6: acc 0.8764, correct 78/89
+
+Val Set, val_loss: 1.3071, val_error: 0.4340, auc: 0.8315, f1:  0.3609
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.8462, correct 11/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.1667, correct 1/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.9375, correct 15/16
+
+
+Epoch: 7, train_loss: 1.3368, train_error: 0.5200
+class 0: acc 0.3793, correct 11/29
+class 1: acc 0.5960, correct 59/99
+class 2: acc 0.3333, correct 18/54
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.0690, correct 2/29
+class 5: acc 0.3333, correct 16/48
+class 6: acc 0.8315, correct 74/89
+
+Val Set, val_loss: 1.3027, val_error: 0.5660, auc: 0.8195, f1:  0.2992
+class 0: acc 0.2500, correct 1/4
+class 1: acc 0.5385, correct 7/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 8, train_loss: 1.2550, train_error: 0.4773
+class 0: acc 0.4828, correct 14/29
+class 1: acc 0.6970, correct 69/99
+class 2: acc 0.2593, correct 14/54
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.0690, correct 2/29
+class 5: acc 0.3958, correct 19/48
+class 6: acc 0.8539, correct 76/89
+
+Val Set, val_loss: 1.2287, val_error: 0.3962, auc: 0.8371, f1:  0.4828
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.8462, correct 11/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.3333, correct 2/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.8750, correct 14/16
+
+
+Epoch: 9, train_loss: 1.2577, train_error: 0.4533
+class 0: acc 0.3793, correct 11/29
+class 1: acc 0.7374, correct 73/99
+class 2: acc 0.2963, correct 16/54
+class 3: acc 0.0000, correct 0/27
+class 4: acc 0.2069, correct 6/29
+class 5: acc 0.4375, correct 21/48
+class 6: acc 0.8764, correct 78/89
+
+Val Set, val_loss: 1.3115, val_error: 0.5094, auc: 0.8242, f1:  0.3204
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.6923, correct 9/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.5000, correct 4/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.6875, correct 11/16
+
+
+Epoch: 10, train_loss: 1.2040, train_error: 0.4720
+class 0: acc 0.4483, correct 13/29
+class 1: acc 0.6667, correct 66/99
+class 2: acc 0.3519, correct 19/54
+class 3: acc 0.1481, correct 4/27
+class 4: acc 0.1379, correct 4/29
+class 5: acc 0.4167, correct 20/48
+class 6: acc 0.8090, correct 72/89
+
+Val Set, val_loss: 1.4263, val_error: 0.4906, auc: 0.8298, f1:  0.3165
+class 0: acc 0.2500, correct 1/4
+class 1: acc 0.9231, correct 12/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.7500, correct 12/16
+
+
+Epoch: 11, train_loss: 1.2544, train_error: 0.4827
+class 0: acc 0.4138, correct 12/29
+class 1: acc 0.6768, correct 67/99
+class 2: acc 0.2222, correct 12/54
+class 3: acc 0.1481, correct 4/27
+class 4: acc 0.1379, correct 4/29
+class 5: acc 0.4792, correct 23/48
+class 6: acc 0.8090, correct 72/89
+
+Val Set, val_loss: 1.2585, val_error: 0.5660, auc: 0.8420, f1:  0.2617
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.4615, correct 6/13
+class 2: acc 0.5000, correct 2/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.8750, correct 14/16
+
+
+Epoch: 12, train_loss: 1.1866, train_error: 0.4533
+class 0: acc 0.4828, correct 14/29
+class 1: acc 0.6162, correct 61/99
+class 2: acc 0.3333, correct 18/54
+class 3: acc 0.2222, correct 6/27
+class 4: acc 0.1724, correct 5/29
+class 5: acc 0.5417, correct 26/48
+class 6: acc 0.8427, correct 75/89
+
+Val Set, val_loss: 1.2800, val_error: 0.4340, auc: 0.8333, f1:  0.4222
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.9231, correct 12/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.3333, correct 2/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 13, train_loss: 1.1634, train_error: 0.4453
+class 0: acc 0.5172, correct 15/29
+class 1: acc 0.7172, correct 71/99
+class 2: acc 0.2963, correct 16/54
+class 3: acc 0.1852, correct 5/27
+class 4: acc 0.2069, correct 6/29
+class 5: acc 0.4167, correct 20/48
+class 6: acc 0.8427, correct 75/89
+
+Val Set, val_loss: 1.2460, val_error: 0.3774, auc: 0.8588, f1:  0.4805
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.7692, correct 10/13
+class 2: acc 0.5000, correct 2/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.1667, correct 1/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 1.0000, correct 16/16
+
+
+Epoch: 14, train_loss: 1.1648, train_error: 0.4400
+class 0: acc 0.5517, correct 16/29
+class 1: acc 0.6869, correct 68/99
+class 2: acc 0.4815, correct 26/54
+class 3: acc 0.0741, correct 2/27
+class 4: acc 0.1724, correct 5/29
+class 5: acc 0.4583, correct 22/48
+class 6: acc 0.7978, correct 71/89
+
+Val Set, val_loss: 1.3058, val_error: 0.5660, auc: 0.8188, f1:  0.3575
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.3846, correct 5/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.5000, correct 3/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 15, train_loss: 1.0958, train_error: 0.4293
+class 0: acc 0.4483, correct 13/29
+class 1: acc 0.6869, correct 68/99
+class 2: acc 0.2222, correct 12/54
+class 3: acc 0.1852, correct 5/27
+class 4: acc 0.4138, correct 12/29
+class 5: acc 0.5625, correct 27/48
+class 6: acc 0.8652, correct 77/89
+
+Val Set, val_loss: 1.5196, val_error: 0.4906, auc: 0.8397, f1:  0.3408
+class 0: acc 0.2500, correct 1/4
+class 1: acc 0.7692, correct 10/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 16, train_loss: 1.1028, train_error: 0.4320
+class 0: acc 0.5862, correct 17/29
+class 1: acc 0.6970, correct 69/99
+class 2: acc 0.3333, correct 18/54
+class 3: acc 0.1111, correct 3/27
+class 4: acc 0.2069, correct 6/29
+class 5: acc 0.5833, correct 28/48
+class 6: acc 0.8090, correct 72/89
+
+Val Set, val_loss: 1.1736, val_error: 0.4906, auc: 0.8422, f1:  0.4861
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.3846, correct 5/13
+class 2: acc 0.5000, correct 2/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.5000, correct 3/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.8750, correct 14/16
+
+
+Epoch: 17, train_loss: 1.1143, train_error: 0.4240
+class 0: acc 0.4483, correct 13/29
+class 1: acc 0.7071, correct 70/99
+class 2: acc 0.3519, correct 19/54
+class 3: acc 0.1852, correct 5/27
+class 4: acc 0.3103, correct 9/29
+class 5: acc 0.5208, correct 25/48
+class 6: acc 0.8427, correct 75/89
+
+Val Set, val_loss: 1.3647, val_error: 0.3962, auc: 0.8580, f1:  0.4143
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.9231, correct 12/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.9375, correct 15/16
+
+
+Epoch: 18, train_loss: 1.0714, train_error: 0.4080
+class 0: acc 0.5862, correct 17/29
+class 1: acc 0.7475, correct 74/99
+class 2: acc 0.3519, correct 19/54
+class 3: acc 0.2222, correct 6/27
+class 4: acc 0.1724, correct 5/29
+class 5: acc 0.5000, correct 24/48
+class 6: acc 0.8652, correct 77/89
+
+Val Set, val_loss: 1.4874, val_error: 0.4717, auc: 0.8555, f1:  0.2959
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.9231, correct 12/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.9375, correct 15/16
+
+
+Epoch: 19, train_loss: 1.1387, train_error: 0.4373
+class 0: acc 0.3103, correct 9/29
+class 1: acc 0.7778, correct 77/99
+class 2: acc 0.3889, correct 21/54
+class 3: acc 0.1481, correct 4/27
+class 4: acc 0.1034, correct 3/29
+class 5: acc 0.4792, correct 23/48
+class 6: acc 0.8315, correct 74/89
+
+Val Set, val_loss: 1.1444, val_error: 0.3962, auc: 0.8442, f1:  0.4634
+class 0: acc 0.5000, correct 2/4
+class 1: acc 1.0000, correct 13/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.3750, correct 3/8
+class 4: acc 0.1667, correct 1/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.7500, correct 12/16
+
+
+Epoch: 20, train_loss: 1.0982, train_error: 0.3973
+class 0: acc 0.5862, correct 17/29
+class 1: acc 0.7879, correct 78/99
+class 2: acc 0.3333, correct 18/54
+class 3: acc 0.2963, correct 8/27
+class 4: acc 0.1379, correct 4/29
+class 5: acc 0.6250, correct 30/48
+class 6: acc 0.7978, correct 71/89
+
+Val Set, val_loss: 1.3475, val_error: 0.4528, auc: 0.8397, f1:  0.3357
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.8462, correct 11/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.9375, correct 15/16
+
+
+Epoch: 21, train_loss: 1.1018, train_error: 0.4160
+class 0: acc 0.4828, correct 14/29
+class 1: acc 0.7273, correct 72/99
+class 2: acc 0.3333, correct 18/54
+class 3: acc 0.2222, correct 6/27
+class 4: acc 0.1724, correct 5/29
+class 5: acc 0.6250, correct 30/48
+class 6: acc 0.8315, correct 74/89
+
+Val Set, val_loss: 1.2695, val_error: 0.3774, auc: 0.8330, f1:  0.5294
+class 0: acc 0.7500, correct 3/4
+class 1: acc 1.0000, correct 13/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.1250, correct 1/8
+class 4: acc 0.3333, correct 2/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.8125, correct 13/16
+
+
+Epoch: 22, train_loss: 1.0312, train_error: 0.3973
+class 0: acc 0.6552, correct 19/29
+class 1: acc 0.7273, correct 72/99
+class 2: acc 0.4815, correct 26/54
+class 3: acc 0.1852, correct 5/27
+class 4: acc 0.2759, correct 8/29
+class 5: acc 0.5208, correct 25/48
+class 6: acc 0.7978, correct 71/89
+
+Val Set, val_loss: 1.1074, val_error: 0.3585, auc: 0.8600, f1:  0.5144
+class 0: acc 0.7500, correct 3/4
+class 1: acc 0.8462, correct 11/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.3750, correct 3/8
+class 4: acc 0.1667, correct 1/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.8750, correct 14/16
+
+
+Epoch: 23, train_loss: 1.0145, train_error: 0.3627
+class 0: acc 0.5862, correct 17/29
+class 1: acc 0.7576, correct 75/99
+class 2: acc 0.3889, correct 21/54
+class 3: acc 0.2963, correct 8/27
+class 4: acc 0.3793, correct 11/29
+class 5: acc 0.6042, correct 29/48
+class 6: acc 0.8764, correct 78/89
+
+Val Set, val_loss: 1.2244, val_error: 0.4340, auc: 0.8452, f1:  0.4709
+class 0: acc 0.7500, correct 3/4
+class 1: acc 0.7692, correct 10/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.5000, correct 3/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.6875, correct 11/16
+
+
+Epoch: 24, train_loss: 1.0686, train_error: 0.4000
+class 0: acc 0.5862, correct 17/29
+class 1: acc 0.6869, correct 68/99
+class 2: acc 0.4074, correct 22/54
+class 3: acc 0.1481, correct 4/27
+class 4: acc 0.3793, correct 11/29
+class 5: acc 0.5625, correct 27/48
+class 6: acc 0.8539, correct 76/89
+
+Val Set, val_loss: 2.9847, val_error: 0.6415, auc: 0.8416, f1:  0.1207
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.2308, correct 3/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 0.0000, correct 0/2
+class 6: acc 1.0000, correct 16/16
+
+
+Epoch: 25, train_loss: 1.1794, train_error: 0.4053
+class 0: acc 0.1724, correct 5/29
+class 1: acc 0.8283, correct 82/99
+class 2: acc 0.4074, correct 22/54
+class 3: acc 0.1111, correct 3/27
+class 4: acc 0.2759, correct 8/29
+class 5: acc 0.5625, correct 27/48
+class 6: acc 0.8539, correct 76/89
+
+Val Set, val_loss: 1.2287, val_error: 0.3774, auc: 0.8457, f1:  0.4558
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.9231, correct 12/13
+class 2: acc 0.0000, correct 0/4
+class 3: acc 0.1250, correct 1/8
+class 4: acc 0.5000, correct 3/6
+class 5: acc 0.5000, correct 1/2
+class 6: acc 0.8750, correct 14/16
+
+
+Epoch: 26, train_loss: 1.0226, train_error: 0.3947
+class 0: acc 0.3103, correct 9/29
+class 1: acc 0.7576, correct 75/99
+class 2: acc 0.3333, correct 18/54
+class 3: acc 0.1481, correct 4/27
+class 4: acc 0.4483, correct 13/29
+class 5: acc 0.6667, correct 32/48
+class 6: acc 0.8539, correct 76/89
+
+Val Set, val_loss: 1.3438, val_error: 0.4151, auc: 0.8544, f1:  0.3867
+class 0: acc 0.2500, correct 1/4
+class 1: acc 0.9231, correct 12/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.0000, correct 0/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.9375, correct 15/16
+
+
+Epoch: 27, train_loss: 0.9945, train_error: 0.3467
+class 0: acc 0.5172, correct 15/29
+class 1: acc 0.7778, correct 77/99
+class 2: acc 0.3889, correct 21/54
+class 3: acc 0.3333, correct 9/27
+class 4: acc 0.5517, correct 16/29
+class 5: acc 0.6667, correct 32/48
+class 6: acc 0.8427, correct 75/89
+
+Val Set, val_loss: 1.1073, val_error: 0.4151, auc: 0.8548, f1:  0.5285
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.5385, correct 7/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.5000, correct 4/8
+class 4: acc 0.1667, correct 1/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.8750, correct 14/16
+
+
+Epoch: 28, train_loss: 0.9579, train_error: 0.3573
+class 0: acc 0.5172, correct 15/29
+class 1: acc 0.7576, correct 75/99
+class 2: acc 0.4074, correct 22/54
+class 3: acc 0.2963, correct 8/27
+class 4: acc 0.4138, correct 12/29
+class 5: acc 0.6875, correct 33/48
+class 6: acc 0.8539, correct 76/89
+
+Val Set, val_loss: 1.1873, val_error: 0.4528, auc: 0.8611, f1:  0.3869
+class 0: acc 0.0000, correct 0/4
+class 1: acc 0.6154, correct 8/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.0000, correct 0/8
+class 4: acc 0.5000, correct 3/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.9375, correct 15/16
+
+
+Epoch: 29, train_loss: 0.9715, train_error: 0.3627
+class 0: acc 0.5172, correct 15/29
+class 1: acc 0.7879, correct 78/99
+class 2: acc 0.3519, correct 19/54
+class 3: acc 0.2593, correct 7/27
+class 4: acc 0.4483, correct 13/29
+class 5: acc 0.6250, correct 30/48
+class 6: acc 0.8652, correct 77/89
+
+Val Set, val_loss: 1.1212, val_error: 0.3585, auc: 0.8575, f1:  0.6177
+class 0: acc 0.5000, correct 2/4
+class 1: acc 0.5385, correct 7/13
+class 2: acc 0.2500, correct 1/4
+class 3: acc 0.5000, correct 4/8
+class 4: acc 0.5000, correct 3/6
+class 5: acc 1.0000, correct 2/2
+class 6: acc 0.9375, correct 15/16
+Val error: 0.3585, ROC AUC: 0.8575, F1: 0.6177
+Test error: 0.4393, ROC AUC: 0.8584, F1: 0.4722
+class 0: acc 0.3333, correct 2/6
+class 1: acc 0.6061, correct 20/33
+class 2: acc 0.5833, correct 7/12
+class 3: acc 0.1667, correct 1/6
+class 4: acc 0.2308, correct 3/13
+class 5: acc 0.6364, correct 7/11
+class 6: acc 0.7692, correct 20/26
+finished!
+end script
