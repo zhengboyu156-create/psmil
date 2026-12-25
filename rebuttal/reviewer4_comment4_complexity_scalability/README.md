@@ -1,5 +1,7 @@
 # Reviewer 4 Comment 4 benchmark: preparation in progress
 
+Execution handoff for the next model: see [MODEL_HANDOFF.md](MODEL_HANDOFF.md) for full task scope, precise local file locations, benchmark protocol, blockers, and completion gates.
+
 **Status: incomplete. No training time, inference latency, or benchmark GPU memory measurement has been collected.** On 2026-12-25 after the user paused MIST-HER2 training, `nvidia-smi` showed RTX 5070 Ti at 9% utilization and 1.86 GiB used; the MIST training process was absent. This is an observation at one instant, not proof that every other GPU workload is idle.
 
 ## Proposed common task
