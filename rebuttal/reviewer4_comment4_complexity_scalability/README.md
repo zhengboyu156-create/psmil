@@ -1,6 +1,6 @@
 # Reviewer 4 Comment 4 benchmark: preparation in progress
 
-**Status: incomplete. No training time, inference latency, or GPU memory measurement has been collected.** The local NVIDIA RTX 5070 Ti was already running a separate MIST-HER2 training job at approximately 74–95% GPU utilization and 11.5 GiB occupied when inspected on 2026-12-25. Running a benchmark simultaneously would contaminate measurements and affect that job.
+**Status: incomplete. No training time, inference latency, or benchmark GPU memory measurement has been collected.** On 2026-12-25 after the user paused MIST-HER2 training, `nvidia-smi` showed RTX 5070 Ti at 9% utilization and 1.86 GiB used; the MIST training process was absent. This is an observation at one instant, not proof that every other GPU workload is idle.
 
 ## Proposed common task
 
@@ -20,4 +20,16 @@ Thus the methods can use cached PLIP representations of the same underlying slid
 
 ## Remaining work
 
-Wait for an idle GPU without interrupting the active training; inspect exact source operators and hash the code/config actually benchmarked; verify all five methods and fold membership; measure configured training or explicitly labelled multi-epoch estimates, and synchronized repeated model-only test inference and peak allocated GPU memory. Include separate I/O/transfer and feature-extraction timings if measured. Complete source-linked complexity derivations and reviewer response only when substantiated. The 20-epoch and 30-epoch historical protocols differ and must be reported rather than silently standardized.
+Recover the exact missing implementation and artifact snapshots; verify all five methods and fold membership; inspect exact source operators and hash the code/config actually benchmarked; measure configured training or explicitly labelled multi-epoch estimates, and synchronized repeated model-only test inference and peak allocated GPU memory. Include separate I/O/transfer and feature-extraction timings if measured. Complete source-linked complexity derivations and reviewer response only when substantiated. The 20-epoch and 30-epoch historical protocols differ and must be reported rather than silently standardized.
+
+## Execution audit update (2026-12-25)
+
+The training pause removed the previously observed MIST-HER2 process. The following source/artifact blockers were found before timing, so no model latency or memory numbers are claimed:
+
+- MGPATH BRCA4 fold 0 did not complete. Its saved log ends with a `ValueError` from Transformers image loading: a breast-cancer text prompt was passed as an image source. The run directory contains no fold-0 checkpoint. This prevents reporting a trained-checkpoint measurement or a completed training duration for this run.
+- The MAP-MIL runner at `D:/bracs7/TTTT/TPPR-MIL11/scripts/run_bracs3_mapmil_conch_31063.py` imports `architecture.transformer.AttnMIL6`, but the referenced module is absent from the available local source tree. A MAP-MIL run checkpoint exists, but the exact implementation cannot currently be instantiated and tied to it.
+- The ViLa-MIL manifest records the pinned upstream source and the completed protocol, but the available local benchmark checkout contains no fold-0 checkpoint or result artifact. A trained-checkpoint inference measurement cannot be reproduced from this checkout.
+- PSM-MIL and CoD-MIL historical fold-0 checkpoints are present. They remain eligible only after their exact input loaders and source versions are tied to the checkpoints. The PSM run config identifies PyTorch 2.11.0+cu128, while the available general environment tested here is PyTorch 2.7.1+cu128; do not mix timings across those environments as if they were matched.
+
+These are blockers found by inspection, not estimates. Do not substitute random-initialized forward passes for the requested trained-model measurements. Next steps are to recover the exact missing implementation/artifact snapshots from the existing run archives, then benchmark all eligible methods under one environment; if recovery fails, report method-specific unavailability and only publish supported measurements.
+
