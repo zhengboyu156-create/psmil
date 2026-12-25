@@ -1,0 +1,102 @@
+{
+  "model": "ViLa-MIL architecture with PLIP image and text features",
+  "upstream_commit": "68a11cf0d5cf092dd980f0da1cb38ccac8747a82",
+  "dataset": "brca4",
+  "slides": 517,
+  "feature_root": "/mnt/a-3/brca4-plip/plip_features",
+  "scale": "10x and 20x",
+  "text_files": {
+    "10": {
+      "path": "/mnt/a-3/brca4-plip/text_features/brca_molecular_plip_text_features_10x.pt",
+      "sha256": "83504e211d2830f18a67c955f541e678ba1c733ab2f40000552ffd18e0c094a0"
+    },
+    "20": {
+      "path": "/mnt/a-3/brca4-plip/text_features/brca_molecular_plip_text_features_20x.pt",
+      "sha256": "a39caf1e68725361fe74b04d8a97cca4d6b66caf6e03b9100df1977f6c926526"
+    }
+  },
+  "dataset_sha256": "c0f88b7aa5c23669d5de090b880c63e327d99fb2b7a1ca70624f9ac1da11248f",
+  "split_sha256": {
+    "0": "5f49d88cf41d2cf42ed0c25532cbad9acc3434e6d605a5875d378270d6657e66",
+    "1": "5c2ad943a31ec08d0b82dd5a69fdcfff348e6bfff34b576a192730cf02190d71",
+    "2": "a0f7b9e7fdf8b7dab0886a9ce758f7e1813301c0649637b13bf5af4a7717e3d0",
+    "3": "fd716d50f962de82bd1c77b19831dff12a7d99ff4684844fb109c4032c1dee48",
+    "4": "bb72893e6241bd85cdd8119b55ce7da3d891ca4fb76df9ebe05899d626c99e13"
+  },
+  "fold_sizes": [
+    {
+      "train": 357,
+      "val": 53,
+      "test": 107
+    },
+    {
+      "train": 361,
+      "val": 53,
+      "test": 103
+    },
+    {
+      "train": 361,
+      "val": 51,
+      "test": 105
+    },
+    {
+      "train": 361,
+      "val": 54,
+      "test": 102
+    },
+    {
+      "train": 363,
+      "val": 54,
+      "test": 100
+    }
+  ],
+  "training": {
+    "folds": 5,
+    "epochs": 30,
+    "early_stopping": false,
+    "seed": 2023,
+    "optimizer": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 1e-05,
+    "batch_size": 1,
+    "prototype_number": 16
+  },
+  "coordinate_check": "sampled 3 slides per dataset and scale; all feature filenames checked",
+  "code_sha256": {
+    "create_patches_fp.py": "b7eadac3912e732b0fbd1c0059bc0228e61233dbaea7cfb2e493689f0e614b15",
+    "create_splits_fewshot.py": "e2f264f638d229c927067b3d394d645cdaead426f036258addd3195b6778d4e8",
+    "create_splits_seq.py": "d4d5188db88e4dcad80ae22196f9f08b87adc8475c80b0a8df5a241b17c06e40",
+    "eval.py": "a93d7386ecc820f5a08ee3159485fa2577f3d65bddfa6a69aa864f8b5bfe468c",
+    "main.py": "a5cb8b4dff89c7a639471a2d7cdeed57b7062419bc975b580beba6e4f9b3b756",
+    "datasets/BatchWSI.py": "9f0a892c728954fca5ddbd6d8d7617ae02250cb9d6cceae4df8e0baec50c880d",
+    "datasets/dataset_generic.py": "5131b56fe8b932d0271f164f1169e8623dccaa8dcd60bda3036eb7d838c335c2",
+    "datasets/dataset_h5.py": "e17bdc3388939a6ea093399f8660ab0cb9242373a90df0f47aa0fb24e0576342",
+    "datasets/wsi_dataset.py": "31ab0e1e989dce5eb827fce2a7897eb63b195b7752d6025194374674f87e86a9",
+    "datasets/__init__.py": "6314c799de2e04ed8d051145e52a63a4eecf8a347593a35464943b9e5db3532c",
+    "feature_extraction/patch_extraction.py": "e8c4cda7356df2739ee669e9bf441efefad8422eec39494d206276096a010c8e",
+    "feature_extraction/patch_extraction_utils.py": "7e60a7e5145a2dff44f508aa20bb4619487d6caf8b9d3be678518f248ecf4ee8",
+    "feature_extraction/patch_generation.py": "d1568583df8ad378d97f235bc496e08abeb2524902bf1522d5278377b152072d",
+    "feature_extraction/resnet_trunc.py": "4767b9400762da9e8df6962ff5cdd7a965d18c7bad299dab128d4ab4c8d81361",
+    "feature_extraction/nn_encoder_arch/resnet_trunc.py": "e33849bc4ab46bf06c833c8c9551022e728a341f48afe85ef9be887924f5a7f6",
+    "feature_extraction/nn_encoder_arch/vision_transformer.py": "c5aa2c0768ec0c11921b805c9bba74531f3c22f36281fb402e7d310b8ed83311",
+    "models/model_mil.py": "477d67235bfc788e51b0880528b3a4d3241639b1a2ef92f9c61ed5ab3741a137",
+    "models/model_utils.py": "8a0a91de348d81629d7b0c11d4e4c43b4f76cd35339ce7fb04c96fc66a001fe3",
+    "models/model_ViLa_MIL.py": "53c8c1afea14bec465bf40c84d4e49c8a01cd1d1a3ad34f50ec1a35e1fff9b47",
+    "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utils/core_utils.py": "44f60430d79aef09e9fb44a93830e063205ccae7c4b9d780b37b357e11239e4b",
+    "utils/eval_utils.py": "a23dbffc2fe9945bb382ab53859a4163fd9dc96ab2d1ab883c2d059bb39c512e",
+    "utils/file_utils.py": "77c8122854a5eba2361734c3e529d095e374d4334f231f4a9aff385eeb46d0e7",
+    "utils/loss_utils.py": "145e55eb69c27f1157200aec165812fd36e4741cae16d722414766324592a3a0",
+    "utils/utils.py": "be78ccad58fc49fdafe47f014b2bf878bd1cf750cf3233620d13ac67bceb2647",
+    "utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wsi_core/batch_process_utils.py": "d1e9b9a550e4a25a20424626586aa67bedd98c1fb23a028310c03de8bdf13fda",
+    "wsi_core/util_classes.py": "9983077cc84865a321e639776db4aeee96749bba2c9fc858dc6bee8fafca5839",
+    "wsi_core/WholeSlideImage.py": "52eeb562c25c862bcc018d45ea4846136ecafb192633cc9f3cb6f6b20a82248f",
+    "wsi_core/wsi_utils.py": "f3854de591ae3e1f0064fc0ae7cbb1647aeeb6f6f7ec533d2aa909fc462ac83a"
+  },
+  "repeat_provenance": {
+    "original_run": "/mnt/b-2/vila_plip_four_datasets_30ep_20261224",
+    "description": "fresh repeat with same seed 2023 and same fixed folds; not an independent seed",
+    "new_run": "/mnt/b-2/vila_plip_four_datasets_30ep_repeat_seed2023_20261225"
+  }
+}
