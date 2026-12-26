@@ -786,7 +786,7 @@ Most baselines already achieved AUCs close to 99\% on TCGA-Lung. With CONCH, PSM
 
 With PLIP, PSM-MIL achieved the highest AUC and BACC on BRACS7, the highest AUC and F1m on BRACS3, and the highest scores in all three metrics on TCGA-Lung. On BRCA4, BACC and F1m reached 53.45\% and 51.20\%. Compared with MAP-MIL, HER2-enriched recall increased from 16.36\% to 53.94\% (+37.58 percentage points), and its F1 score increased from 20.90\% to 41.10\% (+20.20 percentage points). However, macro AUC was 74.97\%, below MAP-MIL's 78.30\%. Thus, improved HER2-enriched recognition did not translate into higher overall AUC. BACC and F1m evaluate predicted class labels, whereas AUC reflects ranking across thresholds. These outcomes distinguish gains in class recognition from gains in score ranking.
 
-Category analyses further suggest improvements in FEA, ADH, Atypical, and HER2-enriched. The following ablation studies examine the contributions of magnification-specific pathology semantics and multi-magnification information.
+Category analyses further suggest relative gains in challenging classes such as ADH, Atypical, HER2-enriched, and FEA (see Section~\ref{sec:class-analysis} for per-class error analysis). The following ablation studies examine the contributions of magnification-specific pathology semantics and multi-magnification information.
 
 \subsection{Ablation Studies}\label{sec:ablation}
 
