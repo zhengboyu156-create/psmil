@@ -47,3 +47,17 @@ This log tracks incremental, one-by-one revisions applied to `Manuscript_BSPC.te
 > To assess whether the predicted probability distributions reflect the histological progression spectrum of breast lesions in BRACS7, we assigned ordinal ranks $r_c\in\{0,1,\ldots,6\}$ from normal and benign tissue (N, PB, UDH) through atypical precursor lesions (FEA, ADH) to carcinoma in situ and invasive carcinoma (DCIS, IC). Given the fused Softmax probability $p_{ic}$ for class $c$ on slide $i$, the normalized expected ordinal score is defined as
 > $$s_i=\frac{1}{6}\sum_{c=1}^{7}r_c p_{ic},\qquad s_i\in[0,1].$$
 > We evaluated its Spearman rank correlation with the ground-truth histological category rank because this nonparametric metric captures monotonic association without assuming equal intervals between adjacent categories. Under this score, the medians for PB, UDH, FEA, and ADH under PSM-MIL were approximately 0.17, 0.32, 0.43, and 0.57, showing clearer monotonic separation than MAP-MIL, whose medians for UDH (0.36) and FEA (0.39) remained close. Across all 535 slides, the Spearman rank correlation reached $\rho=0.87$ for PSM-MIL, compared with $0.85$ for MAP-MIL and $0.84$ for CoD-MIL. Since $s_i$ is computed from the predicted class probabilities, this correlation reflects the ordinal consistency of model outputs with the histological spectrum rather than an independently graded clinical severity score.
+
+---
+
+## Revision 4 — Section 5 (Conclusions): concise two-sentence alignment on FEA/UDH and ordinal score
+
+- **Date:** 2026-12-26
+- **Related reviewer comments:** Reviewer 5 (Figure 3 / FEA & UDH interpretation), Reviewer 3, Reviewer 6 Comment 7
+- **Scope:** Align the Conclusions statement concisely with the revised Section 4.6 without defensive phrasing or parenthetical clutter.
+
+### Before
+> Experiments on BRACS7, BRACS3, BRCA4, and TCGA-Lung demonstrate competitive overall performance across different visual encoders. However, BRACS7 FEA and UDH recognition remains limited, and the normalized expected ordinal score is a descriptive analysis rather than a clinically validated severity measure.
+
+### After
+> Experiments on BRACS7, BRACS3, BRCA4, and TCGA-Lung demonstrate competitive overall performance across different visual encoders. Standalone recognition of focal precursor lesions such as FEA and UDH in BRACS7 remains limited under slide-level supervision, and the ordinal score reflects histological rank consistency rather than independent severity grading.
