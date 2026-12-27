@@ -68,16 +68,17 @@ MGPATH & 5.48(0.005) & 7.65(0.002) & 18.55($<$0.001) & 3.23(0.03) & 2.23(0.09) &
 
 \clearpage
 
-\begin{table*}[!tp]
+\begin{table}[!tp]
 \centering
 \caption{Paired statistical comparisons and 95\% confidence intervals of PSM-MIL against the strongest baseline per task and metric across five splits ($\mathrm{df}=4$). Exact two-sided Wilcoxon minimum attainable $p$ at $n=5$ is 0.0625.}
 \label{tab:s2-strongest-ci}
 \begingroup
-\fontsize{8.5}{10.5}\selectfont
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccc@{}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lllccc@{}}
 \toprule
-\textbf{CONCH} & Metric & Strongest Baseline & Mean Diff (95\% CI, pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ \\
+\textbf{CONCH} & Metric & Strongest Baseline & Mean Diff (95\% CI, pp) & Paired $t$ ($p$) & Wilcoxon $p$ \\
 \midrule
 BRACS7 & AUC & MAP-MIL & +0.78 (-0.20, +1.77) & 2.21(0.09) & 0.0625 \\
  & BACC & CLAM-SB & +4.30 (-1.83, +10.43) & 1.95(0.12) & 0.1250 \\
@@ -96,7 +97,7 @@ TCGA-Lung & AUC & AttriMIL & -0.18 (-0.62, +0.25) & -1.17(0.31) & 0.6250 \\
  & F1m & ACMIL & +0.30 (-0.04, +0.63) & 2.45(0.07) & 0.1250 \\
 \midrule
 \addlinespace[3pt]
-\textbf{PLIP} & Metric & Strongest Baseline & Mean Diff (95\% CI, pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ \\
+\textbf{PLIP} & Metric & Strongest Baseline & Mean Diff (95\% CI, pp) & Paired $t$ ($p$) & Wilcoxon $p$ \\
 \midrule
 BRACS7 & AUC & ViLa-MIL & -2.35 (-3.97, -0.72) & -4.01(0.02) & 0.0625 \\
  & BACC & AttriMIL & +0.57 (-8.02, +9.17) & 0.18(0.86) & 1.0000 \\
@@ -114,9 +115,10 @@ TCGA-Lung & AUC & CoD-MIL & +0.43 (+0.05, +0.80) & 3.12(0.04) & 0.1250 \\
  & BACC & CoD-MIL & +0.95 (-1.75, +3.66) & 0.98(0.38) & 0.6250 \\
  & F1m & CoD-MIL & +1.04 (-1.93, +4.01) & 0.97(0.39) & 0.4375 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}%
+}
 \endgroup
-\end{table*}
+\end{table}
 
 \begin{table*}[!bp]
 \centering
