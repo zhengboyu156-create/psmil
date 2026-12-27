@@ -70,40 +70,54 @@ MGPATH & 5.48(0.005) & 7.65(0.002) & 18.55($<$0.001) & 3.23(0.03) & 2.23(0.09) &
 
 \begin{table*}[!tp]
 \centering
-\caption{Paired statistical comparisons and 95\% confidence intervals of PSM-MIL against the strongest baseline per task, encoder, and metric across five splits ($\mathrm{df}=4$). Exact two-sided Wilcoxon minimum attainable $p$ at $n=5$ is 0.0625. Patient-cluster bootstrap 95\% CIs (2,000 shared patient resamples) are reported where complete patient-level out-of-fold predictions are available (BRCA4 and TCGA-Lung).}
+\caption{Paired statistical comparisons and 95\% confidence intervals of PSM-MIL against the strongest baseline per task and metric using CONCH and PLIP features across five splits ($\mathrm{df}=4$). Exact two-sided Wilcoxon minimum attainable $p$ at $n=5$ is 0.0625. Patient-cluster bootstrap 95\% CIs (2,000 shared patient resamples) are reported where complete patient-level out-of-fold predictions are available (BRCA4 and TCGA-Lung).}
 \label{tab:s2-strongest-ci}
 \begingroup
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.15}
 \setlength{\tabcolsep}{4.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lllllllll@{}}
+\begin{tabular}{@{}llllllll@{}}
 \toprule
-Dataset & Encoder & Metric & Strongest Baseline & Mean Diff (pp) & 95\% $t$-CI (pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ & Patient Bootstrap 95\% CI (pp) \\
+\textbf{CONCH} & \multicolumn{2}{l}{Comparison} & \multicolumn{4}{l}{Five-split Paired Tests ($\mathrm{df}=4$)} & Patient Bootstrap \\
+\cmidrule(r){2-3}\cmidrule(r){4-7}\cmidrule(r){8-8}
+Dataset & Metric & Strongest Baseline & Mean Diff (pp) & 95\% $t$-CI (pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ & 95\% CI (pp) \\
 \midrule
-BRACS7 & CONCH & AUC & MAP-MIL & +0.78 & [-0.20, +1.77] & 2.21(0.09) & 0.0625 & -- \\
-BRACS7 & CONCH & BACC & CLAM-SB & +4.30 & [-1.83, +10.43] & 1.95(0.12) & 0.1250 & -- \\
-BRACS7 & CONCH & F1m & CLAM-SB & +4.21 & [-3.84, +12.26] & 1.45(0.22) & 0.4375 & -- \\
-BRACS7 & PLIP & AUC & ViLa-MIL & -2.35 & [-3.97, -0.72] & -4.01(0.02) & 0.0625 & -- \\
-BRACS7 & PLIP & BACC & AttriMIL & +0.57 & [-8.02, +9.17] & 0.18(0.86) & 1.0000 & -- \\
-BRACS7 & PLIP & F1m & AttriMIL & -0.10 & [-5.56, +5.35] & -0.05(0.96) & 1.0000 & -- \\
-BRACS3 & CONCH & AUC & CoD-MIL & +1.30 & [-1.91, +4.50] & 1.12(0.32) & 0.3125 & -- \\
-BRACS3 & CONCH & BACC & ACMIL & +4.83 & [-0.36, +10.03] & 2.58(0.06) & 0.1250 & -- \\
-BRACS3 & CONCH & F1m & Max-pooling & +4.83 & [+0.20, +9.46] & 2.89(0.04) & 0.1250 & -- \\
-BRACS3 & PLIP & AUC & MAP-MIL & +0.07 & [-2.64, +2.78] & 0.07(0.95) & 0.6250 & -- \\
-BRACS3 & PLIP & BACC & MAP-MIL & -0.75 & [-3.79, +2.29] & -0.69(0.53) & 0.8750 & -- \\
-BRACS3 & PLIP & F1m & MAP-MIL & +0.19 & [-2.60, +2.97] & 0.19(0.86) & 0.8125 & -- \\
-BRCA4 & CONCH & AUC & MAP-MIL & +0.72 & [+0.14, +1.29] & 3.47(0.03) & 0.0625 & [-1.74, +2.12] \\
-BRCA4 & CONCH & BACC & MHIM-MIL & +2.19 & [-4.20, +8.58] & 0.95(0.40) & 0.6250 & [-1.94, +6.78] \\
-BRCA4 & CONCH & F1m & MHIM-MIL & +1.63 & [-4.47, +7.73] & 0.74(0.50) & 0.6250 & [-3.07, +5.66] \\
-BRCA4 & PLIP & AUC & ViLa-MIL & -4.16 & [-7.61, -0.71] & -3.34(0.03) & 0.0625 & -- \\
-BRCA4 & PLIP & BACC & CLAM-SB & +0.85 & [-4.12, +5.83] & 0.48(0.66) & 0.8125 & [-3.81, +5.41] \\
-BRCA4 & PLIP & F1m & RRT-MIL & +0.41 & [-8.10, +8.92] & 0.13(0.90) & 0.8125 & [-4.73, +5.08] \\
-TCGA-Lung & CONCH & AUC & AttriMIL & -0.18 & [-0.62, +0.25] & -1.17(0.31) & 0.6250 & [-0.75, +0.22] \\
-TCGA-Lung & CONCH & BACC & ACMIL & +0.28 & [-0.04, +0.60] & 2.45(0.07) & 0.2500 & [-0.59, +1.16] \\
-TCGA-Lung & CONCH & F1m & ACMIL & +0.30 & [-0.04, +0.63] & 2.45(0.07) & 0.1250 & [-0.60, +1.19] \\
-TCGA-Lung & PLIP & AUC & CoD-MIL & +0.43 & [+0.05, +0.80] & 3.12(0.04) & 0.1250 & [+0.01, +1.07] \\
-TCGA-Lung & PLIP & BACC & CoD-MIL & +0.95 & [-1.75, +3.66] & 0.98(0.38) & 0.6250 & [-0.28, +2.23] \\
-TCGA-Lung & PLIP & F1m & CoD-MIL & +1.04 & [-1.93, +4.01] & 0.97(0.39) & 0.4375 & [-0.28, +2.27] \\
+BRACS7 & AUC & MAP-MIL & +0.78 & [-0.20, +1.77] & 2.21(0.09) & 0.0625 & -- \\
+ & BACC & CLAM-SB & +4.30 & [-1.83, +10.43] & 1.95(0.12) & 0.1250 & -- \\
+ & F1m & CLAM-SB & +4.21 & [-3.84, +12.26] & 1.45(0.22) & 0.4375 & -- \\
+\addlinespace[2pt]
+BRACS3 & AUC & CoD-MIL & +1.30 & [-1.91, +4.50] & 1.12(0.32) & 0.3125 & -- \\
+ & BACC & ACMIL & +4.83 & [-0.36, +10.03] & 2.58(0.06) & 0.1250 & -- \\
+ & F1m & Max-pooling & +4.83 & [+0.20, +9.46] & 2.89(0.04) & 0.1250 & -- \\
+\addlinespace[2pt]
+BRCA4 & AUC & MAP-MIL & +0.72 & [+0.14, +1.29] & 3.47(0.03) & 0.0625 & [-1.74, +2.12] \\
+ & BACC & MHIM-MIL & +2.19 & [-4.20, +8.58] & 0.95(0.40) & 0.6250 & [-1.94, +6.78] \\
+ & F1m & MHIM-MIL & +1.63 & [-4.47, +7.73] & 0.74(0.50) & 0.6250 & [-3.07, +5.66] \\
+\addlinespace[2pt]
+TCGA-Lung & AUC & AttriMIL & -0.18 & [-0.62, +0.25] & -1.17(0.31) & 0.6250 & [-0.75, +0.22] \\
+ & BACC & ACMIL & +0.28 & [-0.04, +0.60] & 2.45(0.07) & 0.2500 & [-0.59, +1.16] \\
+ & F1m & ACMIL & +0.30 & [-0.04, +0.63] & 2.45(0.07) & 0.1250 & [-0.60, +1.19] \\
+\midrule
+\addlinespace[3pt]
+\textbf{PLIP} & \multicolumn{2}{l}{Comparison} & \multicolumn{4}{l}{Five-split Paired Tests ($\mathrm{df}=4$)} & Patient Bootstrap \\
+\cmidrule(r){2-3}\cmidrule(r){4-7}\cmidrule(r){8-8}
+Dataset & Metric & Strongest Baseline & Mean Diff (pp) & 95\% $t$-CI (pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ & 95\% CI (pp) \\
+\midrule
+BRACS7 & AUC & ViLa-MIL & -2.35 & [-3.97, -0.72] & -4.01(0.02) & 0.0625 & -- \\
+ & BACC & AttriMIL & +0.57 & [-8.02, +9.17] & 0.18(0.86) & 1.0000 & -- \\
+ & F1m & AttriMIL & -0.10 & [-5.56, +5.35] & -0.05(0.96) & 1.0000 & -- \\
+\addlinespace[2pt]
+BRACS3 & AUC & MAP-MIL & +0.07 & [-2.64, +2.78] & 0.07(0.95) & 0.6250 & -- \\
+ & BACC & MAP-MIL & -0.75 & [-3.79, +2.29] & -0.69(0.53) & 0.8750 & -- \\
+ & F1m & MAP-MIL & +0.19 & [-2.60, +2.97] & 0.19(0.86) & 0.8125 & -- \\
+\addlinespace[2pt]
+BRCA4 & AUC & ViLa-MIL & -4.16 & [-7.61, -0.71] & -3.34(0.03) & 0.0625 & -- \\
+ & BACC & CLAM-SB & +0.85 & [-4.12, +5.83] & 0.48(0.66) & 0.8125 & [-3.81, +5.41] \\
+ & F1m & RRT-MIL & +0.41 & [-8.10, +8.92] & 0.13(0.90) & 0.8125 & [-4.73, +5.08] \\
+\addlinespace[2pt]
+TCGA-Lung & AUC & CoD-MIL & +0.43 & [+0.05, +0.80] & 3.12(0.04) & 0.1250 & [+0.01, +1.07] \\
+ & BACC & CoD-MIL & +0.95 & [-1.75, +3.66] & 0.98(0.38) & 0.6250 & [-0.28, +2.23] \\
+ & F1m & CoD-MIL & +1.04 & [-1.93, +4.01] & 0.97(0.39) & 0.4375 & [-0.28, +2.27] \\
 \bottomrule
 \end{tabular}%
 }
