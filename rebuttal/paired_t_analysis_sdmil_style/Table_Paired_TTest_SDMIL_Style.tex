@@ -75,7 +75,7 @@ MGPATH & 5.48(0.005) & 7.65(0.002) & 18.55($<$0.001) & 3.23(0.03) & 2.23(0.09) &
 \begingroup
 \fontsize{8.5}{10.5}\selectfont
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllll@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccc@{}}
 \toprule
 \textbf{CONCH} & Metric & Strongest Baseline & Mean Diff (95\% CI, pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ \\
 \midrule
@@ -126,7 +126,7 @@ TCGA-Lung & AUC & CoD-MIL & +0.43 (+0.05, +0.80) & 3.12(0.04) & 0.1250 \\
 \fontsize{7.8}{9.8}\selectfont
 \renewcommand{\arraystretch}{1.15}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
 \toprule
 Dataset & Encoder & AUC: $\Delta$ (95\% CI) [Comparator] & BACC: $\Delta$ (95\% CI) [Comparator] & F1m: $\Delta$ (95\% CI) [Comparator] \\
 \midrule
@@ -149,10 +149,10 @@ TCGA-Lung & CONCH & -0.28 (-0.75, +0.22) [AttriMIL] & +0.28 (-0.59, +1.16) [ACMI
 \renewcommand{\arraystretch}{1.16}
 \setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}ll*{6}{l}@{}}
+\begin{tabular}{@{}ll*{6}{c}@{}}
 \toprule
-Dataset & Contrast & \multicolumn{2}{l}{AUC} & \multicolumn{2}{l}{BACC} & \multicolumn{2}{l}{F1m} \\
-\cmidrule(r){3-4}\cmidrule(r){5-6}\cmidrule(r){7-8}
+Dataset & Contrast & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{BACC} & \multicolumn{2}{c}{F1m} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
  &  & $t$ ($p$) & 95\% CI (pp) & $t$ ($p$) & 95\% CI (pp) & $t$ ($p$) & 95\% CI (pp) \\
 \midrule
 BRACS7 & Full vs. Random Text & 1.44(0.22) & [-0.43, +1.36] & 3.55(0.02) & [+1.21, +9.92] & 4.36(0.01) & [+2.86, +12.91] \\
@@ -185,10 +185,10 @@ BRCA4 & Full vs. Random Text & 0.48(0.65) & [-1.64, +2.34] & 2.82(0.05) & [+0.10
 \begingroup
 \fontsize{8.5}{10.5}\selectfont
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{6}{l}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{6}{c}@{}}
 \toprule
-Dataset & Variant & \multicolumn{3}{l}{Split-averaged Mean $\pm$ SD (\%)} & \multicolumn{3}{l}{Full minus Control (pp)} \\
-\cmidrule(r){3-5}\cmidrule(r){6-8}
+Dataset & Variant & \multicolumn{3}{c}{Split-averaged Mean $\pm$ SD (\%)} & \multicolumn{3}{c}{Full minus Control (pp)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
  &  & AUC & BACC & F1m & $\Delta$AUC & $\Delta$BACC & $\Delta$F1m \\
 \midrule
 BRACS7 & Full PSM-MIL & 87.53 $\pm$ 1.37 & 46.79 $\pm$ 3.05 & 43.93 $\pm$ 4.79 & -- & -- & -- \\
