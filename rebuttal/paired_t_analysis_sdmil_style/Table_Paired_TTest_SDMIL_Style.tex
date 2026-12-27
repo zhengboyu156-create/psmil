@@ -70,54 +70,36 @@ MGPATH & 5.48(0.005) & 7.65(0.002) & 18.55($<$0.001) & 3.23(0.03) & 2.23(0.09) &
 
 \begin{table*}[!tp]
 \centering
-\caption{Paired statistical comparisons and 95\% confidence intervals of PSM-MIL against the strongest baseline per task and metric using CONCH and PLIP features across five splits ($\mathrm{df}=4$). Exact two-sided Wilcoxon minimum attainable $p$ at $n=5$ is 0.0625. Patient-cluster bootstrap 95\% CIs (2,000 shared patient resamples) are reported where complete patient-level out-of-fold predictions are available (BRCA4 and TCGA-Lung).}
+\caption{Paired statistical comparisons and 95\% confidence intervals of PSM-MIL against the strongest baseline per task, encoder, and metric across five splits ($\mathrm{df}=4$). Exact two-sided Wilcoxon minimum attainable $p$ at $n=5$ is 0.0625. Patient-cluster bootstrap 95\% CIs (2,000 shared patient resamples) are reported where complete patient-level out-of-fold predictions are available (BRCA4 and TCGA-Lung).}
 \label{tab:s2-strongest-ci}
 \begingroup
-\renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{2.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllllll@{}}
+\begin{tabular}{@{}l*{12}{l}@{}}
 \toprule
-\textbf{CONCH} & \multicolumn{2}{l}{Comparison} & \multicolumn{4}{l}{Five-split Paired Tests ($\mathrm{df}=4$)} & Patient Bootstrap \\
-\cmidrule(r){2-3}\cmidrule(r){4-7}\cmidrule(r){8-8}
-Dataset & Metric & Strongest Baseline & Mean Diff (pp) & 95\% $t$-CI (pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ & 95\% CI (pp) \\
+\textbf{CONCH} & \multicolumn{3}{l}{BRACS7} & \multicolumn{3}{l}{BRACS3} & \multicolumn{3}{l}{BRCA4} & \multicolumn{3}{l}{TCGA-Lung} \\
+\cmidrule(r){2-4}\cmidrule(r){5-7}\cmidrule(r){8-10}\cmidrule(r){11-13}
+Statistic & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m \\
 \midrule
-BRACS7 & AUC & MAP-MIL & +0.78 & [-0.20, +1.77] & 2.21(0.09) & 0.0625 & -- \\
- & BACC & CLAM-SB & +4.30 & [-1.83, +10.43] & 1.95(0.12) & 0.1250 & -- \\
- & F1m & CLAM-SB & +4.21 & [-3.84, +12.26] & 1.45(0.22) & 0.4375 & -- \\
-\addlinespace[2pt]
-BRACS3 & AUC & CoD-MIL & +1.30 & [-1.91, +4.50] & 1.12(0.32) & 0.3125 & -- \\
- & BACC & ACMIL & +4.83 & [-0.36, +10.03] & 2.58(0.06) & 0.1250 & -- \\
- & F1m & Max-pooling & +4.83 & [+0.20, +9.46] & 2.89(0.04) & 0.1250 & -- \\
-\addlinespace[2pt]
-BRCA4 & AUC & MAP-MIL & +0.72 & [+0.14, +1.29] & 3.47(0.03) & 0.0625 & [-1.74, +2.12] \\
- & BACC & MHIM-MIL & +2.19 & [-4.20, +8.58] & 0.95(0.40) & 0.6250 & [-1.94, +6.78] \\
- & F1m & MHIM-MIL & +1.63 & [-4.47, +7.73] & 0.74(0.50) & 0.6250 & [-3.07, +5.66] \\
-\addlinespace[2pt]
-TCGA-Lung & AUC & AttriMIL & -0.18 & [-0.62, +0.25] & -1.17(0.31) & 0.6250 & [-0.75, +0.22] \\
- & BACC & ACMIL & +0.28 & [-0.04, +0.60] & 2.45(0.07) & 0.2500 & [-0.59, +1.16] \\
- & F1m & ACMIL & +0.30 & [-0.04, +0.63] & 2.45(0.07) & 0.1250 & [-0.60, +1.19] \\
+Strongest baseline & MAP-MIL & CLAM-SB & CLAM-SB & CoD-MIL & ACMIL & Max-pool & MAP-MIL & MHIM-MIL & MHIM-MIL & AttriMIL & ACMIL & ACMIL \\
+Mean diff (pp) & +0.78 & +4.30 & +4.21 & +1.30 & +4.83 & +4.83 & +0.72 & +2.19 & +1.63 & -0.18 & +0.28 & +0.30 \\
+95\% $t$-CI (pp) & [-0.20,+1.77] & [-1.83,+10.43] & [-3.84,+12.26] & [-1.91,+4.50] & [-0.36,+10.03] & [+0.20,+9.46] & [+0.14,+1.29] & [-4.20,+8.58] & [-4.47,+7.73] & [-0.62,+0.25] & [-0.04,+0.60] & [-0.04,+0.63] \\
+Paired $t$ ($p$) & 2.21(0.09) & 1.95(0.12) & 1.45(0.22) & 1.12(0.32) & 2.58(0.06) & 2.89(0.04) & 3.47(0.03) & 0.95(0.40) & 0.74(0.50) & -1.17(0.31) & 2.45(0.07) & 2.45(0.07) \\
+Exact Wilcoxon $p$ & 0.0625 & 0.1250 & 0.4375 & 0.3125 & 0.1250 & 0.1250 & 0.0625 & 0.6250 & 0.6250 & 0.6250 & 0.2500 & 0.1250 \\
+Bootstrap 95\% CI & -- & -- & -- & -- & -- & -- & [-1.74,+2.12] & [-1.94,+6.78] & [-3.07,+5.66] & [-0.75,+0.22] & [-0.59,+1.16] & [-0.60,+1.19] \\
 \midrule
 \addlinespace[3pt]
-\textbf{PLIP} & \multicolumn{2}{l}{Comparison} & \multicolumn{4}{l}{Five-split Paired Tests ($\mathrm{df}=4$)} & Patient Bootstrap \\
-\cmidrule(r){2-3}\cmidrule(r){4-7}\cmidrule(r){8-8}
-Dataset & Metric & Strongest Baseline & Mean Diff (pp) & 95\% $t$-CI (pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ & 95\% CI (pp) \\
+\textbf{PLIP} & \multicolumn{3}{l}{BRACS7} & \multicolumn{3}{l}{BRACS3} & \multicolumn{3}{l}{BRCA4} & \multicolumn{3}{l}{TCGA-Lung} \\
+\cmidrule(r){2-4}\cmidrule(r){5-7}\cmidrule(r){8-10}\cmidrule(r){11-13}
+Statistic & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m \\
 \midrule
-BRACS7 & AUC & ViLa-MIL & -2.35 & [-3.97, -0.72] & -4.01(0.02) & 0.0625 & -- \\
- & BACC & AttriMIL & +0.57 & [-8.02, +9.17] & 0.18(0.86) & 1.0000 & -- \\
- & F1m & AttriMIL & -0.10 & [-5.56, +5.35] & -0.05(0.96) & 1.0000 & -- \\
-\addlinespace[2pt]
-BRACS3 & AUC & MAP-MIL & +0.07 & [-2.64, +2.78] & 0.07(0.95) & 0.6250 & -- \\
- & BACC & MAP-MIL & -0.75 & [-3.79, +2.29] & -0.69(0.53) & 0.8750 & -- \\
- & F1m & MAP-MIL & +0.19 & [-2.60, +2.97] & 0.19(0.86) & 0.8125 & -- \\
-\addlinespace[2pt]
-BRCA4 & AUC & ViLa-MIL & -4.16 & [-7.61, -0.71] & -3.34(0.03) & 0.0625 & -- \\
- & BACC & CLAM-SB & +0.85 & [-4.12, +5.83] & 0.48(0.66) & 0.8125 & [-3.81, +5.41] \\
- & F1m & RRT-MIL & +0.41 & [-8.10, +8.92] & 0.13(0.90) & 0.8125 & [-4.73, +5.08] \\
-\addlinespace[2pt]
-TCGA-Lung & AUC & CoD-MIL & +0.43 & [+0.05, +0.80] & 3.12(0.04) & 0.1250 & [+0.01, +1.07] \\
- & BACC & CoD-MIL & +0.95 & [-1.75, +3.66] & 0.98(0.38) & 0.6250 & [-0.28, +2.23] \\
- & F1m & CoD-MIL & +1.04 & [-1.93, +4.01] & 0.97(0.39) & 0.4375 & [-0.28, +2.27] \\
+Strongest baseline & ViLa-MIL & AttriMIL & AttriMIL & MAP-MIL & MAP-MIL & MAP-MIL & ViLa-MIL & CLAM-SB & RRT-MIL & CoD-MIL & CoD-MIL & CoD-MIL \\
+Mean diff (pp) & -2.35 & +0.57 & -0.10 & +0.07 & -0.75 & +0.19 & -4.16 & +0.85 & +0.41 & +0.43 & +0.95 & +1.04 \\
+95\% $t$-CI (pp) & [-3.97,-0.72] & [-8.02,+9.17] & [-5.56,+5.35] & [-2.64,+2.78] & [-3.79,+2.29] & [-2.60,+2.97] & [-7.61,-0.71] & [-4.12,+5.83] & [-8.10,+8.92] & [+0.05,+0.80] & [-1.75,+3.66] & [-1.93,+4.01] \\
+Paired $t$ ($p$) & -4.01(0.02) & 0.18(0.86) & -0.05(0.96) & 0.07(0.95) & -0.69(0.53) & 0.19(0.86) & -3.34(0.03) & 0.48(0.66) & 0.13(0.90) & 3.12(0.04) & 0.98(0.38) & 0.97(0.39) \\
+Exact Wilcoxon $p$ & 0.0625 & 1.0000 & 1.0000 & 0.6250 & 0.8750 & 0.8125 & 0.0625 & 0.8125 & 0.8125 & 0.1250 & 0.6250 & 0.4375 \\
+Bootstrap 95\% CI & -- & -- & -- & -- & -- & -- & -- & [-3.81,+5.41] & [-4.73,+5.08] & [+0.01,+1.07] & [-0.28,+2.23] & [-0.28,+2.27] \\
 \bottomrule
 \end{tabular}%
 }
