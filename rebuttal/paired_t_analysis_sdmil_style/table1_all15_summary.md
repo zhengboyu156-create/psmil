@@ -24,12 +24,36 @@ Addresses **Reviewer 5 (Comment 2)**, **Reviewer 3 (Comment 3)**, and **Reviewer
 
 - **Against vision-language multi-scale baselines**: PSM-MIL outperforms **MGPATH** in 23/24 comparisons (18/24 at *p* < 0.05, 10/24 at *p* < 0.01, 0 significant losses) and **ViLa-MIL** in 22/24 comparisons (8/24 at *p* < 0.05, 2/24 at *p* < 0.01).
 
-## 3. Highlights Against the Strongest Baseline (Reviewer 5 Specific Checks)
-- **BRCA4 (CONCH) AUC** vs. MAP-MIL: `+0.72 pp` (95% CI `[+0.14, +1.29]`, 5/5 splits won, paired *t*-test *p* = `0.0255`, exact Wilcoxon *p* = `0.0625`).
-- **BRACS3 (CONCH) F1m** vs. Max-pooling: `+4.83 pp` (95% CI `[+0.20, +9.46]`, paired *t*-test *p* = `0.0444`).
-- **TCGA-Lung (PLIP) AUC** vs. CoD-MIL: `+0.43 pp` (95% CI `[+0.05, +0.80]`, paired *t*-test *p* = `0.0354`).
-- **BRACS7 (CONCH) AUC** vs. MAP-MIL: `+0.78 pp` (95% CI `[-0.20, +1.77]`, 5/5 splits won, two-sided paired *t*-test *p* = `0.0919`, exact Wilcoxon *p* = `0.0625`).
-- **BRACS3 (PLIP) AUC** vs. MAP-MIL: `+0.07 pp` (95% CI `[-2.64, +2.78]`, *p* = `0.9473`), confirming that this narrow gain is not statistically distinguishable from split-to-split variability.
+## 3. Strongest-Baseline Paired Tests (All 24 Cells Across All 15 Baselines, Including ViLa-MIL & MGPATH)
+
+| Dataset | Encoder | Metric | Strongest Baseline | Mean Diff (pp) | 95% CI (pp) | *t* (df=4) | Paired *t* *p* | Exact Wilcoxon *p* |
+| :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| BRACS7 | CONCH | AUC | MAP-MIL | +0.78 | [-0.20, +1.77] | 2.21 | 0.0919 | 0.0625 |
+| BRACS7 | CONCH | BACC | CLAM-SB | +4.30 | [-1.83, +10.43] | 1.95 | 0.1233 | 0.1250 |
+| BRACS7 | CONCH | F1m | CLAM-SB | +4.21 | [-3.84, +12.26] | 1.45 | 0.2199 | 0.4375 |
+| BRACS7 | PLIP | AUC | ViLa-MIL | -2.35 | [-3.97, -0.72] | -4.01 | 0.0160* | 0.0625 |
+| BRACS7 | PLIP | BACC | AttriMIL | +0.57 | [-8.02, +9.17] | 0.18 | 0.8629 | 1.0000 |
+| BRACS7 | PLIP | F1m | AttriMIL | -0.10 | [-5.56, +5.35] | -0.05 | 0.9609 | 1.0000 |
+| BRACS3 | CONCH | AUC | CoD-MIL | +1.30 | [-1.91, +4.50] | 1.12 | 0.3242 | 0.3125 |
+| BRACS3 | CONCH | BACC | ACMIL | +4.83 | [-0.36, +10.03] | 2.58 | 0.0612 | 0.1250 |
+| BRACS3 | CONCH | F1m | Max-pooling | +4.83 | [+0.20, +9.46] | 2.89 | 0.0444* | 0.1250 |
+| BRACS3 | PLIP | AUC | MAP-MIL | +0.07 | [-2.64, +2.78] | 0.07 | 0.9473 | 0.6250 |
+| BRACS3 | PLIP | BACC | MAP-MIL | -0.75 | [-3.79, +2.29] | -0.69 | 0.5294 | 0.8750 |
+| BRACS3 | PLIP | F1m | MAP-MIL | +0.19 | [-2.60, +2.97] | 0.19 | 0.8605 | 0.8125 |
+| BRCA4 | CONCH | AUC | MAP-MIL | +0.72 | [+0.14, +1.29] | 3.47 | 0.0255* | 0.0625 |
+| BRCA4 | CONCH | BACC | MHIM-MIL | +2.19 | [-4.20, +8.58] | 0.95 | 0.3957 | 0.6250 |
+| BRCA4 | CONCH | F1m | MHIM-MIL | +1.63 | [-4.47, +7.73] | 0.74 | 0.4983 | 0.6250 |
+| BRCA4 | PLIP | AUC | ViLa-MIL | -4.16 | [-7.61, -0.71] | -3.34 | 0.0287* | 0.0625 |
+| BRCA4 | PLIP | BACC | CLAM-SB | +0.85 | [-4.12, +5.83] | 0.48 | 0.6584 | 0.8125 |
+| BRCA4 | PLIP | F1m | RRT-MIL | +0.41 | [-8.10, +8.92] | 0.13 | 0.9003 | 0.8125 |
+| TCGA-Lung | CONCH | AUC | AttriMIL | -0.18 | [-0.62, +0.25] | -1.17 | 0.3058 | 0.6250 |
+| TCGA-Lung | CONCH | BACC | ACMIL | +0.28 | [-0.04, +0.60] | 2.45 | 0.0708 | 0.2500 |
+| TCGA-Lung | CONCH | F1m | ACMIL | +0.30 | [-0.04, +0.63] | 2.45 | 0.0707 | 0.1250 |
+| TCGA-Lung | PLIP | AUC | CoD-MIL | +0.43 | [+0.05, +0.80] | 3.12 | 0.0354* | 0.1250 |
+| TCGA-Lung | PLIP | BACC | CoD-MIL | +0.95 | [-1.75, +3.66] | 0.98 | 0.3834 | 0.6250 |
+| TCGA-Lung | PLIP | F1m | CoD-MIL | +1.04 | [-1.93, +4.01] | 0.97 | 0.3868 | 0.4375 |
+
+*Note: Adding ViLa-MIL and MGPATH updates two PLIP AUC strongest-baseline comparators (BRACS7-PLIP AUC and BRCA4-PLIP AUC, where ViLa-MIL is the strongest baseline); all 12 CONCH cells and the remaining 10 PLIP cells are unchanged.*
 
 ## 4. Objective Draft Response (Reviewer 5 #2 / Reviewer 3 #3 / Reviewer 4 #4b)
 
