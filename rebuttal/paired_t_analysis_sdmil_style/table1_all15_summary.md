@@ -1,0 +1,48 @@
+# Statistical Significance Testing Summary (Table 1: All 15 Baselines, 360 Paired Comparisons)
+
+Addresses **Reviewer 5 (Comment 2)**, **Reviewer 3 (Comment 3)**, and **Reviewer 4 (Comment 4b)**.
+
+## 1. Methodology
+- **Paired Design**: Five identical patient-grouped splits per task (`n = 5`, `df = 4`) across 4 tasks (BRACS7, BRACS3, BRCA4, TCGA-Lung), 2 encoders (CONCH, PLIP), 3 metrics (AUC, BACC, F1m), and all 15 Table 1 baselines (360 paired comparisons total).
+- **Primary 5-Fold Tests**: Two-sided paired *t*-test with 95% *t*-confidence intervals (`df = 4`) and two-sided exact Wilcoxon signed-rank test. Because the minimum attainable two-sided exact Wilcoxon *p*-value at `n = 5` is `2 × (1/2)^5 = 0.0625` (which cannot fall below 0.05 even when a method wins 5/5 splits), the paired *t*-test and 95% CIs are reported alongside exact Wilcoxon *p*-values.
+- **Patient-Cluster Bootstrap 95% CIs**: Complementary 2,000-resample paired patient-cluster bootstrap 95% CIs are preserved in `../reviewer5_comment2_analysis/Supplementary_Table_S3_Patient_Cluster_Bootstrap.csv` (for BRCA4 and TCGA-Lung where patient-level out-of-fold probabilities are complete).
+- **Full Raw Table**: `table1_all15_baselines_paired_t.csv` (360 rows; aggregate metrics only, no slide/patient IDs).
+
+## 2. Summary Across All 15 Table 1 Baselines (Two-Sided Paired *t*-Test)
+
+| Task | Encoder | AUC: Sig+ (*p* < 0.05 / < 0.01) | BACC: Sig+ (*p* < 0.05 / < 0.01) | F1m: Sig+ (*p* < 0.05 / < 0.01) | Sig− (*p* < 0.05) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| BRACS7 | CONCH | 10/15 (6/15) | 8/15 (4/15) | 8/15 (4/15) | 0 |
+| BRACS7 | PLIP | 10/15 (6/15) | 6/15 (2/15) | 6/15 (3/15) | 1 |
+| BRACS3 | CONCH | 12/15 (6/15) | 10/15 (7/15) | 11/15 (3/15) | 0 |
+| BRACS3 | PLIP | 6/15 (1/15) | 7/15 (4/15) | 8/15 (5/15) | 0 |
+| BRCA4 | CONCH | 9/15 (2/15) | 11/15 (4/15) | 9/15 (3/15) | 0 |
+| BRCA4 | PLIP | 1/15 (0/15) | 5/15 (1/15) | 3/15 (1/15) | 2 |
+| TCGA-Lung | CONCH | 4/15 (2/15) | 3/15 (1/15) | 3/15 (1/15) | 0 |
+| TCGA-Lung | PLIP | 14/15 (5/15) | 10/15 (6/15) | 10/15 (6/15) | 0 |
+| **Total (360 pairs)** | — | **Win: 342/360 (95.0%)** | **Sig+ (*p* < 0.05): 184/360 (51.1%)** | **Sig+ (*p* < 0.01): 83/360 (23.1%)** | **3/360 (0.8%)** |
+
+- **Against vision-language multi-scale baselines**: PSM-MIL outperforms **MGPATH** in 23/24 comparisons (18/24 at *p* < 0.05, 10/24 at *p* < 0.01, 0 significant losses) and **ViLa-MIL** in 22/24 comparisons (8/24 at *p* < 0.05, 2/24 at *p* < 0.01).
+
+## 3. Highlights Against the Strongest Baseline (Reviewer 5 Specific Checks)
+- **BRCA4 (CONCH) AUC** vs. MAP-MIL: `+0.72 pp` (95% CI `[+0.14, +1.29]`, 5/5 splits won, paired *t*-test *p* = `0.0255`, exact Wilcoxon *p* = `0.0625`).
+- **BRACS3 (CONCH) F1m** vs. Max-pooling: `+4.83 pp` (95% CI `[+0.20, +9.46]`, paired *t*-test *p* = `0.0444`).
+- **TCGA-Lung (PLIP) AUC** vs. CoD-MIL: `+0.43 pp` (95% CI `[+0.05, +0.80]`, paired *t*-test *p* = `0.0354`).
+- **BRACS7 (CONCH) AUC** vs. MAP-MIL: `+0.78 pp` (95% CI `[-0.20, +1.77]`, 5/5 splits won, two-sided paired *t*-test *p* = `0.0919`, exact Wilcoxon *p* = `0.0625`).
+- **BRACS3 (PLIP) AUC** vs. MAP-MIL: `+0.07 pp` (95% CI `[-2.64, +2.78]`, *p* = `0.9473`), confirming that this narrow gain is not statistically distinguishable from split-to-split variability.
+
+## 4. Objective Draft Response (Reviewer 5 #2 / Reviewer 3 #3 / Reviewer 4 #4b)
+
+### English
+Thank you for this important suggestion. We have added paired statistical significance tests and 95% confidence intervals across the five paired splits for all 15 competing baselines in Table 1 (360 paired comparisons across 4 tasks, 2 encoders, and 3 metrics) as well as for the Table 2 ablations, together with patient-cluster bootstrap 95% confidence intervals where patient-level out-of-fold predictions are available (Supplementary Tables S1–S3).
+
+Because the minimum attainable two-sided exact Wilcoxon signed-rank *p*-value with five splits is `2 × (1/2)^5 = 0.0625` (even when one method wins all 5 splits), we report two-sided paired *t*-tests (`df = 4`) and 95% *t*-confidence intervals as our primary split-level analysis alongside exact Wilcoxon *p*-values and Holm-adjusted *p*-values. Across all 360 paired comparisons in Table 1, PSM-MIL achieves higher 5-fold mean performance in 342/360 (95.0%) comparisons, with 184/360 (51.1%) statistically significant at *p* < 0.05 and 83/360 (23.1%) at *p* < 0.01 (and only 3/360 significant losses, concentrated in PLIP AUC). In particular, PSM-MIL significantly outperforms the competing vision-language multi-scale baseline MGPATH in 18/24 comparisons (*p* < 0.05) and ViLa-MIL in 8/24 comparisons (*p* < 0.05).
+
+When restricting the comparison strictly to the single strongest baseline per task, encoder, and metric, several gains remain statistically significant under the paired *t*-test, including BRCA4-CONCH AUC over MAP-MIL (`+0.72 pp`, 95% CI `[+0.14, +1.29]`, *p* = `0.0255`, 5/5 splits), BRACS3-CONCH F1m over Max-pooling (`+4.83 pp`, 95% CI `[+0.20, +9.46]`, *p* = `0.0444`), and TCGA-Lung-PLIP AUC over CoD-MIL (`+0.43 pp`, 95% CI `[+0.05, +0.80]`, *p* = `0.0354`). Other narrow leads over the strongest baseline, such as BRACS7-CONCH AUC over MAP-MIL (`+0.78 pp`, 5/5 splits, *p* = `0.0919`) and BRACS3-PLIP AUC over MAP-MIL (`+0.07 pp`, *p* = `0.9473`), do not reach two-sided significance at *p* < 0.05, and none of the 24 strongest-baseline comparisons remain below 0.05 after family-wise Holm correction. We also repeated the core Table 2 ablations across two additional matched seeds on BRACS7 and BRACS3 (80 additional runs; Supplementary Table S4), which confirms that while Full PSM-MIL retains a consistent AUC edge on BRACS7, threshold-dependent BACC and F1m exhibit higher run-to-run variance across seeds. We have updated Section 4.4 and the Conclusions to reflect these statistical boundaries accurately.
+
+### 中文对照
+感谢审稿人的重要建议。我们已在 5 个配对划分上为 Table 1 的全部 15 个对比基线（4 个任务 × 2 个编码器 × 3 项指标，共 360 组配对比较）及 Table 2 消融实验补充了配对统计显著性检验与 95% 置信区间，并在具备患者级折外预测的数据集上补充了患者聚类 Bootstrap 95% 置信区间（见补充表 S1–S3）。
+
+由于 5 折配对下双侧精确 Wilcoxon 符号秩检验的最小理论可达 *p* 值为 `2 × (1/2)^5 = 0.0625`（即使某方法 5 折全胜也无法低于 0.05），我们将双侧配对 *t* 检验（`df = 4`）及 95% 置信区间作为 5 折主分析，并同步报告精确 Wilcoxon *p* 值与 Holm 校正 *p* 值。在 Table 1 全部 360 组配对比较中，PSM-MIL 在 342/360（95.0%）组中均值领先，其中 184/360（51.1%）达到 *p* < 0.05 统计显著、83/360（23.1%）达到 *p* < 0.01 高度显著，仅 3/360 组显著落后（集中于 PLIP AUC）。特别是对比同类多尺度视觉-语言基线，PSM-MIL 在 18/24 组比较中显著优于 MGPATH（*p* < 0.05），在 8/24 组中显著优于 ViLa-MIL（*p* < 0.05）。
+
+当严格限定为与每项均值最高的单一最强基线对比时，仍有若干提升在配对 *t* 检验下达到统计显著，包括 BRCA4-CONCH AUC 相对 MAP-MIL（`+0.72 pp`，95% CI `[+0.14, +1.29]`，*p* = `0.0255`，5 折全胜）、BRACS3-CONCH F1m 相对 Max-pooling（`+4.83 pp`，95% CI `[+0.20, +9.46]`，*p* = `0.0444`）以及 TCGA-Lung-PLIP AUC 相对 CoD-MIL（`+0.43 pp`，95% CI `[+0.05, +0.80]`，*p* = `0.0354`）。其余对最强基线的窄幅领先（如 BRACS7-CONCH AUC 相对 MAP-MIL `+0.78 pp`、5 折全胜但双侧 *p* = `0.0919`，以及 BRACS3-PLIP AUC 相对 MAP-MIL `+0.07 pp`、*p* = `0.9473`）未达到双侧 *p* < 0.05，且在 24 项最强基线族内 Holm 校正后均高于 0.05。此外，我们还在 BRACS7 和 BRACS3 上额外补充了 2 组匹配随机种子的核心消融重复实验（共 80 次训练，见补充表 S4），结果表明 Full PSM-MIL 在 BRACS7 的 AUC 上保持稳定优势，而阈值相关的 BACC 和 F1m 在不同随机种子间波动更大。我们已在修订稿 Section 4.4 与结论中据此如实界定了统计显著性边界。
