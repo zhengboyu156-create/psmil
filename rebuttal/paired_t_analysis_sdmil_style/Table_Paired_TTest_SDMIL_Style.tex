@@ -121,33 +121,12 @@ MGPATH & 5.48(0.005) & 7.65(0.002) & 18.55($<$0.001) & 3.23(0.03) & 2.23(0.09) &
 \endgroup
 \end{table}
 
-\begin{table*}[!bp]
-\centering
-\caption{Paired patient-cluster bootstrap 95\% confidence intervals (2,000 shared patient resamples, in percentage points) on BRCA4 (502 patients, 517 WSIs) and TCGA-Lung (921 patients, 1,016 WSIs) where complete patient-level out-of-fold predictions are available.}
-\label{tab:s3-patient-bootstrap}
-\begingroup
-\fontsize{7.8}{9.8}\selectfont
-\renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
-\toprule
-Dataset & Encoder & AUC: $\Delta$ (95\% CI) [Comparator] & BACC: $\Delta$ (95\% CI) [Comparator] & F1m: $\Delta$ (95\% CI) [Comparator] \\
-\midrule
-\multirow{2}{*}{BRCA4} & CONCH & +0.16 (-1.74, +2.12) [MAP-MIL] & +2.26 (-1.94, +6.78) [MHIM-MIL] & +1.37 (-3.07, +5.66) [MHIM-MIL] \\
- & PLIP & -2.78 (-5.04, -0.56) [MAP-MIL] & +0.87 (-3.81, +5.41) [CLAM-SB] & +0.04 (-4.73, +5.08) [RRT-MIL] \\
-\multirow{2}{*}{TCGA-Lung} & CONCH & -0.28 (-0.75, +0.22) [AttriMIL] & +0.28 (-0.59, +1.16) [ACMIL] & +0.29 (-0.60, +1.19) [ACMIL] \\
- & PLIP & +0.53 (+0.01, +1.07) [CoD-MIL] & +0.98 (-0.28, +2.23) [CoD-MIL] & +0.98 (-0.28, +2.27) [CoD-MIL] \\
-\bottomrule
-\end{tabular*}
-\endgroup
-\end{table*}
-
 \clearpage
 
 \begin{table*}[!tp]
 \centering
 \caption{Two-sided paired $t$-test statistics ($p$-values, $\mathrm{df}=4$) and 95\% $t$-confidence intervals (in percentage points) for the core semantic-prior ablations (Table~2) on BRACS7, BRACS3, and BRCA4 using CONCH features.}
-\label{tab:s4-ablation-ttest}
+\label{tab:s3-ablation-ttest}
 \begingroup
 \renewcommand{\arraystretch}{1.16}
 \setlength{\tabcolsep}{3.8pt}
@@ -184,7 +163,7 @@ Dataset & Contrast & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{BACC} & \multi
 \begin{table*}[!tp]
 \centering
 \caption{Additional matched-seed ablation evaluation on BRACS7 and BRACS3 (CONCH features, 5 original splits $\times$ 2 matched seeds \{2022, 2023\} = 80 runs). Means and descriptive split SDs average the two matched seeds within each split before summarizing across the five splits; paired differences report Full minus each control (pp).}
-\label{tab:s5-matched-seeds}
+\label{tab:s4-matched-seeds}
 \begingroup
 \fontsize{8.5}{10.5}\selectfont
 \renewcommand{\arraystretch}{1.15}
