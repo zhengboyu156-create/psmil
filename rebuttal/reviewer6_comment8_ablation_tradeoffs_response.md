@@ -1,0 +1,14 @@
+# Reviewer 6, Comment 8 — Critical Discussion of Ablation Trade-offs and Component Interactions
+
+## Original Comment
+> 8. The ablation studies are extensive, but the interpretation of their results should be more critical. In several experiments, improvements in one metric or category are accompanied by decreases in other metrics or categories. The authors should discuss these trade-offs in greater depth and avoid attributing all observed improvements exclusively to the proposed semantic modulation mechanism without considering other factors, such as changes in representation or classification behavior.
+
+## Response (English)
+Thank you for this insightful comment. We agree that the ablation outcomes reflect joint changes in feature representation, classification geometry, and semantic modulation rather than the effect of semantic gating alone. In Table 2, AUC on BRACS7 remains within a narrow range (86.06% to 87.05%) across variants, whereas threshold-dependent BACC and F1m vary by more than five percentage points. Notably, removing semantic gating while keeping prototype classification (No Semantic Modulation) still retains 86.90% AUC, 50.30% BACC, and 49.89% F1m on BRACS7, whereas removing cosine prototype classification (No Prototype Prediction) leads to larger drops in BACC and F1m on both BRACS7 and BRACS3. Thus, cosine prototype classification and learnable cross-modal projection reshape decision boundaries alongside pre-aggregation semantic gating, and the best performance arises from their combination rather than gating in isolation.
+
+We also acknowledge the trade-offs across metrics and categories. In imbalanced multiclass tasks such as BRACS7, reshaping decision boundaries to improve recall on underrepresented intermediate lesions (e.g., reducing PB bias for ADH, FEA, and UDH) naturally trades off classification errors among adjacent categories and produces larger changes in BACC and F1m than in threshold-free AUC. Similarly, adjusting the auxiliary loss weight and scale fusion alters the balance between probability ranking (AUC) and discrete class accuracy (BACC and F1m). We have revised Section 4.5 to include this critical discussion of component interactions and metric trade-offs.
+
+## 中文对照
+感谢您的深刻意见。我们同意消融结果反映的是特征表示、分类决策几何形态与语义调制之间的共同作用，而并非单纯由语义门控引起。在表 2 中，BRACS7 上各变体的 AUC 变化幅度较窄（86.06% 至 87.05%），而依赖阈值的 BACC 和 F1m 波动超过 5 个百分点。值得注意的是，去掉语义门控但保留原型分类（No Semantic Modulation）在 BRACS7 上仍保持 86.90% AUC、50.30% BACC 和 49.89% F1m，而去掉余弦原型分类（No Prototype Prediction）在 BRACS7 和 BRACS3 上均导致 BACC 和 F1m 更大幅度下降。这说明余弦原型分类与可学习跨模态投影同样重塑了分类决策边界，最优性能来源于三者协同，而非单一门控模块的孤立作用。
+
+我们也明确承认不同指标与类别之间的权衡。在 BRACS7 等类别不平衡的多分类任务中，调整决策边界以提高少数中间病变的召回率（例如减少 ADH、FEA、UDH 向 PB 的误判）天然会在相邻类别之间重新分配误判，并使 BACC 和 F1m 的变化幅度大于不依赖阈值的 AUC。同样，调节辅助损失权重与多尺度融合也会改变概率排序（AUC）与离散分类指标（BACC、F1m）之间的平衡。我们已在第 4.5 节中补充了上述组件协同作用及指标权衡的批判性讨论。
