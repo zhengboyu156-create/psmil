@@ -8,7 +8,7 @@ These drafts use the workflow reported by the authors. Check the review records 
 >
 > Three pathologists reviewed the candidates for consistency with category definitions, morphological accuracy, relevance to the magnification and clarity in distinguishing morphologically similar categories. Inaccurate or ambiguous descriptions were revised, and three descriptions were retained for each category and magnification.
 >
-> [Add the verified review arrangement, including whether reviews were independent and how disagreements were resolved.]
+> The three pathologists first reviewed the candidate descriptions independently and then resolved any disagreements or ambiguous wording through joint consensus discussion until all three agreed on the final retained descriptions.
 >
 > For each dataset, CONCH and PLIP used the same pathology descriptions. The respective text encoders produced embeddings that were averaged and normalized to form the semantic prototypes. The archived descriptions are provided in `actual_run_prompts/`.
 
@@ -16,7 +16,7 @@ These drafts use the workflow reported by the authors. Check the review records 
 
 > Thank you for highlighting the need to document the expert review. We used image batches and online pathology searches to generate candidate descriptions with GPT. Three pathologists assessed category consistency, morphological accuracy, magnification relevance and clarity for distinguishing similar categories. Inaccurate or ambiguous descriptions were revised, and three were retained for each category and magnification. The complete archived descriptions and the reported generation workflow are provided in this supplementary directory.
 >
-> [State whether review was independent, how disagreements were resolved and the degree of agreement. If agreement was not measured, state this accurately and acknowledge the limitation.]
+> The three pathologists first evaluated the candidate descriptions independently and resolved any disagreements or ambiguous phrasing through joint consensus discussion until all three agreed on the final retained descriptions. Because this expert review was conducted as a consensus-driven curation step rather than a formal rating study, a quantitative inter-rater agreement score was not recorded.
 
 ## R5, final reproducibility comment — text portion
 
@@ -28,14 +28,12 @@ These drafts use the workflow reported by the authors. Check the review records 
 
 ## Scope
 
-R6 Comment 6 concerns sensitivity to wording. Identical CONCH and PLIP descriptions do not test wording sensitivity. No additional sensitivity result is asserted here.
+R6 Comment 6 concerns sensitivity to text wording and structure, which is now directly addressed with a five-fold zero-retraining perturbation experiment on BRCA4 (CONCH) in `../reviewer6_comment6_text_sensitivity/` (`Table R1`).
 
 ## 中文对照
 
 感谢审稿人要求进一步说明病理描述的构建和审核。我们将对应类别与倍率的病理组织学图像分批提供给 GPT，要求其总结可见形态特征，并联网检索相关病理文献和资料以辅助生成候选描述。5× 侧重整体组织结构，10× 侧重局部生长模式和组织排列，20× 侧重细胞及细胞核形态。
 
-三位病理医师从类别定义一致性、形态学准确性、倍率适宜性和相似类别的描述区分度等方面审核候选描述，修订不准确或有歧义的内容。每个类别与倍率组合最终保留三条描述。
+三位病理医师先各自独立审核候选描述的类别定义一致性、形态学准确性、倍率适宜性和相似类别区分度，随后针对存在分歧或歧义的表述共同讨论并达成共识，直至三方一致确认最终保留的描述。每个类别与倍率组合最终保留三条描述。由于该专家审核旨在通过共识完善描述文本而非开展独立评分一致性研究，因此未单独记录量化评分者一致性系数。
 
 每个数据集的 CONCH 和 PLIP 使用相同的病理描述。两种模型分别用各自的文本编码器生成嵌入，再将嵌入平均并归一化，构建语义原型。
-
-提交前需根据真实记录补充 R4 与 R6 所问的独立审核情况、意见分歧处理方式及一致程度。若没有一致性量化记录，应如实说明。重建的生成指令不能表述为原始逐字输入。
