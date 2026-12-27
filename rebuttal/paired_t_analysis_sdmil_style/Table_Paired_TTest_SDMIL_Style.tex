@@ -4,6 +4,7 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{multirow}
 \usepackage{graphicx}
 \renewcommand{\thetable}{S\arabic{table}}
 \journal{Biomedical Signal Processing and Control}
@@ -80,38 +81,38 @@ MGPATH & 5.48(0.005) & 7.65(0.002) & 18.55($<$0.001) & 3.23(0.03) & 2.23(0.09) &
 \toprule
 \textbf{CONCH} & Metric & Strongest Baseline & Mean Diff (95\% CI, pp) & Paired $t$ ($p$) & Wilcoxon $p$ \\
 \midrule
-BRACS7 & AUC & MAP-MIL & +0.78 (-0.20, +1.77) & 2.21(0.09) & 0.0625 \\
+\multirow{3}{*}{BRACS7} & AUC & MAP-MIL & +0.78 (-0.20, +1.77) & 2.21(0.09) & 0.0625 \\
  & BACC & CLAM-SB & +4.30 (-1.83, +10.43) & 1.95(0.12) & 0.1250 \\
  & F1m & CLAM-SB & +4.21 (-3.84, +12.26) & 1.45(0.22) & 0.4375 \\
 \addlinespace[2pt]
-BRACS3 & AUC & CoD-MIL & +1.30 (-1.91, +4.50) & 1.12(0.32) & 0.3125 \\
+\multirow{3}{*}{BRACS3} & AUC & CoD-MIL & +1.30 (-1.91, +4.50) & 1.12(0.32) & 0.3125 \\
  & BACC & ACMIL & +4.83 (-0.36, +10.03) & 2.58(0.06) & 0.1250 \\
  & F1m & Max-pooling & +4.83 (+0.20, +9.46) & 2.89(0.04) & 0.1250 \\
 \addlinespace[2pt]
-BRCA4 & AUC & MAP-MIL & +0.72 (+0.14, +1.29) & 3.47(0.03) & 0.0625 \\
+\multirow{3}{*}{BRCA4} & AUC & MAP-MIL & +0.72 (+0.14, +1.29) & 3.47(0.03) & 0.0625 \\
  & BACC & MHIM-MIL & +2.19 (-4.20, +8.58) & 0.95(0.40) & 0.6250 \\
  & F1m & MHIM-MIL & +1.63 (-4.47, +7.73) & 0.74(0.50) & 0.6250 \\
 \addlinespace[2pt]
-TCGA-Lung & AUC & AttriMIL & -0.18 (-0.62, +0.25) & -1.17(0.31) & 0.6250 \\
+\multirow{3}{*}{TCGA-Lung} & AUC & AttriMIL & -0.18 (-0.62, +0.25) & -1.17(0.31) & 0.6250 \\
  & BACC & ACMIL & +0.28 (-0.04, +0.60) & 2.45(0.07) & 0.2500 \\
  & F1m & ACMIL & +0.30 (-0.04, +0.63) & 2.45(0.07) & 0.1250 \\
 \midrule
 \addlinespace[3pt]
 \textbf{PLIP} & Metric & Strongest Baseline & Mean Diff (95\% CI, pp) & Paired $t$ ($p$) & Wilcoxon $p$ \\
 \midrule
-BRACS7 & AUC & ViLa-MIL & -2.35 (-3.97, -0.72) & -4.01(0.02) & 0.0625 \\
+\multirow{3}{*}{BRACS7} & AUC & ViLa-MIL & -2.35 (-3.97, -0.72) & -4.01(0.02) & 0.0625 \\
  & BACC & AttriMIL & +0.57 (-8.02, +9.17) & 0.18(0.86) & 1.0000 \\
  & F1m & AttriMIL & -0.10 (-5.56, +5.35) & -0.05(0.96) & 1.0000 \\
 \addlinespace[2pt]
-BRACS3 & AUC & MAP-MIL & +0.07 (-2.64, +2.78) & 0.07(0.95) & 0.6250 \\
+\multirow{3}{*}{BRACS3} & AUC & MAP-MIL & +0.07 (-2.64, +2.78) & 0.07(0.95) & 0.6250 \\
  & BACC & MAP-MIL & -0.75 (-3.79, +2.29) & -0.69(0.53) & 0.8750 \\
  & F1m & MAP-MIL & +0.19 (-2.60, +2.97) & 0.19(0.86) & 0.8125 \\
 \addlinespace[2pt]
-BRCA4 & AUC & ViLa-MIL & -4.16 (-7.61, -0.71) & -3.34(0.03) & 0.0625 \\
+\multirow{3}{*}{BRCA4} & AUC & ViLa-MIL & -4.16 (-7.61, -0.71) & -3.34(0.03) & 0.0625 \\
  & BACC & CLAM-SB & +0.85 (-4.12, +5.83) & 0.48(0.66) & 0.8125 \\
  & F1m & RRT-MIL & +0.41 (-8.10, +8.92) & 0.13(0.90) & 0.8125 \\
 \addlinespace[2pt]
-TCGA-Lung & AUC & CoD-MIL & +0.43 (+0.05, +0.80) & 3.12(0.04) & 0.1250 \\
+\multirow{3}{*}{TCGA-Lung} & AUC & CoD-MIL & +0.43 (+0.05, +0.80) & 3.12(0.04) & 0.1250 \\
  & BACC & CoD-MIL & +0.95 (-1.75, +3.66) & 0.98(0.38) & 0.6250 \\
  & F1m & CoD-MIL & +1.04 (-1.93, +4.01) & 0.97(0.39) & 0.4375 \\
 \bottomrule
@@ -132,9 +133,9 @@ TCGA-Lung & AUC & CoD-MIL & +0.43 (+0.05, +0.80) & 3.12(0.04) & 0.1250 \\
 \toprule
 Dataset & Encoder & AUC: $\Delta$ (95\% CI) [Comparator] & BACC: $\Delta$ (95\% CI) [Comparator] & F1m: $\Delta$ (95\% CI) [Comparator] \\
 \midrule
-BRCA4 & CONCH & +0.16 (-1.74, +2.12) [MAP-MIL] & +2.26 (-1.94, +6.78) [MHIM-MIL] & +1.37 (-3.07, +5.66) [MHIM-MIL] \\
+\multirow{2}{*}{BRCA4} & CONCH & +0.16 (-1.74, +2.12) [MAP-MIL] & +2.26 (-1.94, +6.78) [MHIM-MIL] & +1.37 (-3.07, +5.66) [MHIM-MIL] \\
  & PLIP & -2.78 (-5.04, -0.56) [MAP-MIL] & +0.87 (-3.81, +5.41) [CLAM-SB] & +0.04 (-4.73, +5.08) [RRT-MIL] \\
-TCGA-Lung & CONCH & -0.28 (-0.75, +0.22) [AttriMIL] & +0.28 (-0.59, +1.16) [ACMIL] & +0.29 (-0.60, +1.19) [ACMIL] \\
+\multirow{2}{*}{TCGA-Lung} & CONCH & -0.28 (-0.75, +0.22) [AttriMIL] & +0.28 (-0.59, +1.16) [ACMIL] & +0.29 (-0.60, +1.19) [ACMIL] \\
  & PLIP & +0.53 (+0.01, +1.07) [CoD-MIL] & +0.98 (-0.28, +2.23) [CoD-MIL] & +0.98 (-0.28, +2.27) [CoD-MIL] \\
 \bottomrule
 \end{tabular*}
@@ -157,19 +158,19 @@ Dataset & Contrast & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{BACC} & \multi
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
  &  & $t$ ($p$) & 95\% CI (pp) & $t$ ($p$) & 95\% CI (pp) & $t$ ($p$) & 95\% CI (pp) \\
 \midrule
-BRACS7 & Full vs. Random Text & 1.44(0.22) & [-0.43, +1.36] & 3.55(0.02) & [+1.21, +9.92] & 4.36(0.01) & [+2.86, +12.91] \\
+\multirow{5}{*}{BRACS7} & Full vs. Random Text & 1.44(0.22) & [-0.43, +1.36] & 3.55(0.02) & [+1.21, +9.92] & 4.36(0.01) & [+2.86, +12.91] \\
  & Full vs. Class-shuffled Text & 1.81(0.14) & [-0.53, +2.53] & 3.01(0.04) & [+0.31, +7.79] & 3.12(0.04) & [+0.59, +10.11] \\
  & Full vs. No Text Guidance & 0.61(0.57) & [-1.43, +2.23] & 3.35(0.03) & [+0.89, +9.44] & 3.26(0.03) & [+0.86, +10.75] \\
  & Class-shuffled vs. Random Text & -0.63(0.56) & [-2.87, +1.81] & 1.04(0.36) & [-2.52, +5.55] & 2.95(0.04) & [+0.15, +4.93] \\
  & Class-shuffled vs. No Text Guidance & -0.70(0.52) & [-2.93, +1.74] & 0.71(0.52) & [-3.23, +5.46] & 0.17(0.87) & [-6.73, +7.64] \\
 \midrule
-BRACS3 & Full vs. Random Text & 4.30(0.01) & [+0.52, +2.42] & 4.61(0.010) & [+3.41, +13.72] & 4.79(0.009) & [+3.03, +11.39] \\
+\multirow{5}{*}{BRACS3} & Full vs. Random Text & 4.30(0.01) & [+0.52, +2.42] & 4.61(0.010) & [+3.41, +13.72] & 4.79(0.009) & [+3.03, +11.39] \\
  & Full vs. Class-shuffled Text & 7.44(0.002) & [+0.59, +1.29] & 4.39(0.01) & [+4.33, +19.23] & 2.75(0.05) & [-0.11, +22.42] \\
  & Full vs. No Text Guidance & 3.52(0.02) & [+0.34, +2.90] & 1.64(0.18) & [-3.95, +15.39] & 2.05(0.11) & [-1.98, +13.20] \\
  & Class-shuffled vs. Random Text & 1.32(0.26) & [-0.58, +1.65] & -1.57(0.19) & [-8.89, +2.46] & -1.37(0.24) & [-11.92, +4.03] \\
  & Class-shuffled vs. No Text Guidance & 1.87(0.14) & [-0.33, +1.70] & -1.48(0.21) & [-17.41, +5.29] & -1.27(0.27) & [-17.66, +6.56] \\
 \midrule
-BRCA4 & Full vs. Random Text & 0.48(0.65) & [-1.64, +2.34] & 2.82(0.05) & [+0.10, +11.96] & 2.24(0.09) & [-1.67, +15.72] \\
+\multirow{5}{*}{BRCA4} & Full vs. Random Text & 0.48(0.65) & [-1.64, +2.34] & 2.82(0.05) & [+0.10, +11.96] & 2.24(0.09) & [-1.67, +15.72] \\
  & Full vs. Class-shuffled Text & 0.32(0.77) & [-2.06, +2.60] & 3.20(0.03) & [+0.96, +13.64] & 3.07(0.04) & [+0.76, +15.12] \\
  & Full vs. No Text Guidance & 5.91(0.004) & [+0.56, +1.56] & 3.18(0.03) & [+1.15, +16.73] & 4.97(0.008) & [+4.88, +17.21] \\
  & Class-shuffled vs. Random Text & 0.18(0.86) & [-1.14, +1.30] & -0.86(0.44) & [-5.34, +2.81] & -0.50(0.65) & [-6.03, +4.20] \\
@@ -193,12 +194,12 @@ Dataset & Variant & \multicolumn{3}{c}{Split-averaged Mean $\pm$ SD (\%)} & \mul
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
  &  & AUC & BACC & F1m & $\Delta$AUC & $\Delta$BACC & $\Delta$F1m \\
 \midrule
-BRACS7 & Full PSM-MIL & 87.53 $\pm$ 1.37 & 46.79 $\pm$ 3.05 & 43.93 $\pm$ 4.79 & -- & -- & -- \\
+\multirow{4}{*}{BRACS7} & Full PSM-MIL & 87.53 $\pm$ 1.37 & 46.79 $\pm$ 3.05 & 43.93 $\pm$ 4.79 & -- & -- & -- \\
  & Random Text & 86.96 $\pm$ 1.58 & 46.79 $\pm$ 2.82 & 44.09 $\pm$ 4.20 & +0.56 & +0.00 & -0.16 \\
  & Class-shuffled Text & 86.59 $\pm$ 1.14 & 47.64 $\pm$ 3.36 & 45.37 $\pm$ 3.71 & +0.94 & -0.85 & -1.44 \\
  & No Text Guidance & 86.62 $\pm$ 1.52 & 48.14 $\pm$ 1.69 & 45.70 $\pm$ 1.83 & +0.91 & -1.35 & -1.77 \\
 \midrule
-BRACS3 & Full PSM-MIL & 93.22 $\pm$ 2.04 & 75.56 $\pm$ 4.89 & 75.20 $\pm$ 3.76 & -- & -- & -- \\
+\multirow{4}{*}{BRACS3} & Full PSM-MIL & 93.22 $\pm$ 2.04 & 75.56 $\pm$ 4.89 & 75.20 $\pm$ 3.76 & -- & -- & -- \\
  & Random Text & 93.29 $\pm$ 1.92 & 76.89 $\pm$ 7.03 & 76.49 $\pm$ 6.22 & -0.07 & -1.33 & -1.29 \\
  & Class-shuffled Text & 92.98 $\pm$ 2.17 & 75.14 $\pm$ 4.47 & 74.85 $\pm$ 4.26 & +0.24 & +0.41 & +0.36 \\
  & No Text Guidance & 92.91 $\pm$ 1.80 & 72.49 $\pm$ 4.16 & 72.69 $\pm$ 4.30 & +0.30 & +3.06 & +2.52 \\
