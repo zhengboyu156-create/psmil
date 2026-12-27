@@ -1,0 +1,181 @@
+% !TeX program = xelatex
+\documentclass[final,3p,times,twocolumn]{elsarticle}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\renewcommand{\thetable}{S\arabic{table}}
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+
+\begin{table*}[!tp]
+\centering
+\caption{Two-sided paired $t$-test statistics ($p$-values, $\mathrm{df}=4$) of PSM-MIL compared with all 15 Table~1 baselines on four datasets using CONCH and PLIP features.}
+\label{tab:s1-paired-ttest}
+\begingroup
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{12}{l}@{}}
+\toprule
+\textbf{CONCH} & \multicolumn{3}{l}{BRACS7} & \multicolumn{3}{l}{BRACS3} & \multicolumn{3}{l}{BRCA4} & \multicolumn{3}{l}{TCGA-Lung} \\
+\cmidrule(r){2-4}\cmidrule(r){5-7}\cmidrule(r){8-10}\cmidrule(r){11-13}
+Method & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m \\
+\midrule
+Max-pooling & 5.22(0.006) & 3.49(0.03) & 3.62(0.02) & 6.05(0.004) & 4.63(0.010) & 2.89(0.04) & 4.83(0.008) & 4.07(0.02) & 3.10(0.04) & 1.78(0.15) & 2.17(0.10) & 2.24(0.09) \\
+Mean-pooling & 7.13(0.002) & 3.32(0.03) & 4.29(0.01) & 3.53(0.02) & 2.17(0.10) & 2.05(0.11) & 4.55(0.01) & 3.00(0.04) & 2.41(0.07) & 2.88(0.04) & 2.98(0.04) & 2.96(0.04) \\
+CLAM-SB & 2.06(0.11) & 1.95(0.12) & 1.45(0.22) & 3.62(0.02) & 6.65(0.003) & 7.57(0.002) & 1.51(0.21) & 3.69(0.02) & 3.02(0.04) & -0.63(0.56) & 0.90(0.42) & 0.95(0.39) \\
+DSMIL & 2.26(0.09) & 4.06(0.02) & 3.23(0.03) & 2.98(0.04) & 7.04(0.002) & 4.00(0.02) & 2.16(0.10) & 4.17(0.01) & 3.71(0.02) & -1.05(0.35) & 2.28(0.08) & 2.19(0.09) \\
+TransMIL & 5.94(0.004) & 4.98(0.008) & 9.46($<$0.001) & 5.12(0.007) & 19.44($<$0.001) & 9.21($<$0.001) & 2.49(0.07) & 1.98(0.12) & 2.66(0.06) & -0.17(0.87) & 1.83(0.14) & 1.61(0.18) \\
+ACMIL & 1.84(0.14) & 2.49(0.07) & 2.29(0.08) & 2.98(0.04) & 2.58(0.06) & 2.93(0.04) & 3.03(0.04) & 3.60(0.02) & 2.89(0.04) & -0.27(0.80) & 2.45(0.07) & 2.45(0.07) \\
+MHIM-MIL & 3.99(0.02) & 2.61(0.06) & 2.76(0.05) & 2.21(0.09) & 3.41(0.03) & 2.68(0.06) & 2.12(0.10) & 0.95(0.40) & 0.74(0.50) & 0.85(0.44) & 0.68(0.54) & 0.73(0.51) \\
+AttriMIL & 4.43(0.01) & 2.25(0.09) & 2.57(0.06) & 5.33(0.006) & 4.20(0.01) & 3.24(0.03) & 2.30(0.08) & 4.79(0.009) & 5.42(0.006) & -1.17(0.31) & 0.81(0.46) & 0.80(0.47) \\
+PTCMIL & 5.37(0.006) & 7.44(0.002) & 8.97($<$0.001) & 4.81(0.009) & 2.61(0.06) & 3.42(0.03) & 3.05(0.04) & 12.06($<$0.001) & 9.33($<$0.001) & 1.39(0.24) & 2.64(0.06) & 2.55(0.06) \\
+RRT-MIL & 4.06(0.02) & 2.96(0.04) & 2.99(0.04) & 3.76(0.02) & 2.51(0.07) & 2.15(0.10) & 2.37(0.08) & 2.23(0.09) & 2.08(0.11) & 0.87(0.43) & 0.98(0.38) & 1.02(0.37) \\
+DTFD-MIL & 6.10(0.004) & 7.49(0.002) & 7.52(0.002) & 4.97(0.008) & 9.94($<$0.001) & 7.34(0.002) & 8.42(0.001) & 5.53(0.005) & 3.96(0.02) & 9.47($<$0.001) & 3.89(0.02) & 3.90(0.02) \\
+CoD-MIL & 2.59(0.06) & 9.03($<$0.001) & 6.63(0.003) & 1.12(0.32) & 2.40(0.07) & 2.48(0.07) & 3.68(0.02) & 1.40(0.23) & 1.84(0.14) & 1.08(0.34) & 2.40(0.07) & 2.46(0.07) \\
+MAP-MIL & 2.21(0.09) & 2.15(0.10) & 2.13(0.10) & 3.26(0.03) & 5.25(0.006) & 3.65(0.02) & 3.47(0.03) & 3.28(0.03) & 2.64(0.06) & -0.14(0.89) & 2.09(0.10) & 2.15(0.10) \\
+ViLa-MIL & 8.08(0.001) & 2.76(0.05) & 2.60(0.06) & 2.53(0.06) & 3.17(0.03) & 3.04(0.04) & 3.41(0.03) & 4.95(0.008) & 3.48(0.03) & 3.32(0.03) & 2.20(0.09) & 2.20(0.09) \\
+MGPATH & 4.39(0.01) & 2.62(0.06) & 2.46(0.07) & 4.97(0.008) & 5.90(0.004) & 4.53(0.01) & 3.03(0.04) & 3.67(0.02) & 5.50(0.005) & 4.86(0.008) & 11.65($<$0.001) & 11.58($<$0.001) \\
+\midrule
+\addlinespace[3pt]
+\textbf{PLIP} & \multicolumn{3}{l}{BRACS7} & \multicolumn{3}{l}{BRACS3} & \multicolumn{3}{l}{BRCA4} & \multicolumn{3}{l}{TCGA-Lung} \\
+\cmidrule(r){2-4}\cmidrule(r){5-7}\cmidrule(r){8-10}\cmidrule(r){11-13}
+Method & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m & AUC & BACC & F1m \\
+\midrule
+Max-pooling & 7.90(0.001) & 3.33(0.03) & 4.38(0.01) & 4.16(0.01) & 5.73(0.005) & 8.67($<$0.001) & 4.02(0.02) & 3.75(0.02) & 4.32(0.01) & 3.52(0.02) & 6.87(0.002) & 6.76(0.002) \\
+Mean-pooling & 8.03(0.001) & 3.05(0.04) & 4.87(0.008) & 8.27(0.001) & 9.93($<$0.001) & 13.31($<$0.001) & 1.96(0.12) & 10.00($<$0.001) & 5.71(0.005) & 6.02(0.004) & 6.37(0.003) & 6.28(0.003) \\
+CLAM-SB & 3.86(0.02) & 0.36(0.74) & 1.05(0.35) & 2.57(0.06) & 2.84(0.05) & 3.72(0.02) & -1.05(0.35) & 0.48(0.66) & 0.46(0.67) & 7.44(0.002) & 2.63(0.06) & 2.51(0.07) \\
+DSMIL & 5.82(0.004) & 2.47(0.07) & 4.90(0.008) & 2.20(0.09) & 4.84(0.008) & 5.97(0.004) & -1.69(0.17) & 0.65(0.55) & 0.43(0.69) & 5.82(0.004) & 2.35(0.08) & 2.38(0.08) \\
+TransMIL & 3.56(0.02) & 3.51(0.02) & 3.38(0.03) & 2.55(0.06) & 2.84(0.05) & 3.18(0.03) & 0.74(0.50) & 4.17(0.01) & 2.57(0.06) & 3.27(0.03) & 4.53(0.01) & 4.46(0.01) \\
+ACMIL & 2.57(0.06) & 0.40(0.71) & 0.62(0.57) & 2.67(0.06) & 4.67(0.010) & 7.50(0.002) & -0.23(0.83) & 1.30(0.26) & 2.36(0.08) & 4.80(0.009) & 5.44(0.006) & 5.37(0.006) \\
+MHIM-MIL & 5.28(0.006) & 0.91(0.41) & 1.04(0.36) & 0.60(0.58) & 0.34(0.75) & 0.51(0.64) & 0.25(0.82) & 1.69(0.17) & 1.39(0.24) & 3.08(0.04) & 4.66(0.010) & 4.69(0.009) \\
+AttriMIL & 3.76(0.02) & 0.18(0.86) & -0.05(0.96) & 1.90(0.13) & 1.81(0.14) & 1.78(0.15) & -1.72(0.16) & 1.32(0.26) & 0.91(0.41) & 3.45(0.03) & 4.90(0.008) & 4.94(0.008) \\
+PTCMIL & 3.83(0.02) & 1.54(0.20) & 1.69(0.17) & 2.96(0.04) & 2.44(0.07) & 3.78(0.02) & 0.33(0.76) & 2.05(0.11) & 1.94(0.12) & 2.06(0.11) & 2.94(0.04) & 2.94(0.04) \\
+RRT-MIL & 2.09(0.11) & 1.50(0.21) & 1.49(0.21) & 1.00(0.37) & 1.01(0.37) & 1.30(0.26) & -0.63(0.56) & 0.77(0.48) & 0.13(0.90) & 3.20(0.03) & 2.58(0.06) & 2.49(0.07) \\
+DTFD-MIL & 4.99(0.008) & 3.59(0.02) & 1.86(0.14) & 3.85(0.02) & 1.49(0.21) & 1.62(0.18) & 1.97(0.12) & 3.14(0.03) & 3.74(0.02) & 3.83(0.02) & 3.08(0.04) & 3.10(0.04) \\
+CoD-MIL & 1.61(0.18) & 5.22(0.006) & 3.66(0.02) & 3.74(0.02) & 3.24(0.03) & 5.20(0.007) & -4.41(0.01) & 0.56(0.60) & 0.66(0.54) & 3.12(0.04) & 0.98(0.38) & 0.97(0.39) \\
+MAP-MIL & 0.97(0.39) & 2.29(0.08) & 2.33(0.08) & 0.07(0.95) & -0.69(0.53) & 0.19(0.86) & -1.74(0.16) & 1.74(0.16) & 1.32(0.26) & 3.52(0.02) & 6.87(0.002) & 6.76(0.002) \\
+ViLa-MIL & -4.01(0.02) & 1.06(0.35) & 0.63(0.56) & 0.38(0.72) & 0.19(0.86) & 0.58(0.59) & -3.34(0.03) & 1.61(0.18) & 0.81(0.46) & 2.91(0.04) & 1.93(0.13) & 1.93(0.13) \\
+MGPATH & 5.48(0.005) & 7.65(0.002) & 18.55($<$0.001) & 3.23(0.03) & 2.23(0.09) & 2.47(0.07) & -0.49(0.65) & 3.13(0.04) & 2.22(0.09) & 4.65(0.010) & 3.09(0.04) & 3.10(0.04) \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\end{table*}
+
+\clearpage
+
+\begin{table*}[!tp]
+\centering
+\caption{Paired statistical comparisons and 95\% confidence intervals of PSM-MIL against the strongest baseline per task, encoder, and metric across five splits ($\mathrm{df}=4$). Exact two-sided Wilcoxon minimum attainable $p$ at $n=5$ is 0.0625. Patient-cluster bootstrap 95\% CIs (2,000 shared patient resamples) are reported where complete patient-level out-of-fold predictions are available (BRCA4 and TCGA-Lung).}
+\label{tab:s2-strongest-ci}
+\begingroup
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+Dataset & Encoder & Metric & Strongest Baseline & Mean Diff (pp) & 95\% $t$-CI (pp) & Paired $t$ ($p$) & Exact Wilcoxon $p$ & Patient Bootstrap 95\% CI (pp) \\
+\midrule
+BRACS7 & CONCH & AUC & MAP-MIL & +0.78 & [-0.20, +1.77] & 2.21(0.09) & 0.0625 & -- \\
+BRACS7 & CONCH & BACC & CLAM-SB & +4.30 & [-1.83, +10.43] & 1.95(0.12) & 0.1250 & -- \\
+BRACS7 & CONCH & F1m & CLAM-SB & +4.21 & [-3.84, +12.26] & 1.45(0.22) & 0.4375 & -- \\
+BRACS7 & PLIP & AUC & ViLa-MIL & -2.35 & [-3.97, -0.72] & -4.01(0.02) & 0.0625 & -- \\
+BRACS7 & PLIP & BACC & AttriMIL & +0.57 & [-8.02, +9.17] & 0.18(0.86) & 1.0000 & -- \\
+BRACS7 & PLIP & F1m & AttriMIL & -0.10 & [-5.56, +5.35] & -0.05(0.96) & 1.0000 & -- \\
+BRACS3 & CONCH & AUC & CoD-MIL & +1.30 & [-1.91, +4.50] & 1.12(0.32) & 0.3125 & -- \\
+BRACS3 & CONCH & BACC & ACMIL & +4.83 & [-0.36, +10.03] & 2.58(0.06) & 0.1250 & -- \\
+BRACS3 & CONCH & F1m & Max-pooling & +4.83 & [+0.20, +9.46] & 2.89(0.04) & 0.1250 & -- \\
+BRACS3 & PLIP & AUC & MAP-MIL & +0.07 & [-2.64, +2.78] & 0.07(0.95) & 0.6250 & -- \\
+BRACS3 & PLIP & BACC & MAP-MIL & -0.75 & [-3.79, +2.29] & -0.69(0.53) & 0.8750 & -- \\
+BRACS3 & PLIP & F1m & MAP-MIL & +0.19 & [-2.60, +2.97] & 0.19(0.86) & 0.8125 & -- \\
+BRCA4 & CONCH & AUC & MAP-MIL & +0.72 & [+0.14, +1.29] & 3.47(0.03) & 0.0625 & [-1.74, +2.12] \\
+BRCA4 & CONCH & BACC & MHIM-MIL & +2.19 & [-4.20, +8.58] & 0.95(0.40) & 0.6250 & [-1.94, +6.78] \\
+BRCA4 & CONCH & F1m & MHIM-MIL & +1.63 & [-4.47, +7.73] & 0.74(0.50) & 0.6250 & [-3.07, +5.66] \\
+BRCA4 & PLIP & AUC & ViLa-MIL & -4.16 & [-7.61, -0.71] & -3.34(0.03) & 0.0625 & -- \\
+BRCA4 & PLIP & BACC & CLAM-SB & +0.85 & [-4.12, +5.83] & 0.48(0.66) & 0.8125 & [-3.81, +5.41] \\
+BRCA4 & PLIP & F1m & RRT-MIL & +0.41 & [-8.10, +8.92] & 0.13(0.90) & 0.8125 & [-4.73, +5.08] \\
+TCGA-Lung & CONCH & AUC & AttriMIL & -0.18 & [-0.62, +0.25] & -1.17(0.31) & 0.6250 & [-0.75, +0.22] \\
+TCGA-Lung & CONCH & BACC & ACMIL & +0.28 & [-0.04, +0.60] & 2.45(0.07) & 0.2500 & [-0.59, +1.16] \\
+TCGA-Lung & CONCH & F1m & ACMIL & +0.30 & [-0.04, +0.63] & 2.45(0.07) & 0.1250 & [-0.60, +1.19] \\
+TCGA-Lung & PLIP & AUC & CoD-MIL & +0.43 & [+0.05, +0.80] & 3.12(0.04) & 0.1250 & [+0.01, +1.07] \\
+TCGA-Lung & PLIP & BACC & CoD-MIL & +0.95 & [-1.75, +3.66] & 0.98(0.38) & 0.6250 & [-0.28, +2.23] \\
+TCGA-Lung & PLIP & F1m & CoD-MIL & +1.04 & [-1.93, +4.01] & 0.97(0.39) & 0.4375 & [-0.28, +2.27] \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\end{table*}
+
+\clearpage
+
+\begin{table*}[!tp]
+\centering
+\caption{Two-sided paired $t$-test statistics ($p$-values, $\mathrm{df}=4$) and 95\% $t$-confidence intervals (in percentage points) for the core semantic-prior ablations (Table~2) on BRACS7, BRACS3, and BRCA4 using CONCH features.}
+\label{tab:s3-ablation-ttest}
+\begingroup
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll*{6}{l}@{}}
+\toprule
+Dataset & Contrast & \multicolumn{2}{l}{AUC} & \multicolumn{2}{l}{BACC} & \multicolumn{2}{l}{F1m} \\
+\cmidrule(r){3-4}\cmidrule(r){5-6}\cmidrule(r){7-8}
+ &  & $t$ ($p$) & 95\% CI (pp) & $t$ ($p$) & 95\% CI (pp) & $t$ ($p$) & 95\% CI (pp) \\
+\midrule
+BRACS7 & Full vs. Random Text & 1.44(0.22) & [-0.43, +1.36] & 3.55(0.02) & [+1.21, +9.92] & 4.36(0.01) & [+2.86, +12.91] \\
+ & Full vs. Class-shuffled Text & 1.81(0.14) & [-0.53, +2.53] & 3.01(0.04) & [+0.31, +7.79] & 3.12(0.04) & [+0.59, +10.11] \\
+ & Full vs. No Text Guidance & 0.61(0.57) & [-1.43, +2.23] & 3.35(0.03) & [+0.89, +9.44] & 3.26(0.03) & [+0.86, +10.75] \\
+ & Class-shuffled vs. Random Text & -0.63(0.56) & [-2.87, +1.81] & 1.04(0.36) & [-2.52, +5.55] & 2.95(0.04) & [+0.15, +4.93] \\
+ & Class-shuffled vs. No Text Guidance & -0.70(0.52) & [-2.93, +1.74] & 0.71(0.52) & [-3.23, +5.46] & 0.17(0.87) & [-6.73, +7.64] \\
+\midrule
+BRACS3 & Full vs. Random Text & 4.30(0.01) & [+0.52, +2.42] & 4.61(0.010) & [+3.41, +13.72] & 4.79(0.009) & [+3.03, +11.39] \\
+ & Full vs. Class-shuffled Text & 7.44(0.002) & [+0.59, +1.29] & 4.39(0.01) & [+4.33, +19.23] & 2.75(0.05) & [-0.11, +22.42] \\
+ & Full vs. No Text Guidance & 3.52(0.02) & [+0.34, +2.90] & 1.64(0.18) & [-3.95, +15.39] & 2.05(0.11) & [-1.98, +13.20] \\
+ & Class-shuffled vs. Random Text & 1.32(0.26) & [-0.58, +1.65] & -1.57(0.19) & [-8.89, +2.46] & -1.37(0.24) & [-11.92, +4.03] \\
+ & Class-shuffled vs. No Text Guidance & 1.87(0.14) & [-0.33, +1.70] & -1.48(0.21) & [-17.41, +5.29] & -1.27(0.27) & [-17.66, +6.56] \\
+\midrule
+BRCA4 & Full vs. Random Text & 0.48(0.65) & [-1.64, +2.34] & 2.82(0.05) & [+0.10, +11.96] & 2.24(0.09) & [-1.67, +15.72] \\
+ & Full vs. Class-shuffled Text & 0.32(0.77) & [-2.06, +2.60] & 3.20(0.03) & [+0.96, +13.64] & 3.07(0.04) & [+0.76, +15.12] \\
+ & Full vs. No Text Guidance & 5.91(0.004) & [+0.56, +1.56] & 3.18(0.03) & [+1.15, +16.73] & 4.97(0.008) & [+4.88, +17.21] \\
+ & Class-shuffled vs. Random Text & 0.18(0.86) & [-1.14, +1.30] & -0.86(0.44) & [-5.34, +2.81] & -0.50(0.65) & [-6.03, +4.20] \\
+ & Class-shuffled vs. No Text Guidance & 1.06(0.35) & [-1.28, +2.87] & 0.55(0.61) & [-6.67, +9.95] & 1.47(0.21) & [-2.75, +8.96] \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\end{table*}
+
+\begin{table*}[!tp]
+\centering
+\caption{Additional matched-seed ablation evaluation on BRACS7 and BRACS3 (CONCH features, 5 original splits $\times$ 2 matched seeds \{2022, 2023\} = 80 runs). Means and descriptive split SDs average the two matched seeds within each split before summarizing across the five splits; paired differences report Full minus each control (pp).}
+\label{tab:s4-matched-seeds}
+\begingroup
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll*{6}{l}@{}}
+\toprule
+Dataset & Variant & \multicolumn{3}{l}{Split-averaged Mean $\pm$ SD (\%)} & \multicolumn{3}{l}{Full minus Control (pp)} \\
+\cmidrule(r){3-5}\cmidrule(r){6-8}
+ &  & AUC & BACC & F1m & $\Delta$AUC & $\Delta$BACC & $\Delta$F1m \\
+\midrule
+BRACS7 & Full PSM-MIL & 87.53 $\pm$ 1.37 & 46.79 $\pm$ 3.05 & 43.93 $\pm$ 4.79 & -- & -- & -- \\
+ & Random Text & 86.96 $\pm$ 1.58 & 46.79 $\pm$ 2.82 & 44.09 $\pm$ 4.20 & +0.56 & +0.00 & -0.16 \\
+ & Class-shuffled Text & 86.59 $\pm$ 1.14 & 47.64 $\pm$ 3.36 & 45.37 $\pm$ 3.71 & +0.94 & -0.85 & -1.44 \\
+ & No Text Guidance & 86.62 $\pm$ 1.52 & 48.14 $\pm$ 1.69 & 45.70 $\pm$ 1.83 & +0.91 & -1.35 & -1.77 \\
+\midrule
+BRACS3 & Full PSM-MIL & 93.22 $\pm$ 2.04 & 75.56 $\pm$ 4.89 & 75.20 $\pm$ 3.76 & -- & -- & -- \\
+ & Random Text & 93.29 $\pm$ 1.92 & 76.89 $\pm$ 7.03 & 76.49 $\pm$ 6.22 & -0.07 & -1.33 & -1.29 \\
+ & Class-shuffled Text & 92.98 $\pm$ 2.17 & 75.14 $\pm$ 4.47 & 74.85 $\pm$ 4.26 & +0.24 & +0.41 & +0.36 \\
+ & No Text Guidance & 92.91 $\pm$ 1.80 & 72.49 $\pm$ 4.16 & 72.69 $\pm$ 4.30 & +0.30 & +3.06 & +2.52 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\end{table*}
+
+\end{document}
