@@ -162,26 +162,26 @@ Dataset & Contrast & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{BACC} & \multi
 
 \begin{table*}[!tp]
 \centering
-\caption{Additional matched-seed ablation evaluation on BRACS7 and BRACS3 (CONCH features, 5 original splits $\times$ 2 matched seeds \{2022, 2023\} = 80 runs). Means and descriptive split SDs average the two matched seeds within each split before summarizing across the five splits; paired differences report Full minus each control (pp).}
+\caption{Multi-seed ablation evaluation on BRACS7 and BRACS3 across three consecutive seeds \{2021, 2022, 2023\} (CONCH features, 5 original splits $\times$ 3 seeds = 120 runs). Split-level means average the three seeds within each split before summarizing across the five splits; paired differences report Full minus each control (pp). For BRACS3 No Text Guidance, seed 2021 used validation-loss selection while seeds 2022--2023 used validation-AUC selection.}
 \label{tab:s4-matched-seeds}
 \begingroup
 \fontsize{8.5}{10.5}\selectfont
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{6}{c}@{}}
 \toprule
-Dataset & Variant & \multicolumn{3}{c}{Split-averaged Mean $\pm$ SD (\%)} & \multicolumn{3}{c}{Full minus Control (pp)} \\
+Dataset & Variant & \multicolumn{3}{c}{Three-seed Split Mean $\pm$ SD (\%)} & \multicolumn{3}{c}{Full minus Control (pp)} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
  &  & AUC & BACC & F1m & $\Delta$AUC & $\Delta$BACC & $\Delta$F1m \\
 \midrule
-\multirow{4}{*}{BRACS7} & Full PSM-MIL & 87.53 $\pm$ 1.37 & 46.79 $\pm$ 3.05 & 43.93 $\pm$ 4.79 & -- & -- & -- \\
- & Random Text & 86.96 $\pm$ 1.58 & 46.79 $\pm$ 2.82 & 44.09 $\pm$ 4.20 & +0.56 & +0.00 & -0.16 \\
- & Class-shuffled Text & 86.59 $\pm$ 1.14 & 47.64 $\pm$ 3.36 & 45.37 $\pm$ 3.71 & +0.94 & -0.85 & -1.44 \\
- & No Text Guidance & 86.62 $\pm$ 1.52 & 48.14 $\pm$ 1.69 & 45.70 $\pm$ 1.83 & +0.91 & -1.35 & -1.77 \\
+\multirow{4}{*}{BRACS7} & Full PSM-MIL & 87.37 $\pm$ 1.20 & 48.61 $\pm$ 2.45 & 46.62 $\pm$ 4.03 & -- & -- & -- \\
+ & Random Text & 86.84 $\pm$ 1.50 & 46.75 $\pm$ 3.18 & 44.10 $\pm$ 4.10 & +0.53 & +1.86 & +2.52 \\
+ & Class-shuffled Text & 86.41 $\pm$ 0.84 & 47.83 $\pm$ 3.72 & 45.79 $\pm$ 4.56 & +0.96 & +0.78 & +0.82 \\
+ & No Text Guidance & 86.63 $\pm$ 1.58 & 47.79 $\pm$ 1.85 & 45.86 $\pm$ 1.95 & +0.74 & +0.82 & +0.75 \\
 \midrule
-\multirow{4}{*}{BRACS3} & Full PSM-MIL & 93.22 $\pm$ 2.04 & 75.56 $\pm$ 4.89 & 75.20 $\pm$ 3.76 & -- & -- & -- \\
- & Random Text & 93.29 $\pm$ 1.92 & 76.89 $\pm$ 7.03 & 76.49 $\pm$ 6.22 & -0.07 & -1.33 & -1.29 \\
- & Class-shuffled Text & 92.98 $\pm$ 2.17 & 75.14 $\pm$ 4.47 & 74.85 $\pm$ 4.26 & +0.24 & +0.41 & +0.36 \\
- & No Text Guidance & 92.91 $\pm$ 1.80 & 72.49 $\pm$ 4.16 & 72.69 $\pm$ 4.30 & +0.30 & +3.06 & +2.52 \\
+\multirow{4}{*}{BRACS3} & Full PSM-MIL & 93.52 $\pm$ 2.00 & 78.21 $\pm$ 4.96 & 77.29 $\pm$ 4.06 & -- & -- & -- \\
+ & Random Text & 93.08 $\pm$ 1.69 & 76.25 $\pm$ 7.30 & 75.74 $\pm$ 6.42 & +0.44 & +1.97 & +1.55 \\
+ & Class-shuffled Text & 93.05 $\pm$ 2.22 & 74.01 $\pm$ 5.41 & 73.33 $\pm$ 6.00 & +0.47 & +4.20 & +3.96 \\
+ & No Text Guidance & 92.78 $\pm$ 2.17 & 74.27 $\pm$ 5.19 & 73.74 $\pm$ 5.28 & +0.74 & +3.95 & +3.55 \\
 \bottomrule
 \end{tabular*}
 \endgroup
