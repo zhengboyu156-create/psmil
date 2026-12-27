@@ -160,15 +160,14 @@ Dataset & Contrast & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{BACC} & \multi
 \endgroup
 \end{table*}
 
-\begin{table}[!tp]
+\begin{table*}[!tp]
 \centering
 \caption{Multi-seed ablation evaluation on BRACS7 and BRACS3 across three consecutive seeds \{2021, 2022, 2023\} (CONCH features, 5 original splits $\times$ 3 seeds = 120 runs). Split-level means average the three seeds within each split before summarizing across the five splits; paired differences report Full minus each control (pp). For BRACS3 No Text Guidance, seed 2021 used validation-loss selection while seeds 2022--2023 used validation-AUC selection.}
 \label{tab:s4-matched-seeds}
 \begingroup
+\fontsize{8.5}{10.5}\selectfont
 \renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{2.2pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}ll*{6}{c}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{6}{c}@{}}
 \toprule
 Dataset & Variant & \multicolumn{3}{c}{Three-seed Split Mean $\pm$ SD (\%)} & \multicolumn{3}{c}{Full minus Control (pp)} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
@@ -184,9 +183,8 @@ Dataset & Variant & \multicolumn{3}{c}{Three-seed Split Mean $\pm$ SD (\%)} & \m
  & Class-shuffled Text & 93.05 $\pm$ 2.22 & 74.01 $\pm$ 5.41 & 73.33 $\pm$ 6.00 & +0.47 & +4.20 & +3.96 \\
  & No Text Guidance & 92.78 $\pm$ 2.17 & 74.27 $\pm$ 5.19 & 73.74 $\pm$ 5.28 & +0.74 & +3.95 & +3.55 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular*}
 \endgroup
-\end{table}
+\end{table*}
 
 \end{document}
