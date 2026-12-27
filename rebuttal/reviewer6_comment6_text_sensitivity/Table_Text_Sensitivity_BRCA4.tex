@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+\documentclass[final,3p,times,twocolumn]{elsarticle}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\renewcommand{\thetable}{R\arabic{table}}
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+
+\begin{table*}[!tp]
+\centering
+\caption{Zero-retraining pathology text wording and structure sensitivity of PSM-MIL on BRCA4 (CONCH, five-fold cross-validation; $\Delta$ values in percentage points relative to the original prototypes).}
+\label{tab:r1-text-sensitivity}
+\begingroup
+\fontsize{8.5pt}{10.5pt}\selectfont
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Text Prototype Setting & Cosine Sim. & AUC (\%) & $\Delta$AUC (pp) & BACC (\%) & $\Delta$BACC (pp) & F1m (\%) & $\Delta$F1m (pp) \\
+\midrule
+\textbf{Original (3-desc avg, reference)} & \textbf{1.000} & \textbf{83.14 $\pm$ 2.67} & \textbf{0.00} & \textbf{57.67 $\pm$ 6.32} & \textbf{0.00} & \textbf{56.55 $\pm$ 7.73} & \textbf{0.00} \\
+\midrule
+Template-stripped (3-desc avg) & 0.870 & 83.02 $\pm$ 2.87 & $-0.12$ & 56.88 $\pm$ 5.33 & $-0.79$ & 56.07 $\pm$ 6.97 & $-0.48$ \\
+Paraphrased \& reordered (3-desc avg) & 0.776 & 82.83 $\pm$ 3.08 & $-0.30$ & 57.11 $\pm$ 5.17 & $-0.55$ & 55.03 $\pm$ 6.28 & $-1.52$ \\
+\midrule
+Single description \#1 (no avg) & 0.795 & 81.39 $\pm$ 1.57 & $-1.75$ & 55.88 $\pm$ 4.59 & $-1.79$ & 55.30 $\pm$ 6.21 & $-1.25$ \\
+Single description \#2 (no avg) & 0.810 & 82.61 $\pm$ 2.84 & $-0.53$ & 55.49 $\pm$ 4.21 & $-2.18$ & 54.84 $\pm$ 4.92 & $-1.70$ \\
+Single description \#3 (no avg) & 0.810 & 82.40 $\pm$ 2.74 & $-0.74$ & 57.38 $\pm$ 5.60 & $-0.29$ & 56.34 $\pm$ 7.00 & $-0.20$ \\
+\midrule
+Morphology-only rewrite (no subtype name) & 0.756 & 80.59 $\pm$ 2.40 & $-2.54$ & 54.29 $\pm$ 4.27 & $-3.38$ & 52.51 $\pm$ 6.24 & $-4.04$ \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{table*}
+
+\end{document}

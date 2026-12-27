@@ -1,0 +1,8 @@
+setting,mean_cos_to_orig,auc_mean,auc_std,d_auc_pp,bacc_mean,bacc_std,d_bacc_pp,f1m_mean,f1m_std,d_f1m_pp
+Original (3-desc avg, reference),1.000,83.14,2.67,0.00,57.67,6.32,0.00,56.55,7.73,0.00
+Template-stripped (3-desc avg),0.870,83.02,2.87,-0.12,56.88,5.33,-0.79,56.07,6.97,-0.48
+Paraphrased & reordered (3-desc avg),0.776,82.83,3.08,-0.30,57.11,5.17,-0.55,55.03,6.28,-1.52
+Single description #1 (no avg),0.795,81.39,1.57,-1.75,55.88,4.59,-1.79,55.30,6.21,-1.25
+Single description #2 (no avg),0.810,82.61,2.84,-0.53,55.49,4.21,-2.18,54.84,4.92,-1.70
+Single description #3 (no avg),0.810,82.40,2.74,-0.74,57.38,5.60,-0.29,56.34,7.00,-0.20
+Morphology-only rewrite (no subtype name),0.756,80.59,2.40,-2.54,54.29,4.27,-3.38,52.51,6.24,-4.04
