@@ -2,11 +2,14 @@
 
 Addresses **Reviewer 5 (Comment 2)**, **Reviewer 3 (Comment 3)**, and **Reviewer 4 (Comment 4b)**.
 
-## 1. Methodology
+## 1. Methodology & Supplementary Tables
 - **Paired Design**: Five identical patient-grouped splits per task (`n = 5`, `df = 4`) across 4 tasks (BRACS7, BRACS3, BRCA4, TCGA-Lung), 2 encoders (CONCH, PLIP), 3 metrics (AUC, BACC, F1m), and all 15 Table 1 baselines (360 paired comparisons total).
-- **Primary 5-Fold Tests**: Two-sided paired *t*-test with 95% *t*-confidence intervals (`df = 4`) and two-sided exact Wilcoxon signed-rank test. Because the minimum attainable two-sided exact Wilcoxon *p*-value at `n = 5` is `2 × (1/2)^5 = 0.0625` (which cannot fall below 0.05 even when a method wins 5/5 splits), the paired *t*-test and 95% CIs are reported alongside exact Wilcoxon *p*-values.
-- **Patient-Cluster Bootstrap 95% CIs**: Complementary 2,000-resample paired patient-cluster bootstrap 95% CIs are preserved in `../reviewer5_comment2_analysis/Supplementary_Table_S3_Patient_Cluster_Bootstrap.csv` (for BRCA4 and TCGA-Lung where patient-level out-of-fold probabilities are complete).
-- **Full Raw Table**: `table1_all15_baselines_paired_t.csv` (360 rows; aggregate metrics only, no slide/patient IDs).
+- **Supplementary Table Bundle (`Table_Paired_TTest_SDMIL_Style.tex` / `.pdf`)**:
+  - **Table S1**: Two-sided paired *t*-test `t(p)` matrix (`df = 4`) across all 15 Table 1 baselines (CONCH + PLIP merged).
+  - **Table S2**: Strongest-baseline paired comparisons (24 cells) with mean difference, 95% *t*-CI, paired *t*(*p*), and exact two-sided Wilcoxon *p* (noting the `n = 5` minimum attainable two-sided exact Wilcoxon *p* = `0.0625`).
+  - **Table S3**: Table 2 core semantic-prior ablation paired *t*-tests `t(p)` and 95% *t*-CIs on BRACS7, BRACS3, and BRCA4.
+  - **Table S4**: Multi-seed ablation evaluation across three consecutive seeds `{2021, 2022, 2023}` on BRACS7 and BRACS3 (5 splits × 3 seeds = 120 runs).
+- **Full Raw CSV**: `table1_all15_baselines_paired_t.csv` (360 rows; aggregate metrics only, no slide/patient IDs).
 
 ## 2. Summary Across All 15 Table 1 Baselines (Two-Sided Paired *t*-Test)
 
